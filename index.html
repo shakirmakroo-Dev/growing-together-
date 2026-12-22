@@ -830,7 +830,7 @@
         </div>
 
         <div class="mb-4 p-3 rounded-xl bg-sage/60 border border-primary/15 text-xs text-primary">
-          Submissions wait for coordinator approval before going live. Your phone number stays <strong>private</strong> and is shared only inside your connected pickup chat.
+          Submissions wait for coordinator approval before going live. Sign in to share so requests reach your <strong>My Chats</strong>. Your phone number stays <strong>private</strong> with the coordinator, who can read every pickup chat.
         </div>
 
         <form id="share-form" class="space-y-4">
@@ -1823,11 +1823,14 @@
           renderAll();
         }, logErr('request_logs-coord')));
       } else if (u && !u.isAnonymous) {
-        const cQuery = fb.query(chatsCol(), fb.where('requesterUid', '==', u.uid));
-        unsubs.push(fb.onSnapshot(cQuery, s => {
-          state.chats = s.docs.map(d => ({ ...d.data(), id: d.id }));
-          renderAll();
-        }, logErr('chats-user')));
+        const parts = { requesterUid: [], sharerUid: [] };
+        Object.keys(parts).forEach(field => {
+          unsubs.push(fb.onSnapshot(fb.query(chatsCol(), fb.where(field, '==', u.uid)), s => {
+            parts[field] = s.docs.map(d => ({ ...d.data(), id: d.id }));
+            state.chats = [...new Map([...parts.requesterUid, ...parts.sharerUid].map(c => [c.id, c])).values()];
+            renderAll();
+          }, logErr('chats-' + field)));
+        });
 
         const rQuery = fb.query(reqLogsCol(), fb.where('uid', '==', u.uid));
         unsubs.push(fb.onSnapshot(rQuery, s => {
@@ -1874,6 +1877,7 @@
           photoDataUrl: item.photoDataUrl || '',
           hasRealPhoto: !!item.photoDataUrl,
           sharerName: 'Community Sharer',
+          sharerUid: state.authUser?.uid || '',
           status: 'available',
           approvalStatus: state.coordUnlocked ? (item.approvalStatus || 'pending') : 'pending',
           createdAt
@@ -2210,13 +2214,20 @@
       return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${cls}">${esc(lbl)}</span>`;
     }
 
+    function reqPhone(t) { return t.requesterPhone || state.requestLogs.find(l => l.chatCode === t.chatCode)?.phone || ''; }
+    function threadRole(t) {
+      const uid = state.authUser?.uid;
+      if (uid && t.requesterUid === uid) return 'requester';
+      if (uid && t.sharerUid === uid) return 'sharer';
+      return state.coordUnlocked ? 'coordinator' : 'requester';
+    }
     function getAccessibleChats() {
       if (state.coordUnlocked) return [...state.chats].sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
       const uid = state.authUser?.uid || '';
       const phone = cleanPhone(state.authUser?.phone || state.user?.phone || '');
       const lq = String(state.lookupQuery || '').trim().toUpperCase();
       return state.chats.filter(c => {
-        if (uid && c.requesterUid === uid) return true;
+        if (uid && (c.requesterUid === uid || c.sharerUid === uid)) return true;
         if (phone && (cleanPhone(c.requesterPhone) === phone || cleanPhone(c.sharerPhone) === phone)) return true;
         if (lq && (String(c.chatCode || '').toUpperCase() === lq || cleanPhone(c.requesterPhone) === cleanPhone(lq) || cleanPhone(c.sharerPhone) === cleanPhone(lq))) return true;
         return false;
@@ -2649,9 +2660,10 @@
       document.getElementById('ch-title').textContent = thread.itemTitle;
       document.getElementById('ch-status').innerHTML = statusPill(thread.status);
 
+      if (state.live) state.chatRole = threadRole(thread);
       const rt = document.getElementById('btn-role-toggle');
       rt.classList.toggle('hidden', state.live);
-      document.getElementById('ch-role-label').textContent = state.chatRole === 'sharer' ? 'Sharer' : 'Requester';
+      document.getElementById('ch-role-label').textContent = ({ sharer: 'Sharer', requester: 'Requester', coordinator: 'Coordinator' })[state.chatRole];
 
       const contactLinks = (phone) => {
         const clean = cleanPhone(phone);
@@ -2673,8 +2685,8 @@
         <div class="min-w-0">
           <div class="text-[10px] font-bold text-primary uppercase">Requester</div>
           <div class="font-bold text-ink truncate">${esc(thread.requesterName)}</div>
-          <div class="text-[11px] text-muted">${esc(thread.requesterPhone)} · ${esc(thread.requesterArea || 'Kashmir')}</div>
-        </div>${contactLinks(thread.requesterPhone)}`;
+          <div class="text-[11px] text-muted">${reqPhone(thread) ? esc(reqPhone(thread)) + ' · ' : ''}${esc(thread.requesterArea || 'Kashmir')}</div>
+        </div>${contactLinks(reqPhone(thread))}`;
 
       const privSharer = state.coordUnlocked ? getSharerContact(thread.itemId, thread) : { name: 'Community Sharer', phone: '' };
       const sharerPh = state.coordUnlocked
@@ -2695,12 +2707,12 @@
 
       const actionsEl = document.getElementById('ch-action-btns');
       if (thread.status === 'open') {
-        actionsEl.innerHTML = (state.coordUnlocked || !state.live ? `
+        actionsEl.innerHTML = (state.coordUnlocked || state.chatRole === 'sharer' || !state.live ? `
           <button type="button" data-ch-act="confirm" class="px-2.5 py-1 rounded-lg bg-sage text-primary font-bold border border-primary/20">Confirm Pickup</button>
           <button type="button" data-ch-act="handover" class="px-2.5 py-1 rounded-lg bg-primary text-white font-bold">Mark Handed Over</button>` : '') + `
           <button type="button" data-ch-act="cancel" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 font-bold">Cancel &amp; Re-list</button>`;
       } else if (thread.status === 'confirmed') {
-        actionsEl.innerHTML = (state.coordUnlocked || !state.live ? `
+        actionsEl.innerHTML = (state.coordUnlocked || state.chatRole === 'sharer' || !state.live ? `
           <button type="button" data-ch-act="handover" class="px-2.5 py-1 rounded-lg bg-primary text-white font-bold">Mark Handed Over</button>` : '') + `
           <button type="button" data-ch-act="cancel" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 font-bold">Cancel &amp; Re-list</button>`;
       } else actionsEl.innerHTML = '';
@@ -2762,7 +2774,7 @@
 
       document.getElementById('coord-pickups-list').innerHTML = state.chats.length ? state.chats.map(t => {
         const prov = t.requesterProvider === 'phone' ? 'Phone OTP' : t.requesterProvider === 'google' ? 'Google' : 'Verified';
-        const u = getUserMonthlyUsage({ uid: t.requesterUid || '', phone: t.requesterPhone || '' });
+        const u = getUserMonthlyUsage({ uid: t.requesterUid || '', phone: reqPhone(t) });
         return `
           <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
             <div class="space-y-0.5">
@@ -2773,7 +2785,7 @@
                 <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${u.limitReached ? 'bg-red-50 text-red-700' : 'bg-sage text-primary'}">${u.used}/${u.max} mo</span>
                 <strong class="text-ink">${esc(t.itemTitle)}</strong>
               </div>
-              <div class="text-muted"><strong>Requester:</strong> ${esc(t.requesterName)} (${esc(t.requesterPhone)}) · ${esc(t.requesterArea)}</div>
+              <div class="text-muted"><strong>Requester:</strong> ${esc(t.requesterName)} (${esc(reqPhone(t))}) · ${esc(t.requesterArea)}</div>
               <div class="text-muted"><strong>Sharer (Private):</strong> ${esc(getSharerContact(t.itemId, t).name)} ${getSharerContact(t.itemId, t).phone ? `(${esc(getSharerContact(t.itemId, t).phone)})` : ''}</div>
             </div>
             <div class="flex flex-wrap gap-1.5 shrink-0">
@@ -3248,6 +3260,7 @@
         specifics.sizeNote = document.getElementById('sp-sizenote')?.value.trim() || '';
       }
 
+      if (state.live && !state.authUser) { openAuthModal(''); toast('Sign in to share, then press submit again.', 'amber'); return; }
       const subBtn = e.target.querySelector('button[type="submit"]');
       const origLbl = subBtn ? subBtn.textContent : '';
       if (subBtn) { subBtn.disabled = true; subBtn.textContent = 'Submitting…'; }
@@ -3297,6 +3310,7 @@
       e.preventDefault();
       if (!state.authUser) { openAuthModal(''); return; }
       const item = state.items.find(x => x.id === document.getElementById('pm-item-id').value); if (!item) return;
+      if (item.sharerUid && item.sharerUid === state.authUser.uid) { toast('This is your own item.', 'amber'); return; }
       const name = document.getElementById('pm-name').value.trim();
       const phone = cleanPhone(document.getElementById('pm-phone').value);
       const area = document.getElementById('pm-area').value;
@@ -3352,7 +3366,7 @@
           requesterUid: state.authUser.uid,
           requesterProvider: state.authUser.provider,
           requesterName: name,
-          requesterPhone: phone,
+          sharerUid: item.sharerUid || '',
           requesterZone: reqZone.id,
           requesterArea: area,
           status: 'open',
@@ -3437,7 +3451,7 @@
       const text = inp.value.trim();
       const t = state.chats.find(x => x.id === state.activeChatId);
       if (!text || !t) return;
-      const senderName = state.chatRole === 'sharer' ? 'Community Sharer' : t.requesterName;
+      const senderName = state.chatRole === 'sharer' ? 'Community Sharer' : state.chatRole === 'coordinator' ? 'Coordinator' : t.requesterName;
       await sendChatMessage(t.id, { senderRole: state.chatRole, senderName, text });
       inp.value = '';
     });
