@@ -92,12 +92,20 @@
           </div>
         </button>
 
-        <!-- Right Status + Primary CTA -->
-        <div class="flex items-center gap-2 shrink-0">
-          <span id="sync-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amberBg text-amberText border border-amber-200/80">
+        <!-- Right Status, Account & Primary CTA -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <span id="sync-badge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amberBg text-amberText border border-amber-200/80">
             <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-amberText"></span>
             <span id="sync-label">Local Demo</span>
           </span>
+
+          <!-- Sign In / Account Chip -->
+          <button type="button" id="btn-header-auth" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl border border-borderLine bg-bg hover:bg-surfaceMuted text-xs font-semibold text-ink transition-colors">
+            <span id="header-auth-dot" class="hidden w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+            <span id="header-auth-label" class="max-w-[96px] sm:max-w-[130px] truncate">Sign In</span>
+            <span id="header-quota-pill" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-sage text-primary border border-primary/15 leading-none">5/5</span>
+          </button>
+
           <button type="button" data-open-share="" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs font-semibold shadow-sm transition-colors">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
             <span class="hidden sm:inline">Share an Item</span>
@@ -120,7 +128,7 @@
             <span id="coord-nav-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amberBg text-amberText border border-amber-300 leading-none">0</span>
           </button>
         </nav>
-        <span id="sync-badge-mobile" class="sm:hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amberBg text-amberText border border-amber-200/80 shrink-0">
+        <span id="sync-badge-mobile" class="md:hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amberBg text-amberText border border-amber-200/80 shrink-0">
           <span id="sync-dot-m" class="w-1.5 h-1.5 rounded-full bg-amberText"></span>
           <span id="sync-label-m">Demo</span>
         </span>
@@ -133,7 +141,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2 font-medium">
         <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
-        <span>Coordinator Mode Active — Managing approvals, all pickup chats, photos &amp; settings.</span>
+        <span>Coordinator Mode Active — Managing approvals, pickup chats, monthly quotas, photos &amp; settings.</span>
       </div>
       <div class="flex items-center gap-2">
         <button type="button" data-nav="coordinator" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-semibold">Open Console</button>
@@ -163,7 +171,7 @@
             </p>
             <div class="flex flex-wrap items-center gap-2 pt-0.5">
               <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sage/75 text-primary border border-primary/15">Shared Growth, Not Charity</span>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-surfaceMuted text-ink border border-borderLine">Saves Household Money</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-surfaceMuted text-ink border border-borderLine">Fair 5 Requests / Month</span>
               <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#E8EFEA] text-primary border border-primary/15">Reduces Local Waste</span>
             </div>
           </div>
@@ -203,11 +211,11 @@
         <div id="category-tiles" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-4"></div>
       </div>
 
-      <!-- Feasible Pickup Zones Across Kashmir -->
+      <!-- Zones Across Kashmir -->
       <div class="bg-surface border border-borderLine rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-editorial text-lg font-bold text-primary leading-tight">Feasible Pickup Zones Across Kashmir</h2>
+            <h2 class="font-editorial text-lg font-bold text-primary leading-tight">Zones Across Kashmir</h2>
             <p class="text-[11px] sm:text-xs text-muted mt-0.5">Handovers work best inside the same corridor so items move fast with minimal travel. Select a zone to browse nearby items.</p>
           </div>
           <button type="button" id="btn-zone-all" class="hidden px-3 py-1.5 rounded-xl bg-sage text-primary text-xs font-semibold hover:bg-[#cddbcc] border border-primary/20">Show All Kashmir</button>
@@ -306,9 +314,12 @@
               <button type="button" id="btn-toggle-lookup" class="px-2.5 py-1 rounded-lg bg-sage text-primary text-[11px] font-semibold hover:bg-[#cddbcc]">Find Chat</button>
             </div>
 
-            <div id="chat-user-bar" class="hidden items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-surfaceMuted text-[11px]">
-              <span class="truncate text-ink">Active: <strong id="chat-user-label"></strong></span>
-              <button type="button" id="btn-clear-session" class="text-primary font-semibold hover:underline shrink-0">Switch</button>
+            <div id="chat-user-bar" class="hidden flex-col gap-1.5 px-2.5 py-2 rounded-lg bg-surfaceMuted text-[11px]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="truncate text-ink">Active: <strong id="chat-user-label"></strong></span>
+                <button type="button" id="btn-clear-session" class="text-primary font-semibold hover:underline shrink-0">Sign Out</button>
+              </div>
+              <div id="chat-user-quota" class="text-[10px] font-semibold text-primary"></div>
             </div>
 
             <form id="chat-lookup-form" class="hidden p-2.5 rounded-xl bg-surfaceMuted border border-borderLine space-y-2">
@@ -406,12 +417,12 @@
               <p class="text-xs text-muted">Post clean, usable books, electronics, or essentials with a real photo and your pickup zone.</p>
             </div>
             <div class="p-4 rounded-xl bg-bg border border-borderLine">
-              <div class="text-xs font-bold text-primary mb-1">2. Reviewed &amp; listed privately</div>
-              <p class="text-xs text-muted">Coordinator approval keeps listings genuine while keeping every sharer's name and phone number completely hidden from the public.</p>
+              <div class="text-xs font-bold text-primary mb-1">2. Verified &amp; fair requests</div>
+              <p class="text-xs text-muted">Requesters sign in with Google or Phone (OTP) and can request up to <strong>5 items per month</strong> to prevent repeat hoarding.</p>
             </div>
             <div class="p-4 rounded-xl bg-bg border border-borderLine">
               <div class="text-xs font-bold text-primary mb-1">3. Connect &amp; hand over locally</div>
-              <p class="text-xs text-muted">A neighbor requests pickup, gets connected in Chat, and both sides arrange a respectful daytime handover at a town hub.</p>
+              <p class="text-xs text-muted">Both sides connect privately in Chat and arrange a respectful daytime handover at a town hub.</p>
             </div>
           </div>
         </div>
@@ -462,6 +473,33 @@
             </div>
           </div>
         </div>
+
+        <!-- MaC Developers Credit Card inside Guidelines -->
+        <div class="rounded-2xl bg-[#0B1B2E] text-white p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border border-amber-400/30 shadow-sm">
+          <div class="flex items-center gap-4">
+            <img src="mac-developers-logo.png" alt="MaC Developers" class="w-11 h-11 rounded-lg object-cover border border-amber-400/40 shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <svg viewBox="0 0 120 120" class="w-11 h-11 rounded-lg border border-amber-400/40 shrink-0" style="display:none;" aria-label="MaC Developers Logo">
+              <defs>
+                <linearGradient id="macBgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0B1B2E"/><stop offset="100%" stop-color="#07111F"/></linearGradient>
+                <linearGradient id="macLeafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFA94D"/><stop offset="100%" stop-color="#E05A1E"/></linearGradient>
+                <linearGradient id="macGoldG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDE68A"/><stop offset="50%" stop-color="#D4AF37"/><stop offset="100%" stop-color="#A67C00"/></linearGradient>
+              </defs>
+              <rect width="120" height="120" rx="18" fill="url(#macBgG)"/>
+              <path d="M60 12l5 12 9-5-4 13 11 1-9 9 6 7-13-2-5 10-5-10-13 2 6-7-9-9 11-1-4-13 9 5z" fill="url(#macLeafG)"/>
+              <path d="M27 88C16 74 16 50 28 36M93 88c11-14 11-38-1-52" fill="none" stroke="url(#macGoldG)" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M21 56l7 2M19 66l8 1M23 76l7-1M99 56l-7 2M101 66l-8 1M97 76l-7-1" stroke="url(#macGoldG)" stroke-width="2.5" stroke-linecap="round"/>
+              <ellipse cx="60" cy="64" rx="26" ry="16" fill="#2A2418" stroke="url(#macGoldG)" stroke-width="3.5"/>
+              <text x="60" y="70" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="16" fill="url(#macGoldG)">MaC</text>
+              <path d="M18 90q42 18 84 0l-4 14q-38 15-76 0z" fill="#B91C1C" stroke="url(#macGoldG)" stroke-width="1.5"/>
+              <text x="60" y="103" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="8.5" letter-spacing="1.1" fill="#FDE68A">DEVELOPERS</text>
+            </svg>
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-amber-300/90 font-semibold">Platform Engineering</div>
+              <div class="text-base sm:text-lg font-bold tracking-wide text-amber-100">Developed by MaC Developers</div>
+              <p class="text-xs text-slate-300 mt-0.5">Built for circular reuse, privacy-first community sharing, and fair monthly access across Kashmir.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -470,7 +508,7 @@
       <div class="bg-surface border border-borderLine rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 class="font-editorial text-xl font-bold text-primary">Coordinator Console</h2>
-          <p class="text-xs text-muted mt-0.5">Review pending submissions across all 3 categories and 6 Kashmir zones, manage chats, cover photos &amp; backups.</p>
+          <p class="text-xs text-muted mt-0.5">Review pending submissions across all 3 categories and 6 Kashmir zones, manage chats, monthly quotas, cover photos &amp; backups.</p>
         </div>
         <button type="button" id="btn-coord-lock-main" class="px-3.5 py-2 rounded-xl bg-surfaceMuted border border-borderLine text-ink text-xs font-semibold hover:bg-[#e4dccb]">Lock Console</button>
       </div>
@@ -479,7 +517,7 @@
         <button type="button" data-ctab="approvals" class="coord-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-primary text-white">Approval Queue (<span id="ct-app-n">0</span>)</button>
         <button type="button" data-ctab="pickups" class="coord-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface border border-borderLine text-ink">Pickup Requests &amp; Chats (<span id="ct-pick-n">0</span>)</button>
         <button type="button" data-ctab="catalog" class="coord-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface border border-borderLine text-ink">Catalog &amp; Photos</button>
-        <button type="button" data-ctab="settings" class="coord-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface border border-borderLine text-ink">Settings</button>
+        <button type="button" data-ctab="settings" class="coord-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface border border-borderLine text-ink">Settings &amp; Quotas</button>
       </div>
 
       <!-- C-TAB 1: APPROVAL QUEUE -->
@@ -535,11 +573,11 @@
         </div>
       </div>
 
-      <!-- C-TAB 4: SETTINGS -->
+      <!-- C-TAB 4: SETTINGS & MONTHLY QUOTAS -->
       <div id="cpanel-settings" class="coord-panel hidden space-y-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <form id="coord-defaults-form" class="bg-surface border border-borderLine rounded-2xl p-5 space-y-3">
-            <h3 class="text-sm font-bold text-primary">Coordinator Contact Defaults (Starter Items)</h3>
+            <h3 class="text-sm font-bold text-primary">Coordinator Contact Defaults</h3>
             <div>
               <label for="cfg-coord-name" class="block text-xs font-semibold text-ink mb-1">Default Sharer Name</label>
               <input id="cfg-coord-name" type="text" class="w-full px-3 py-2 text-xs bg-bg border border-borderLine rounded-xl" />
@@ -549,6 +587,16 @@
               <input id="cfg-coord-phone" type="tel" placeholder="10-digit number" class="w-full px-3 py-2 text-xs bg-bg border border-borderLine rounded-xl" />
             </div>
             <button type="submit" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold">Save Contact Defaults</button>
+          </form>
+
+          <form id="coord-quota-form" class="bg-surface border border-borderLine rounded-2xl p-5 space-y-3">
+            <h3 class="text-sm font-bold text-primary">Monthly Request Limit</h3>
+            <div>
+              <label for="cfg-max-req" class="block text-xs font-semibold text-ink mb-1">Max Requests / User / Month</label>
+              <input id="cfg-max-req" type="number" min="1" max="30" required class="w-full px-3 py-2 text-xs bg-bg border border-borderLine rounded-xl" />
+              <p class="text-[11px] text-muted mt-1">Applied strictly per verified account &amp; phone in IST calendar month.</p>
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold">Save Limit</button>
           </form>
 
           <form id="coord-pin-change-form" class="bg-surface border border-borderLine rounded-2xl p-5 space-y-3">
@@ -561,10 +609,34 @@
           </form>
         </div>
 
+        <!-- Monthly Usage & Quota Manager Table -->
+        <div class="bg-surface border border-borderLine rounded-2xl overflow-hidden">
+          <div class="p-4 border-b border-borderLine flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-primary">Monthly Usage &amp; Quota Manager (<span id="coord-quota-month-label"></span>)</h3>
+              <p class="text-xs text-muted">Active requesters this month. Reset only in genuine cases (e.g., accidental duplicate taps).</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-surfaceMuted/80 border-b border-borderLine text-[11px] uppercase text-muted">
+                <tr>
+                  <th class="px-3 py-2.5 font-semibold">Requester</th>
+                  <th class="px-3 py-2.5 font-semibold">Provider</th>
+                  <th class="px-3 py-2.5 font-semibold">Contact (Private)</th>
+                  <th class="px-3 py-2.5 font-semibold">Used / Limit</th>
+                  <th class="px-3 py-2.5 font-semibold text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="coord-quota-tbody" class="divide-y divide-borderLine/70"></tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="bg-surface border border-borderLine rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="text-sm font-bold text-ink">Private Backup &amp; Demo Controls</h3>
-            <p class="text-xs text-muted mt-0.5">Download a coordinator-only JSON backup (includes private contact records) or reset local demo storage to the 38 starter books.</p>
+            <p class="text-xs text-muted mt-0.5">Download a coordinator-only JSON backup (includes private contact records &amp; request logs) or reset local demo storage.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button type="button" id="btn-export-json" class="px-3.5 py-2 rounded-xl bg-sage text-primary text-xs font-semibold border border-primary/20">Export Private JSON</button>
@@ -572,8 +644,13 @@
           </div>
         </div>
 
-        <div class="bg-amberBg/70 border border-amber-200 rounded-2xl p-4 text-xs text-amberText leading-relaxed">
-          <strong>Before Launching Publicly:</strong> Replace the client-side Coordinator PIN with <strong>Firebase Authentication (Email/Password)</strong> restricted to your coordinator account, and store private donor contact records in a locked Firestore subcollection protected by Security Rules so pending items and personal phone numbers cannot be read by unauthorized visitors.
+        <div class="bg-amberBg/70 border border-amber-200 rounded-2xl p-4 text-xs text-amberText leading-relaxed space-y-1.5">
+          <div class="font-bold">Before Launching Publicly (Security Checklist):</div>
+          <ul class="list-disc pl-4 space-y-1">
+            <li>Enable <strong>Google</strong> and <strong>Phone</strong> sign-in providers in Firebase Authentication and add <code>shakirmakroo-dev.github.io</code> under <strong>Authorized domains</strong>.</li>
+            <li>Enforce <strong>Firestore Security Rules</strong> (or a Cloud Function) requiring <code>request.auth.token.firebase.sign_in_provider != 'anonymous'</code> on <code>chat_threads</code> and <code>request_logs</code>, and validate the 5/month limit server-side.</li>
+            <li>Replace the client-side Coordinator PIN with <strong>Firebase Authentication (Email/Password)</strong> locked to your coordinator email so pending items and private contact details cannot be read by unauthorized visitors.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -582,14 +659,154 @@
 
   <input id="coord-photo-input" type="file" accept="image/*" capture="environment" class="hidden" />
 
+  <!-- ==================== FOOTER WITH MaC DEVELOPERS CREST ==================== -->
   <footer class="border-t border-borderLine bg-surface mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
-      <div class="font-medium">GROWING TOGETHER · Kashmir · Saving Money &amp; Protecting Our Environment Through Reuse</div>
-      <div id="footer-sync-note" class="text-[11px]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-muted">
+      <div class="text-center md:text-left space-y-0.5">
+        <div class="font-semibold text-ink">GROWING TOGETHER · Kashmir · Saving Money &amp; Protecting Our Environment Through Reuse</div>
+        <div id="footer-sync-note" class="text-[11px]"></div>
+      </div>
+
+      <!-- Dignified Compact Dark-Navy MaC Developers Credit Badge -->
+      <div class="inline-flex items-center gap-3 px-3.5 py-2 rounded-xl bg-[#0B1B2E] text-white border border-amber-400/35 shadow-sm shrink-0">
+        <img src="mac-developers-logo.png" alt="MaC Developers" class="w-11 h-11 rounded-lg object-cover border border-amber-400/40 shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <svg viewBox="0 0 120 120" class="w-11 h-11 rounded-lg border border-amber-400/40 shrink-0" style="display:none;" aria-label="MaC Developers Logo">
+          <defs>
+            <linearGradient id="macBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0B1B2E"/><stop offset="100%" stop-color="#07111F"/></linearGradient>
+            <linearGradient id="macLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFA94D"/><stop offset="100%" stop-color="#E05A1E"/></linearGradient>
+            <linearGradient id="macGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDE68A"/><stop offset="50%" stop-color="#D4AF37"/><stop offset="100%" stop-color="#A67C00"/></linearGradient>
+          </defs>
+          <rect width="120" height="120" rx="18" fill="url(#macBg)"/>
+          <path d="M60 12l5 12 9-5-4 13 11 1-9 9 6 7-13-2-5 10-5-10-13 2 6-7-9-9 11-1-4-13 9 5z" fill="url(#macLeaf)"/>
+          <path d="M27 88C16 74 16 50 28 36M93 88c11-14 11-38-1-52" fill="none" stroke="url(#macGold)" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M21 56l7 2M19 66l8 1M23 76l7-1M99 56l-7 2M101 66l-8 1M97 76l-7-1" stroke="url(#macGold)" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="60" cy="64" rx="26" ry="16" fill="#2A2418" stroke="url(#macGold)" stroke-width="3.5"/>
+          <text x="60" y="70" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="16" fill="url(#macGold)">MaC</text>
+          <path d="M18 90q42 18 84 0l-4 14q-38 15-76 0z" fill="#B91C1C" stroke="url(#macGold)" stroke-width="1.5"/>
+          <text x="60" y="103" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="8.5" letter-spacing="1.1" fill="#FDE68A">DEVELOPERS</text>
+        </svg>
+        <div class="leading-tight">
+          <div class="text-[10px] uppercase tracking-widest text-amber-300/85 font-semibold">Developed by</div>
+          <div class="text-sm font-bold tracking-wide text-amber-100">MaC Developers</div>
+        </div>
+      </div>
     </div>
   </footer>
 
   <!-- ==================== MODALS ==================== -->
+
+  <!-- Auth Modal (Google / Phone OTP Sign-In) -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4" data-backdrop>
+    <div class="bg-surface border border-borderLine rounded-2xl max-w-md w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h2 class="font-editorial text-xl sm:text-2xl font-bold text-primary">Sign In to Request Items</h2>
+          <p class="text-xs text-muted mt-0.5">Verified accounts keep Kashmir community sharing fair.</p>
+        </div>
+        <button type="button" data-close="auth-modal" class="p-1 text-muted hover:text-ink rounded-lg hover:bg-surfaceMuted">✕</button>
+      </div>
+
+      <!-- Auto-resume context banner -->
+      <div id="auth-context-banner" class="hidden p-2.5 rounded-xl bg-amberBg/80 border border-amber-300 text-xs text-amberText font-semibold"></div>
+
+      <!-- Why sign in notice -->
+      <div class="p-3 rounded-xl bg-sage/65 border border-primary/15 text-xs text-primary leading-relaxed">
+        <strong>Why sign in?</strong> One verified account (Google or Phone) helps reduce repeat/spam requests and keeps sharing fair across Kashmir — up to <strong id="auth-max-lbl">5</strong> <strong>pickup requests per calendar month</strong>.
+      </div>
+
+      <!-- Signed-out View: Two Tabs -->
+      <div id="auth-signed-out-view" class="space-y-4">
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-surfaceMuted border border-borderLine">
+          <button type="button" id="auth-tab-google" class="py-2 rounded-lg text-xs font-bold bg-surface text-primary shadow-sm">Google Sign-In</button>
+          <button type="button" id="auth-tab-phone" class="py-2 rounded-lg text-xs font-semibold text-muted hover:text-ink">Phone Number (OTP)</button>
+        </div>
+
+        <!-- Tab A: Google Sign-In -->
+        <div id="auth-panel-google" class="space-y-3">
+          <div id="auth-google-live-box" class="hidden space-y-3">
+            <button type="button" id="btn-google-popup" class="w-full py-2.5 px-4 rounded-xl border border-borderLine bg-white hover:bg-bg text-ink text-sm font-semibold flex items-center justify-center gap-2.5 shadow-sm">
+              <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.4H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.8-2.1-6.8-5H1.2v3.1C3.2 21.4 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.2C.4 8.2 0 10.1 0 12s.4 3.8 1.2 5.4l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.2 2.6 1.2 6.6l4 3.1c1-2.9 3.6-4.9 6.8-4.9z"/></svg>
+              <span>Continue with Google</span>
+            </button>
+          </div>
+
+          <form id="auth-google-demo-form" class="space-y-3">
+            <div class="p-2.5 rounded-lg bg-amberBg/70 border border-amber-200 text-[11px] text-amberText">
+              Local Demo Mode — real Google OAuth activates once Firebase Auth is connected.
+            </div>
+            <div>
+              <label for="ag-name" class="block text-xs font-semibold text-ink mb-1">Full Name <span class="text-red-600">*</span></label>
+              <input id="ag-name" type="text" required placeholder="e.g., Shakir Ahmad" class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl" />
+            </div>
+            <div>
+              <label for="ag-email" class="block text-xs font-semibold text-ink mb-1">Google Email <span class="text-red-600">*</span></label>
+              <input id="ag-email" type="email" required placeholder="you@gmail.com" class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs sm:text-sm font-semibold">Continue with Demo Google Account</button>
+          </form>
+        </div>
+
+        <!-- Tab B: Phone OTP Sign-In -->
+        <div id="auth-panel-phone" class="hidden space-y-3">
+          <div id="auth-phone-demo-banner" class="p-2.5 rounded-lg bg-amberBg/70 border border-amber-200 text-[11px] text-amberText">
+            Demo Mode: real SMS sends once Firebase Phone Auth is enabled. Enter demo code <strong>123456</strong> to verify.
+          </div>
+
+          <form id="auth-phone-send-form" class="space-y-3">
+            <div>
+              <label for="ap-phone" class="block text-xs font-semibold text-ink mb-1">Mobile Number <span class="text-red-600">*</span></label>
+              <div class="flex rounded-xl border border-borderLine bg-bg overflow-hidden focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary">
+                <span class="px-3 py-2 text-sm font-semibold text-muted bg-surfaceMuted border-r border-borderLine">+91</span>
+                <input id="ap-phone" type="tel" required inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" class="flex-1 px-3 py-2 text-sm bg-transparent focus:outline-none" />
+              </div>
+              <div id="ap-phone-err" class="hidden text-[11px] font-semibold text-red-700 mt-1">Enter a valid 10-digit Indian mobile number.</div>
+            </div>
+            <div id="recaptcha-container"></div>
+            <button type="submit" id="btn-send-otp" class="w-full py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs sm:text-sm font-semibold">Send OTP</button>
+          </form>
+
+          <form id="auth-phone-verify-form" class="hidden space-y-3 pt-2 border-t border-borderLine">
+            <div>
+              <label for="ap-otp" class="block text-xs font-semibold text-ink mb-1">Enter 6-digit OTP <span class="text-red-600">*</span></label>
+              <input id="ap-otp" type="text" required inputmode="numeric" maxlength="6" placeholder="123456" class="w-full px-3 py-2 text-sm tracking-widest text-center font-bold bg-bg border border-borderLine rounded-xl" />
+              <div id="ap-otp-err" class="hidden text-[11px] font-semibold text-red-700 mt-1"></div>
+            </div>
+            <button type="submit" id="btn-verify-otp" class="w-full py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs sm:text-sm font-semibold">Verify &amp; Sign In</button>
+          </form>
+        </div>
+
+        <div id="auth-err" class="hidden p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs font-semibold text-red-700"></div>
+      </div>
+
+      <!-- Signed-in Account View -->
+      <div id="auth-signed-in-view" class="hidden space-y-4">
+        <div class="p-4 rounded-xl bg-bg border border-borderLine space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-bold text-ink text-sm" id="acct-name"></div>
+            <span id="acct-provider-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sage text-primary border border-primary/20"></span>
+          </div>
+          <div class="text-xs text-muted" id="acct-contact"></div>
+          <div class="pt-2 border-t border-borderLine space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-ink" id="acct-quota-text"></span>
+              <span class="text-muted" id="acct-reset-text"></span>
+            </div>
+            <div class="w-full h-2.5 bg-surfaceMuted rounded-full overflow-hidden">
+              <div id="acct-quota-bar" class="h-full transition-all" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 justify-end">
+          <button type="button" id="btn-acct-chats" class="px-4 py-2 rounded-xl bg-sage text-primary text-xs font-bold border border-primary/20">My Chats</button>
+          <button type="button" id="btn-acct-signout" class="px-4 py-2 rounded-xl bg-red-50 text-red-700 text-xs font-bold border border-red-200">Sign Out</button>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-borderLine text-center text-[10px] text-muted font-medium">
+        Secured &amp; developed by <strong class="text-ink">MaC Developers</strong>
+      </div>
+    </div>
+  </div>
 
   <!-- Share an Item Modal (Public Submission -> Pending Approval) -->
   <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-3 sm:p-4" data-backdrop>
@@ -608,13 +825,11 @@
         </div>
 
         <form id="share-form" class="space-y-4">
-          <!-- Category Selector Pills -->
           <div>
             <label class="block text-xs font-bold text-ink mb-1.5">Category <span class="text-red-600">*</span></label>
             <div id="s-cat-pills" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <!-- Photo Upload (Required for public submissions) -->
           <div class="p-3.5 rounded-xl bg-surfaceMuted/70 border border-borderLine space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-1">
               <label for="s-photo" class="text-xs font-bold text-ink">Item / Cover Photo <span id="s-photo-req-tag" class="text-red-600">* (Required)</span></label>
@@ -632,7 +847,6 @@
             </div>
           </div>
 
-          <!-- Item Title & Duplicate Warning -->
           <div>
             <label for="s-title" class="block text-xs font-semibold text-ink mb-1">Item Title <span class="text-red-600">*</span></label>
             <input id="s-title" type="text" required placeholder="e.g., Class 12 Chemistry Set, Study Lamp, Laptop Backpack" class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl" />
@@ -641,7 +855,6 @@
             </div>
           </div>
 
-          <!-- Subcategory & Condition -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label for="s-subcat" class="block text-xs font-semibold text-ink mb-1">Subcategory <span class="text-red-600">*</span></label>
@@ -681,7 +894,6 @@
             </div>
           </div>
 
-          <!-- Dynamic Category-Specific Optional Fields -->
           <div id="s-dynamic-fields" class="p-3.5 rounded-xl bg-bg border border-borderLine space-y-3"></div>
 
           <div>
@@ -727,7 +939,7 @@
 
   <!-- Request Pickup & Connect Modal -->
   <div id="pickup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" data-backdrop>
-    <div class="bg-surface border border-borderLine rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 shadow-xl space-y-4">
+    <div class="bg-surface border border-borderLine rounded-2xl max-w-md w-full max-h-[92vh] overflow-y-auto p-5 shadow-xl space-y-4">
       <div class="flex items-start justify-between gap-2">
         <div class="flex items-center gap-3 min-w-0">
           <img id="pm-cover" src="" alt="" class="w-14 h-14 object-cover rounded-lg border border-borderLine shrink-0" />
@@ -740,6 +952,19 @@
         <button type="button" data-close="pickup-modal" class="p-1 text-muted hover:text-ink rounded-lg hover:bg-surfaceMuted">✕</button>
       </div>
 
+      <!-- Monthly Request Quota Meter -->
+      <div id="pm-quota-box" class="p-3 rounded-xl border bg-bg border-borderLine space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] font-semibold">
+          <span id="pm-quota-text" class="text-ink">Requests used: 0 / 5</span>
+          <span id="pm-quota-reset" class="text-muted"></span>
+        </div>
+        <div class="w-full h-2 bg-surfaceMuted rounded-full overflow-hidden">
+          <div id="pm-quota-bar" class="h-full bg-primary transition-all" style="width:0%"></div>
+        </div>
+        <div id="pm-limit-banner" class="hidden pt-1 text-xs font-semibold text-red-700 leading-snug"></div>
+        <div id="pm-limit-history" class="hidden pt-1 space-y-1 text-[11px] text-muted border-t border-borderLine/70"></div>
+      </div>
+
       <form id="pickup-form" class="space-y-3">
         <input type="hidden" id="pm-item-id" />
         <div>
@@ -747,7 +972,10 @@
           <input id="pm-name" type="text" required placeholder="Enter your name" class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl" />
         </div>
         <div>
-          <label for="pm-phone" class="block text-xs font-semibold text-ink mb-1">Phone / WhatsApp Number <span class="text-red-600">*</span></label>
+          <div class="flex items-center justify-between mb-1">
+            <label for="pm-phone" class="block text-xs font-semibold text-ink">Phone / WhatsApp Number <span class="text-red-600">*</span></label>
+            <span id="pm-phone-verified" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-sage text-primary border border-primary/20">Verified</span>
+          </div>
           <input id="pm-phone" type="tel" required placeholder="10-digit mobile number" class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl" />
           <div id="pm-phone-err" class="hidden text-[11px] font-semibold text-red-700 mt-1">Please enter a valid 10-digit Indian mobile number.</div>
         </div>
@@ -765,7 +993,7 @@
         </div>
         <div class="flex justify-end gap-2 pt-1">
           <button type="button" data-close="pickup-modal" class="px-4 py-2 rounded-xl border border-borderLine text-xs font-semibold text-muted hover:bg-surfaceMuted">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs font-semibold shadow-sm">Confirm Pickup &amp; Open Chat</button>
+          <button type="submit" id="pm-submit-btn" class="px-4 py-2 rounded-xl bg-primary hover:bg-primaryLight disabled:bg-slate-400 disabled:cursor-not-allowed text-white text-xs font-semibold shadow-sm">Confirm Pickup &amp; Open Chat</button>
         </div>
       </form>
     </div>
@@ -836,7 +1064,7 @@
       <div class="flex items-start justify-between">
         <div>
           <h3 class="font-editorial text-xl font-bold text-primary">Coordinator Login</h3>
-          <p class="text-xs text-muted mt-0.5">Enter your PIN to manage approvals, chats, photos &amp; settings.</p>
+          <p class="text-xs text-muted mt-0.5">Enter your PIN to manage approvals, chats, quotas, photos &amp; settings.</p>
         </div>
         <button type="button" data-close="pin-modal" class="p-1 text-muted hover:text-ink rounded-lg">✕</button>
       </div>
@@ -856,7 +1084,7 @@
   <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" data-backdrop>
     <div class="bg-surface border border-borderLine rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-3.5">
       <h3 class="font-editorial text-lg font-bold text-primary">Reset Local Demo Data?</h3>
-      <p class="text-xs text-muted">This will restore the 38 starter books (68 units) and clear any locally saved demo chats and pending items.</p>
+      <p class="text-xs text-muted">This will restore the 38 starter books (68 units) and clear any locally saved demo chats, pending items, and request logs.</p>
       <div class="flex justify-end gap-2">
         <button type="button" data-close="reset-modal" class="px-4 py-2 rounded-xl border border-borderLine text-xs font-semibold text-muted">Cancel</button>
         <button type="button" id="btn-confirm-reset" class="px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-semibold">Yes, Reset Data</button>
@@ -886,12 +1114,14 @@
   <!-- ==================== MAIN APPLICATION SCRIPT ==================== -->
   <script>
     const LS = {
-      items: 'growing_together_items_v2',
-      chats: 'growing_together_chats_v2',
-      messages: 'growing_together_messages_v2',
-      settings: 'growing_together_settings_v2',
-      user: 'growing_together_user_v2',
-      legacyBooks: 'growing_together_books_v1'
+      items: 'growing_together_items_v4',
+      chats: 'growing_together_chats_v4',
+      messages: 'growing_together_messages_v4',
+      settings: 'growing_together_settings_v4',
+      user: 'growing_together_user_v4',
+      authUser: 'growing_together_auth_v4',
+      requestLogs: 'growing_together_request_logs_v4',
+      legacyItems: ['growing_together_items_v3', 'growing_together_items_v2', 'growing_together_books_v1']
     };
 
     const CATEGORIES = ['Books', 'Electronics', 'Other'];
@@ -908,7 +1138,6 @@
       Other: ['Bags / Backpacks', 'Stationery / Supplies', 'Kitchenware / Homeware', 'Baby / Kids Gear', 'Sports / Fitness', 'Tools / Hardware', 'Other Useful Item']
     };
 
-    // 6 feasible pickup zones covering all 10 districts of the Kashmir Valley
     const ZONES = [
       {
         id: 'srinagar_hub',
@@ -1004,13 +1233,11 @@
 
     // Exact 38 real starter Books (5 Owner Hold = 13 units, 33 Available = 55 units; total 68 units)
     const STARTER_RAW = [
-      // 5 Owner Hold entries (13 units)
       ['#1', 'Usmania Coaching Centre — Botany Module 1', 'Coaching Notes', 'Class 11–12 / NEET', 'Biology', 1, 'owner_hold', 'Kaiser Sir (K.D Sir)', ''],
       ['#28', 'Aakash Medical — Class XI Study Packages 5 & 6', 'NEET / JEE / Competitive', 'Partial NEET/XI set', 'PCB Set', 6, 'owner_hold', 'Aakash Educational Services', ''],
       ['#29', 'Aakash — Capsule Course for NEET, Module-1', 'NEET / JEE / Competitive', 'NEET', 'PCB Set', 4, 'owner_hold', 'Aakash Educational Services', ''],
       ['#30', 'Instant Notes — Physics Class 11th, Vol. 2', 'School / JKBOSE / NCERT', 'Class 11 · Revised 2025 Rationalised', 'Physics', 1, 'owner_hold', 'B.A. Pandow & S.A. Shah', '2025'],
       ['#47', 'KIE — Class XII Targeted NEET Physics, Module 16: AC & EM Waves', 'NEET / JEE / Competitive', 'NEET / Class 12', 'Physics', 1, 'owner_hold', 'Kashmir Institute of Excellence', ''],
-      // 33 Available entries (55 units)
       ['#2', 'GRB New Era Chemistry Class XII Part I & II', 'School / JKBOSE / NCERT', 'Class 12', 'Chemistry', 2, 'available', 'Tandon / Virmani / Singh', ''],
       ['#3', 'Errorless Physics Vol. 1 & 2, 2019 ed.', 'NEET / JEE / Competitive', 'Objective MCQ practice', 'Physics', 2, 'available', 'UBD 1960', '2019'],
       ['#4', "Pradeep's New Course Chemistry Class XII Vol. I & II", 'School / JKBOSE / NCERT', 'Class 12', 'Chemistry', 2, 'available', 'Kheterpal / Dhawan / Kapil', ''],
@@ -1070,15 +1297,26 @@
 
     // Dynamic Firebase module handle (loaded only when __firebase_config is defined)
     let fb = null;
+    let recaptchaVerifier = null;
+    let phoneConfirmationResult = null;
+    let demoPendingPhone = '';
 
     const state = {
       live: false, db: null, auth: null,
       appId: typeof __app_id !== 'undefined' ? __app_id : 'growing-together',
       items: [],
       chats: [],
+      requestLogs: [],
       messagesByThread: {},
-      settings: { coordinatorPin: '2026', coordinatorName: 'Growing Together Library', coordinatorPhone: '' },
-      user: null,
+      settings: {
+        coordinatorPin: '2026',
+        coordinatorName: 'Growing Together Library',
+        coordinatorPhone: '',
+        maxRequestsPerMonth: 5
+      },
+      user: null,       // local chat/pickup form preference
+      authUser: null,   // verified Google or Phone OTP user { uid, provider, name, email, phone }
+      pendingRequestItemId: null,
       coordUnlocked: false,
       tab: 'explore',
       coordTab: 'approvals',
@@ -1104,7 +1342,7 @@
 
     const svgCache = new Map();
 
-    // ==================== HELPERS ====================
+    // ==================== HELPERS & IST MONTH QUOTA ====================
     function esc(s) {
       return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     }
@@ -1115,6 +1353,10 @@
       if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
       return d;
     }
+    function maskPhone(raw) {
+      const p = cleanPhone(raw);
+      return p.length >= 4 ? `+91 ••••${p.slice(-4)}` : 'Phone User';
+    }
     function makeChatCode() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       let out = 'GT-';
@@ -1123,6 +1365,68 @@
     }
     function makeId(prefix = 'gt') {
       return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+    }
+    function getISTMonthInfo() {
+      const now = new Date();
+      // IST offset = UTC + 5h30m
+      const ist = new Date(now.getTime() + (330 + now.getTimezoneOffset()) * 60000);
+      const y = ist.getFullYear();
+      const m = ist.getMonth(); // 0-11
+      const monthKey = `${y}-${String(m + 1).padStart(2, '0')}`;
+      const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const monthLabel = `${months[m]} ${y}`;
+      const nextM = (m + 1) % 12;
+      const nextY = m === 11 ? y + 1 : y;
+      const resetLabel = `1 ${months[nextM]} ${nextY}`;
+      return { monthKey, monthLabel, resetLabel };
+    }
+    function getMaxRequests() {
+      const n = parseInt(state.settings.maxRequestsPerMonth, 10);
+      return (n >= 1 && n <= 30) ? n : 5;
+    }
+    function getUserMonthlyUsage(account, phoneOptional = '') {
+      const { monthKey, monthLabel, resetLabel } = getISTMonthInfo();
+      const max = getMaxRequests();
+      const uid = account?.uid || '';
+      const phones = new Set();
+      const acctPhone = cleanPhone(account?.phone || '');
+      const optPhone = cleanPhone(phoneOptional || '');
+      if (acctPhone.length === 10) phones.add(acctPhone);
+      if (optPhone.length === 10) phones.add(optPhone);
+
+      const seen = new Set();
+      const matched = [];
+
+      for (const log of state.requestLogs) {
+        if ((log.monthKey || '') !== monthKey) continue;
+        const lPhone = cleanPhone(log.phone || '');
+        const hitUid = uid && log.uid === uid;
+        const hitPhone = lPhone.length === 10 && phones.has(lPhone);
+        if (hitUid || hitPhone) {
+          const key = log.chatCode || log.id;
+          if (!seen.has(key)) {
+            seen.add(key);
+            matched.push(log);
+          }
+        }
+      }
+      // Fallback check against chat_threads for any legacy threads in same month
+      for (const t of state.chats) {
+        const tMonth = t.monthKey || '';
+        if (tMonth !== monthKey) continue;
+        const rPhone = cleanPhone(t.requesterPhone || '');
+        const hitUid = uid && t.requesterUid === uid;
+        const hitPhone = rPhone.length === 10 && phones.has(rPhone);
+        if (hitUid || hitPhone) {
+          const key = t.chatCode || t.id;
+          if (!seen.has(key)) {
+            seen.add(key);
+            matched.push({ id: t.id, itemTitle: t.itemTitle, chatCode: t.chatCode, createdAt: t.createdAt, monthKey });
+          }
+        }
+      }
+      const used = matched.length;
+      return { used, max, remaining: Math.max(0, max - used), limitReached: used >= max, monthKey, monthLabel, resetLabel, logs: matched };
     }
     function isApproved(item) { return (item.approvalStatus || 'approved') === 'approved'; }
     function formatTime(ts) {
@@ -1143,10 +1447,7 @@
     function openModal(id) { const m = document.getElementById(id); if (!m) return; m.classList.remove('hidden'); m.classList.add('flex'); }
     function closeModal(id) { const m = document.getElementById(id); if (!m) return; m.classList.add('hidden'); m.classList.remove('flex'); }
 
-    // Zone lookup & backward-compatible inference for existing South Kashmir / town entries
-    function getZoneById(zoneId) {
-      return ZONES.find(z => z.id === zoneId) || ZONES[2];
-    }
+    function getZoneById(zoneId) { return ZONES.find(z => z.id === zoneId) || ZONES[2]; }
     function findZoneForTown(town) {
       const target = String(town || '').trim().toLowerCase();
       if (!target) return null;
@@ -1161,9 +1462,7 @@
       if (/anantnag|arwani|bijbehara|qazigund|dooru|mattan|shangus|kokernag|pahalgam|kulgam|yaripora|frisal|south kashmir/.test(target)) return getZoneById('anantnag_kulgam');
       return null;
     }
-    function formatTownLabel(t) {
-      return t === 'South Kashmir' ? 'South Kashmir (Anantnag / Kulgam belt)' : t;
-    }
+    function formatTownLabel(t) { return t === 'South Kashmir' ? 'South Kashmir (Anantnag / Kulgam belt)' : t; }
     function buildOptGroupTownsHtml() {
       return ZONES.map(z =>
         `<optgroup label="${esc(z.name)} — ${esc(z.feasibility)}">` +
@@ -1171,9 +1470,7 @@
         `</optgroup>`
       ).join('');
     }
-    function isRemoteTown(t) {
-      return /\*|seasonal/i.test(String(t || ''));
-    }
+    function isRemoteTown(t) { return /\*|seasonal/i.test(String(t || '')); }
 
     function normalizeLegacyItem(raw) {
       const inferredZone = ZONES.some(z => z.id === raw.zone)
@@ -1229,7 +1526,6 @@
       return lines;
     }
 
-    // ==================== BESPOKE CATEGORY SVG COVERS ====================
     function generateItemCoverSvg(item) {
       const key = `${item.id}|${item.category}|${item.title}|${item.count}|${JSON.stringify(item.specifics || {})}`;
       if (svgCache.has(key)) return svgCache.get(key);
@@ -1269,7 +1565,6 @@
 
     function getCover(item) { return item.photoDataUrl ? item.photoDataUrl : generateItemCoverSvg(item); }
 
-    // ==================== IMAGE COMPRESSION ====================
     function compressImage(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1293,7 +1588,7 @@
       });
     }
 
-    // ==================== PERSISTENCE (LOCAL DEMO + OPTIONAL LIVE FIRESTORE) ====================
+    // ==================== PERSISTENCE ====================
     function setSyncBadge(isLive) {
       state.live = isLive;
       const b = document.getElementById('sync-badge');
@@ -1303,10 +1598,10 @@
       const dm = document.getElementById('sync-dot-m');
       const lm = document.getElementById('sync-label-m');
       const cls = isLive ? 'bg-sage text-primary border border-primary/15' : 'bg-amberBg text-amberText border border-amber-200/80';
-      b.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ' + cls;
+      b.className = 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ' + cls;
       d.className = 'w-1.5 h-1.5 rounded-full ' + (isLive ? 'bg-primary' : 'bg-amberText');
       l.textContent = isLive ? 'Live Sync' : 'Local Demo';
-      bm.className = 'sm:hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0 ' + cls;
+      bm.className = 'md:hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0 ' + cls;
       dm.className = 'w-1.5 h-1.5 rounded-full ' + (isLive ? 'bg-primary' : 'bg-amberText');
       lm.textContent = isLive ? 'Live' : 'Demo';
       document.getElementById('footer-sync-note').textContent = isLive ? 'Connected: Live Sync' : 'Running in Local Demo Mode (saved in browser)';
@@ -1318,8 +1613,11 @@
         localStorage.setItem(LS.chats, JSON.stringify(state.chats));
         localStorage.setItem(LS.messages, JSON.stringify(state.messagesByThread));
         localStorage.setItem(LS.settings, JSON.stringify(state.settings));
+        localStorage.setItem(LS.requestLogs, JSON.stringify(state.requestLogs));
         if (state.user) localStorage.setItem(LS.user, JSON.stringify(state.user));
         else localStorage.removeItem(LS.user);
+        if (state.authUser) localStorage.setItem(LS.authUser, JSON.stringify(state.authUser));
+        else localStorage.removeItem(LS.authUser);
       } catch (e) { toast('Storage full — try a smaller photo', 'error'); }
     }
 
@@ -1327,19 +1625,24 @@
       try {
         let itemsRaw = JSON.parse(localStorage.getItem(LS.items) || 'null');
         if (!Array.isArray(itemsRaw) || !itemsRaw.length) {
-          const legacy = JSON.parse(localStorage.getItem(LS.legacyBooks) || 'null');
-          if (Array.isArray(legacy) && legacy.length) itemsRaw = legacy.map(normalizeLegacyItem);
-          else itemsRaw = STARTER_ITEMS.map(x => ({ ...x }));
+          for (const k of LS.legacyItems) {
+            const legacy = JSON.parse(localStorage.getItem(k) || 'null');
+            if (Array.isArray(legacy) && legacy.length) {
+              itemsRaw = legacy.filter(x => x && CATEGORIES.includes(x.category)).map(normalizeLegacyItem);
+              if (itemsRaw.length) break;
+            }
+          }
+          if (!Array.isArray(itemsRaw) || !itemsRaw.length) itemsRaw = STARTER_ITEMS.map(x => ({ ...x }));
         } else {
-          itemsRaw = itemsRaw
-            .filter(x => x && CATEGORIES.includes(x.category))
-            .map(normalizeLegacyItem);
+          itemsRaw = itemsRaw.filter(x => x && CATEGORIES.includes(x.category)).map(normalizeLegacyItem);
           if (!itemsRaw.length) itemsRaw = STARTER_ITEMS.map(x => ({ ...x }));
         }
         state.items = itemsRaw;
         state.chats = JSON.parse(localStorage.getItem(LS.chats) || '[]') || [];
+        state.requestLogs = JSON.parse(localStorage.getItem(LS.requestLogs) || '[]') || [];
         state.messagesByThread = JSON.parse(localStorage.getItem(LS.messages) || '{}') || {};
         state.user = JSON.parse(localStorage.getItem(LS.user) || 'null');
+        state.authUser = JSON.parse(localStorage.getItem(LS.authUser) || 'null');
         const s = JSON.parse(localStorage.getItem(LS.settings) || 'null');
         if (s && typeof s === 'object') state.settings = { ...state.settings, ...s };
         saveLocal();
@@ -1349,7 +1652,7 @@
     }
 
     window.addEventListener('storage', e => {
-      if (!state.live && [LS.items, LS.chats, LS.messages, LS.settings].includes(e.key)) {
+      if (!state.live && [LS.items, LS.chats, LS.messages, LS.settings, LS.requestLogs, LS.authUser].includes(e.key)) {
         loadLocal();
         renderAll();
       }
@@ -1357,6 +1660,7 @@
 
     function itemsCol() { return fb.collection(state.db, 'artifacts', state.appId, 'public', 'data', 'items'); }
     function chatsCol() { return fb.collection(state.db, 'artifacts', state.appId, 'public', 'data', 'chat_threads'); }
+    function reqLogsCol() { return fb.collection(state.db, 'artifacts', state.appId, 'public', 'data', 'request_logs'); }
     function msgsCol(tid) { return fb.collection(state.db, 'artifacts', state.appId, 'public', 'data', 'chat_threads', tid, 'messages'); }
     function setsDoc() { return fb.doc(state.db, 'artifacts', state.appId, 'public', 'data', 'settings', 'main'); }
 
@@ -1364,34 +1668,50 @@
     async function addItem(item) {
       const id = item.id || makeId('item');
       const rec = { ...item, id, createdAt: item.createdAt || Date.now() };
-      if (state.live && fb) {
-        await fb.setDoc(fb.doc(itemsCol(), id), rec);
-      } else {
-        state.items.unshift(rec);
-        saveLocal();
-        renderAll();
-      }
+      if (state.live && fb) await fb.setDoc(fb.doc(itemsCol(), id), rec);
+      else { state.items.unshift(rec); saveLocal(); renderAll(); }
       return id;
     }
 
     async function updateItem(id, patch) {
-      if (state.live && fb) {
-        await fb.updateDoc(fb.doc(itemsCol(), id), patch);
-      } else {
+      if (state.live && fb) await fb.updateDoc(fb.doc(itemsCol(), id), patch);
+      else {
         const idx = state.items.findIndex(x => x.id === id);
-        if (idx >= 0) {
-          state.items[idx] = { ...state.items[idx], ...patch };
-          saveLocal();
-          renderAll();
-        }
+        if (idx >= 0) { state.items[idx] = { ...state.items[idx], ...patch }; saveLocal(); renderAll(); }
       }
     }
 
     async function removeItem(id) {
+      if (state.live && fb) await fb.deleteDoc(fb.doc(itemsCol(), id));
+      else { state.items = state.items.filter(x => x.id !== id); saveLocal(); renderAll(); }
+    }
+
+    async function recordRequestLog(log) {
+      const id = `${log.monthKey}_${makeId('req')}`;
+      const rec = { ...log, id, createdAt: log.createdAt || Date.now() };
       if (state.live && fb) {
-        await fb.deleteDoc(fb.doc(itemsCol(), id));
+        await fb.setDoc(fb.doc(reqLogsCol(), id), rec);
       } else {
-        state.items = state.items.filter(x => x.id !== id);
+        state.requestLogs.unshift(rec);
+        saveLocal();
+      }
+      return id;
+    }
+
+    async function resetUserMonthQuota(uid, phone) {
+      const { monthKey } = getISTMonthInfo();
+      const targetPhone = cleanPhone(phone || '');
+      const toRemove = state.requestLogs.filter(l => {
+        if (l.monthKey !== monthKey) return false;
+        const hitUid = uid && l.uid === uid;
+        const hitPhone = targetPhone.length === 10 && cleanPhone(l.phone || '') === targetPhone;
+        return hitUid || hitPhone;
+      });
+      if (state.live && fb) {
+        for (const r of toRemove) await fb.deleteDoc(fb.doc(reqLogsCol(), r.id));
+      } else {
+        const ids = new Set(toRemove.map(r => r.id));
+        state.requestLogs = state.requestLogs.filter(l => !ids.has(l.id));
         saveLocal();
         renderAll();
       }
@@ -1419,15 +1739,10 @@
 
     async function updateThread(tid, patch) {
       const updated = { ...patch, updatedAt: Date.now() };
-      if (state.live && fb) {
-        await fb.updateDoc(fb.doc(chatsCol(), tid), updated);
-      } else {
+      if (state.live && fb) await fb.updateDoc(fb.doc(chatsCol(), tid), updated);
+      else {
         const idx = state.chats.findIndex(x => x.id === tid);
-        if (idx >= 0) {
-          state.chats[idx] = { ...state.chats[idx], ...updated };
-          saveLocal();
-          renderAll();
-        }
+        if (idx >= 0) { state.chats[idx] = { ...state.chats[idx], ...updated }; saveLocal(); renderAll(); }
       }
     }
 
@@ -1449,21 +1764,39 @@
       }
     }
 
+    function mapFirebaseUser(u) {
+      if (!u || u.isAnonymous) return null;
+      const isPhone = !!u.phoneNumber || (u.providerData || []).some(p => p.providerId === 'phone');
+      const cleanPh = cleanPhone(u.phoneNumber || '');
+      return {
+        uid: u.uid,
+        provider: isPhone ? 'phone' : 'google',
+        name: u.displayName || (isPhone ? maskPhone(cleanPh) : (u.email || 'Member').split('@')[0]),
+        email: u.email || '',
+        phone: cleanPh
+      };
+    }
+
     async function boot() {
       populateTownSelects();
-      try { state.user = JSON.parse(localStorage.getItem(LS.user) || 'null'); } catch (e) {}
       try {
         if (typeof __firebase_config === 'undefined' || !__firebase_config) throw new Error('offline');
         const [appMod, authMod, fsMod] = await Promise.all([
-          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
-          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js'),
-          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
         ]);
         fb = {
           initializeApp: appMod.initializeApp,
           getAuth: authMod.getAuth,
           signInAnonymously: authMod.signInAnonymously,
           signInWithCustomToken: authMod.signInWithCustomToken,
+          GoogleAuthProvider: authMod.GoogleAuthProvider,
+          signInWithPopup: authMod.signInWithPopup,
+          RecaptchaVerifier: authMod.RecaptchaVerifier,
+          signInWithPhoneNumber: authMod.signInWithPhoneNumber,
+          signOut: authMod.signOut,
+          onAuthStateChanged: authMod.onAuthStateChanged,
           getFirestore: fsMod.getFirestore,
           collection: fsMod.collection,
           doc: fsMod.doc,
@@ -1481,9 +1814,13 @@
         state.db = fb.getFirestore(app);
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
           await fb.signInWithCustomToken(state.auth, __initial_auth_token);
-        } else {
+        } else if (!state.auth.currentUser) {
           await fb.signInAnonymously(state.auth);
         }
+        fb.onAuthStateChanged(state.auth, u => {
+          state.authUser = mapFirebaseUser(u);
+          renderAll();
+        });
         const snap = await fb.getDocs(itemsCol());
         if (snap.empty) {
           for (const item of STARTER_ITEMS) await fb.setDoc(fb.doc(itemsCol(), item.id), item);
@@ -1491,6 +1828,7 @@
         setSyncBadge(true);
         fb.onSnapshot(itemsCol(), s => { state.items = s.docs.map(d => normalizeLegacyItem({ ...d.data(), id: d.id })); renderAll(); });
         fb.onSnapshot(chatsCol(), s => { state.chats = s.docs.map(d => ({ ...d.data(), id: d.id })); renderAll(); });
+        fb.onSnapshot(reqLogsCol(), s => { state.requestLogs = s.docs.map(d => ({ ...d.data(), id: d.id })); renderAll(); });
         fb.onSnapshot(setsDoc(), s => { if (s.exists()) state.settings = { ...state.settings, ...s.data() }; });
       } catch (e) {
         fb = null;
@@ -1569,6 +1907,35 @@
       }
     }
 
+    function updatePickupQuotaUI(phoneTyped = '') {
+      const u = getUserMonthlyUsage(state.authUser, phoneTyped);
+      const pct = Math.min(100, Math.round((u.used / u.max) * 100));
+      document.getElementById('pm-quota-text').textContent = `Requests used in ${u.monthLabel}: ${u.used} / ${u.max} · ${u.remaining} remaining`;
+      document.getElementById('pm-quota-reset').textContent = `Resets ${u.resetLabel}`;
+      const bar = document.getElementById('pm-quota-bar');
+      bar.style.width = `${pct}%`;
+      bar.className = 'h-full transition-all ' + (u.used >= u.max ? 'bg-red-600' : u.used === u.max - 1 ? 'bg-amber-500' : 'bg-primary');
+
+      const banner = document.getElementById('pm-limit-banner');
+      const hist = document.getElementById('pm-limit-history');
+      const btn = document.getElementById('pm-submit-btn');
+
+      if (u.limitReached) {
+        banner.classList.remove('hidden');
+        banner.textContent = `Monthly limit reached (${u.used}/${u.max} requests used in ${u.monthLabel}). Next request opens on ${u.resetLabel}.`;
+        hist.classList.remove('hidden');
+        hist.innerHTML = `<div class="font-semibold text-ink">Your requests this month:</div>` +
+          u.logs.map((l, idx) => `<div>${idx + 1}. ${esc(l.itemTitle || 'Item')} <span class="opacity-70">(${esc(l.chatCode || '')})</span></div>`).join('');
+        btn.disabled = true;
+        btn.textContent = `Monthly Limit Reached (${u.used}/${u.max})`;
+      } else {
+        banner.classList.add('hidden');
+        hist.classList.add('hidden');
+        btn.disabled = false;
+        btn.textContent = 'Confirm Pickup & Open Chat';
+      }
+    }
+
     function subscribeThreadMessages(tid) {
       if (state.chatUnsub) { state.chatUnsub(); state.chatUnsub = null; }
       if (!state.live || !fb || !tid) return;
@@ -1595,17 +1962,119 @@
 
     function getAccessibleChats() {
       if (state.coordUnlocked) return [...state.chats].sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
-      const phone = cleanPhone(state.user?.phone || '');
+      const uid = state.authUser?.uid || '';
+      const phone = cleanPhone(state.authUser?.phone || state.user?.phone || '');
       const lq = String(state.lookupQuery || '').trim().toUpperCase();
       return state.chats.filter(c => {
+        if (uid && c.requesterUid === uid) return true;
         if (phone && (cleanPhone(c.requesterPhone) === phone || cleanPhone(c.sharerPhone) === phone)) return true;
         if (lq && (String(c.chatCode || '').toUpperCase() === lq || cleanPhone(c.requesterPhone) === cleanPhone(lq) || cleanPhone(c.sharerPhone) === cleanPhone(lq))) return true;
         return false;
       }).sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
     }
 
+    // ==================== AUTH MODAL & FLOWS ====================
+    function openAuthModal(contextTitle = '') {
+      const ctx = document.getElementById('auth-context-banner');
+      document.getElementById('auth-err').classList.add('hidden');
+      document.getElementById('auth-max-lbl').textContent = getMaxRequests();
+
+      if (state.authUser) {
+        document.getElementById('auth-signed-out-view').classList.add('hidden');
+        document.getElementById('auth-signed-in-view').classList.remove('hidden');
+        ctx.classList.add('hidden');
+        const u = getUserMonthlyUsage(state.authUser);
+        document.getElementById('acct-name').textContent = state.authUser.name || 'Member';
+        document.getElementById('acct-provider-badge').textContent = state.authUser.provider === 'phone' ? 'Phone Verified' : 'Google Account';
+        document.getElementById('acct-contact').textContent = state.authUser.provider === 'phone' ? `+91 ${state.authUser.phone}` : state.authUser.email;
+        document.getElementById('acct-quota-text').textContent = `${u.used} / ${u.max} requests used (${u.monthLabel})`;
+        document.getElementById('acct-reset-text').textContent = `Resets ${u.resetLabel}`;
+        const bar = document.getElementById('acct-quota-bar');
+        bar.style.width = `${Math.min(100, Math.round((u.used / u.max) * 100))}%`;
+        bar.className = 'h-full transition-all ' + (u.used >= u.max ? 'bg-red-600' : u.used === u.max - 1 ? 'bg-amber-500' : 'bg-primary');
+      } else {
+        document.getElementById('auth-signed-out-view').classList.remove('hidden');
+        document.getElementById('auth-signed-in-view').classList.add('hidden');
+        if (contextTitle) {
+          ctx.classList.remove('hidden');
+          ctx.textContent = `Sign in to request "${contextTitle}"`;
+        } else ctx.classList.add('hidden');
+
+        // Toggle Live vs Demo views
+        document.getElementById('auth-google-live-box').classList.toggle('hidden', !state.live);
+        document.getElementById('auth-google-demo-form').classList.toggle('hidden', state.live);
+        document.getElementById('auth-phone-demo-banner').classList.toggle('hidden', state.live);
+        document.getElementById('auth-phone-verify-form').classList.add('hidden');
+        document.getElementById('ap-phone-err').classList.add('hidden');
+        document.getElementById('ap-otp-err').classList.add('hidden');
+      }
+      openModal('auth-modal');
+    }
+
+    function finishSignIn(acct) {
+      state.authUser = acct;
+      if (acct.phone) state.user = { ...(state.user || {}), name: acct.name, phone: acct.phone };
+      saveLocal();
+      closeModal('auth-modal');
+      renderAll();
+      toast(`Signed in as ${acct.name}`);
+      if (state.pendingRequestItemId) {
+        const pid = state.pendingRequestItemId;
+        state.pendingRequestItemId = null;
+        openPickupModal(pid);
+      }
+    }
+
+    function requireAuthAndRequest(itemId) {
+      const item = state.items.find(x => x.id === itemId);
+      if (!item) return;
+      if (!state.authUser) {
+        state.pendingRequestItemId = itemId;
+        openAuthModal(item.title);
+        return;
+      }
+      openPickupModal(itemId);
+    }
+
+    function openPickupModal(itemId) {
+      const i = state.items.find(x => x.id === itemId);
+      if (!i) return;
+      document.getElementById('pm-item-id').value = i.id;
+      document.getElementById('pm-cover').src = getCover(i);
+      document.getElementById('pm-title').textContent = i.title;
+      document.getElementById('pm-meta').textContent = `${i.category} · ${getZoneById(i.zone).name} · ${i.area || 'Kashmir'}`;
+
+      const nameEl = document.getElementById('pm-name');
+      const phoneEl = document.getElementById('pm-phone');
+      const verBadge = document.getElementById('pm-phone-verified');
+
+      nameEl.value = state.authUser?.name || state.user?.name || '';
+      if (state.authUser?.provider === 'phone' && state.authUser?.phone) {
+        phoneEl.value = state.authUser.phone;
+        phoneEl.readOnly = true;
+        phoneEl.classList.add('bg-surfaceMuted', 'cursor-not-allowed');
+        verBadge.classList.remove('hidden');
+      } else {
+        phoneEl.value = state.authUser?.phone || state.user?.phone || '';
+        phoneEl.readOnly = false;
+        phoneEl.classList.remove('bg-surfaceMuted', 'cursor-not-allowed');
+        verBadge.classList.add('hidden');
+      }
+
+      const pmArea = document.getElementById('pm-area');
+      if (state.user?.area && [...pmArea.options].some(o => o.value === state.user.area)) pmArea.value = state.user.area;
+      else pmArea.value = i.area;
+
+      updatePickupFeasibilityNotice();
+      updatePickupQuotaUI(phoneEl.value);
+      document.getElementById('pm-msg').value = `Assalam-u-Alaikum! I'd love to request "${i.title}". When is a good time for pickup?`;
+      document.getElementById('pm-phone-err').classList.add('hidden');
+      openModal('pickup-modal');
+    }
+
     // ==================== RENDERING ====================
     function renderAll() {
+      renderHeaderAuth();
       renderStatsAndTiles();
       renderZonesPanel();
       renderExplore();
@@ -1613,6 +2082,26 @@
       renderCoordinator();
       document.getElementById('coord-bar').classList.toggle('hidden', !state.coordUnlocked);
       document.getElementById('chat-coord-pill').classList.toggle('hidden', !state.coordUnlocked);
+    }
+
+    function renderHeaderAuth() {
+      const dot = document.getElementById('header-auth-dot');
+      const lbl = document.getElementById('header-auth-label');
+      const pill = document.getElementById('header-quota-pill');
+      if (state.authUser) {
+        const u = getUserMonthlyUsage(state.authUser);
+        dot.classList.remove('hidden');
+        dot.className = 'w-2 h-2 rounded-full shrink-0 ' + (state.authUser.provider === 'phone' ? 'bg-emerald-600' : 'bg-blue-600');
+        lbl.textContent = state.authUser.provider === 'phone' ? maskPhone(state.authUser.phone) : (state.authUser.name.split(' ')[0] || 'Account');
+        pill.classList.remove('hidden');
+        pill.textContent = `${u.remaining}/${u.max}`;
+        pill.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none border ' +
+          (u.limitReached ? 'bg-red-50 text-red-700 border-red-200' : u.remaining === 1 ? 'bg-amberBg text-amberText border-amber-300' : 'bg-sage text-primary border-primary/15');
+      } else {
+        dot.classList.add('hidden');
+        lbl.textContent = 'Sign In';
+        pill.classList.add('hidden');
+      }
     }
 
     function renderZonesPanel() {
@@ -1843,9 +2332,15 @@
     function renderChats() {
       const threads = getAccessibleChats();
       const userBar = document.getElementById('chat-user-bar');
-      if (state.user?.phone) {
+      if (state.authUser) {
+        const u = getUserMonthlyUsage(state.authUser);
+        userBar.classList.remove('hidden'); userBar.classList.add('flex');
+        document.getElementById('chat-user-label').textContent = `${state.authUser.name} (${state.authUser.provider === 'phone' ? 'Phone' : 'Google'})`;
+        document.getElementById('chat-user-quota').textContent = `${u.used} / ${u.max} requests this month · ${u.remaining} left`;
+      } else if (state.user?.phone) {
         userBar.classList.remove('hidden'); userBar.classList.add('flex');
         document.getElementById('chat-user-label').textContent = `${state.user.name || 'User'} · ${state.user.phone}`;
+        document.getElementById('chat-user-quota').textContent = '';
       } else {
         userBar.classList.add('hidden'); userBar.classList.remove('flex');
       }
@@ -1985,6 +2480,7 @@
       if (!state.coordUnlocked) return;
       document.getElementById('cfg-coord-name').value = state.settings.coordinatorName || '';
       document.getElementById('cfg-coord-phone').value = state.settings.coordinatorPhone || '';
+      document.getElementById('cfg-max-req').value = getMaxRequests();
 
       const pending = state.items.filter(i => i.approvalStatus === 'pending');
       document.getElementById('cpanel-approvals').innerHTML = pending.length ? pending.map(i => `
@@ -2008,21 +2504,54 @@
           </div>
         </div>`).join('') : `<div class="bg-surface border border-borderLine rounded-2xl p-8 text-center text-xs text-muted">No pending submissions waiting for approval.</div>`;
 
-      document.getElementById('coord-pickups-list').innerHTML = state.chats.length ? state.chats.map(t => `
-        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div class="space-y-0.5">
-            <div class="flex flex-wrap items-center gap-2"><span class="font-bold text-primary">${esc(t.chatCode)}</span> ${statusPill(t.status)} <strong class="text-ink">${esc(t.itemTitle)}</strong></div>
-            <div class="text-muted"><strong>Requester:</strong> ${esc(t.requesterName)} (${esc(t.requesterPhone)}) · ${esc(t.requesterArea)}</div>
-            <div class="text-muted"><strong>Sharer:</strong> ${esc(t.sharerName)} ${t.sharerPhone ? `(${esc(t.sharerPhone)})` : ''}</div>
-          </div>
-          <div class="flex flex-wrap gap-1.5 shrink-0">
-            <button type="button" data-open-chat="${esc(t.id)}" class="px-3 py-1.5 rounded-lg bg-sage text-primary font-bold">Open Chat</button>
-            ${['open', 'confirmed'].includes(t.status) ? `
-              <button type="button" data-coord-handover="${esc(t.id)}" class="px-3 py-1.5 rounded-lg bg-primary text-white font-bold">Mark Handed Over</button>
-              <button type="button" data-coord-release="${esc(t.id)}" class="px-3 py-1.5 rounded-lg border border-borderLine text-ink font-semibold">Re-list</button>` : ''}
-          </div>
-        </div>`).join('') : `<div class="p-8 text-center text-xs text-muted">No pickup requests or active chats yet.</div>`;
+      document.getElementById('coord-pickups-list').innerHTML = state.chats.length ? state.chats.map(t => {
+        const prov = t.requesterProvider === 'phone' ? 'Phone OTP' : t.requesterProvider === 'google' ? 'Google' : 'Verified';
+        const u = getUserMonthlyUsage({ uid: t.requesterUid || '', phone: t.requesterPhone || '' });
+        return `
+          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="space-y-0.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-bold text-primary">${esc(t.chatCode)}</span>
+                ${statusPill(t.status)}
+                <span class="px-1.5 py-0.5 rounded bg-surfaceMuted text-[10px] font-bold text-ink">${esc(prov)}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${u.limitReached ? 'bg-red-50 text-red-700' : 'bg-sage text-primary'}">${u.used}/${u.max} mo</span>
+                <strong class="text-ink">${esc(t.itemTitle)}</strong>
+              </div>
+              <div class="text-muted"><strong>Requester:</strong> ${esc(t.requesterName)} (${esc(t.requesterPhone)}) · ${esc(t.requesterArea)}</div>
+              <div class="text-muted"><strong>Sharer:</strong> ${esc(t.sharerName)} ${t.sharerPhone ? `(${esc(t.sharerPhone)})` : ''}</div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 shrink-0">
+              <button type="button" data-open-chat="${esc(t.id)}" class="px-3 py-1.5 rounded-lg bg-sage text-primary font-bold">Open Chat</button>
+              ${['open', 'confirmed'].includes(t.status) ? `
+                <button type="button" data-coord-handover="${esc(t.id)}" class="px-3 py-1.5 rounded-lg bg-primary text-white font-bold">Mark Handed Over</button>
+                <button type="button" data-coord-release="${esc(t.id)}" class="px-3 py-1.5 rounded-lg border border-borderLine text-ink font-semibold">Re-list</button>` : ''}
+            </div>
+          </div>`;
+      }).join('') : `<div class="p-8 text-center text-xs text-muted">No pickup requests or active chats yet.</div>`;
 
+      // Monthly Usage & Quota Manager Table
+      const { monthKey, monthLabel } = getISTMonthInfo();
+      document.getElementById('coord-quota-month-label').textContent = monthLabel;
+      const maxReq = getMaxRequests();
+      const map = new Map();
+      state.requestLogs.filter(l => l.monthKey === monthKey).forEach(l => {
+        const key = l.uid || cleanPhone(l.phone) || l.email;
+        if (!map.has(key)) map.set(key, { uid: l.uid || '', provider: l.provider || 'google', email: l.email || '', phone: cleanPhone(l.phone || ''), name: l.name || l.email || maskPhone(l.phone), count: 0 });
+        map.get(key).count++;
+      });
+      const rows = [...map.values()].sort((a, b) => b.count - a.count);
+      document.getElementById('coord-quota-tbody').innerHTML = rows.length ? rows.map(r => `
+        <tr>
+          <td class="px-3 py-2 font-semibold text-ink">${esc(r.name)}</td>
+          <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-surfaceMuted text-ink">${esc(r.provider === 'phone' ? 'Phone OTP' : 'Google')}</span></td>
+          <td class="px-3 py-2 text-muted">${esc(r.email || '')}${r.email && r.phone ? ' · ' : ''}${esc(r.phone || '')}</td>
+          <td class="px-3 py-2 font-bold ${r.count >= maxReq ? 'text-red-700' : 'text-primary'}">${r.count} / ${maxReq}</td>
+          <td class="px-3 py-2 text-right">
+            <button type="button" data-reset-quota-uid="${esc(r.uid)}" data-reset-quota-phone="${esc(r.phone)}" class="px-2.5 py-1 rounded-lg bg-amberBg text-amberText border border-amber-300 text-[11px] font-semibold">Reset Month</button>
+          </td>
+        </tr>`).join('') : `<tr><td colspan="5" class="px-3 py-6 text-center text-muted">No pickup requests recorded in ${esc(monthLabel)} yet.</td></tr>`;
+
+      // Catalog & Photos
       const pub = state.items.filter(isApproved);
       const real = pub.filter(i => i.hasRealPhoto && i.photoDataUrl).length;
       const pct = pub.length ? Math.round((real / pub.length) * 100) : 0;
@@ -2156,6 +2685,115 @@
     }
 
     // ==================== EVENT LISTENERS ====================
+    document.getElementById('btn-header-auth').addEventListener('click', () => openAuthModal(''));
+    document.getElementById('auth-tab-google').addEventListener('click', () => {
+      document.getElementById('auth-tab-google').className = 'py-2 rounded-lg text-xs font-bold bg-surface text-primary shadow-sm';
+      document.getElementById('auth-tab-phone').className = 'py-2 rounded-lg text-xs font-semibold text-muted hover:text-ink';
+      document.getElementById('auth-panel-google').classList.remove('hidden');
+      document.getElementById('auth-panel-phone').classList.add('hidden');
+    });
+    document.getElementById('auth-tab-phone').addEventListener('click', () => {
+      document.getElementById('auth-tab-phone').className = 'py-2 rounded-lg text-xs font-bold bg-surface text-primary shadow-sm';
+      document.getElementById('auth-tab-google').className = 'py-2 rounded-lg text-xs font-semibold text-muted hover:text-ink';
+      document.getElementById('auth-panel-phone').classList.remove('hidden');
+      document.getElementById('auth-panel-google').classList.add('hidden');
+    });
+
+    // Real Firebase Google Popup Sign-In
+    document.getElementById('btn-google-popup').addEventListener('click', async () => {
+      const errEl = document.getElementById('auth-err');
+      errEl.classList.add('hidden');
+      try {
+        const provider = new fb.GoogleAuthProvider();
+        const res = await fb.signInWithPopup(state.auth, provider);
+        finishSignIn(mapFirebaseUser(res.user));
+      } catch (err) {
+        errEl.classList.remove('hidden');
+        errEl.textContent = err.message || 'Google sign-in failed.';
+      }
+    });
+
+    // Demo Google Sign-In
+    document.getElementById('auth-google-demo-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('ag-name').value.trim();
+      const email = document.getElementById('ag-email').value.trim().toLowerCase();
+      if (!name || !email) return;
+      finishSignIn({ uid: 'demo-g-' + email.replace(/[^a-z0-9]/g, ''), provider: 'google', name, email, phone: '' });
+    });
+
+    // Phone OTP Send
+    document.getElementById('auth-phone-send-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const ph = cleanPhone(document.getElementById('ap-phone').value);
+      const errEl = document.getElementById('ap-phone-err');
+      const authErr = document.getElementById('auth-err');
+      authErr.classList.add('hidden');
+      if (ph.length !== 10) { errEl.classList.remove('hidden'); return; }
+      errEl.classList.add('hidden');
+
+      if (state.live && fb) {
+        try {
+          if (!recaptchaVerifier) {
+            recaptchaVerifier = new fb.RecaptchaVerifier(state.auth, 'recaptcha-container', { size: 'normal' });
+          }
+          phoneConfirmationResult = await fb.signInWithPhoneNumber(state.auth, '+91' + ph, recaptchaVerifier);
+          demoPendingPhone = ph;
+          document.getElementById('auth-phone-verify-form').classList.remove('hidden');
+          toast('OTP sent via SMS!');
+        } catch (err) {
+          authErr.classList.remove('hidden');
+          authErr.textContent = err.message || 'Could not send OTP. Check Firebase Phone Auth settings.';
+        }
+      } else {
+        demoPendingPhone = ph;
+        document.getElementById('auth-phone-verify-form').classList.remove('hidden');
+        document.getElementById('ap-otp').focus();
+        toast('Demo mode: enter 123456 to verify');
+      }
+    });
+
+    // Phone OTP Verify
+    document.getElementById('auth-phone-verify-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const code = document.getElementById('ap-otp').value.trim();
+      const otpErr = document.getElementById('ap-otp-err');
+      otpErr.classList.add('hidden');
+
+      if (state.live && fb && phoneConfirmationResult) {
+        try {
+          const res = await phoneConfirmationResult.confirm(code);
+          finishSignIn(mapFirebaseUser(res.user));
+        } catch (err) {
+          otpErr.classList.remove('hidden');
+          otpErr.textContent = err.message || 'Invalid OTP code.';
+        }
+      } else {
+        if (code !== '123456') {
+          otpErr.classList.remove('hidden');
+          otpErr.textContent = 'Invalid demo code. Enter 123456.';
+          return;
+        }
+        finishSignIn({ uid: 'demo-p-' + demoPendingPhone, provider: 'phone', name: maskPhone(demoPendingPhone), email: '', phone: demoPendingPhone });
+      }
+    });
+
+    document.getElementById('btn-acct-chats').addEventListener('click', () => { closeModal('auth-modal'); switchTab('chats'); });
+    async function signOutUser() {
+      if (state.live && fb && state.auth) {
+        try { await fb.signOut(state.auth); await fb.signInAnonymously(state.auth); } catch (e) {}
+      }
+      state.authUser = null;
+      state.user = null;
+      state.activeChatId = null;
+      saveLocal();
+      closeModal('auth-modal');
+      renderAll();
+      toast('Signed out');
+    }
+    document.getElementById('btn-acct-signout').addEventListener('click', signOutUser);
+    document.getElementById('btn-clear-session').addEventListener('click', signOutUser);
+
     document.addEventListener('click', async e => {
       if (e.target.hasAttribute('data-backdrop')) { e.target.classList.add('hidden'); e.target.classList.remove('flex'); return; }
       const cls = e.target.closest('[data-close]'); if (cls) { closeModal(cls.dataset.close); return; }
@@ -2227,22 +2865,7 @@
       const req = e.target.closest('[data-req]');
       if (req) {
         if (req.dataset.closeFirst) closeModal(req.dataset.closeFirst);
-        const i = state.items.find(x => x.id === req.dataset.req); if (!i) return;
-        document.getElementById('pm-item-id').value = i.id;
-        document.getElementById('pm-cover').src = getCover(i);
-        document.getElementById('pm-title').textContent = i.title;
-        document.getElementById('pm-meta').textContent = `${i.category} · ${getZoneById(i.zone).name} · ${i.area || 'Kashmir'}`;
-        document.getElementById('pm-name').value = state.user?.name || '';
-        document.getElementById('pm-phone').value = state.user?.phone || '';
-        if (state.user?.area && [...document.getElementById('pm-area').options].some(o => o.value === state.user.area)) {
-          document.getElementById('pm-area').value = state.user.area;
-        } else {
-          document.getElementById('pm-area').value = i.area;
-        }
-        updatePickupFeasibilityNotice();
-        document.getElementById('pm-msg').value = `Assalam-u-Alaikum! I'd love to request "${i.title}". When is a good time for pickup?`;
-        document.getElementById('pm-phone-err').classList.add('hidden');
-        openModal('pickup-modal');
+        requireAuthAndRequest(req.dataset.req);
         return;
       }
 
@@ -2272,6 +2895,12 @@
       }
 
       // Coordinator Actions
+      const rq = e.target.closest('[data-reset-quota-uid]');
+      if (rq && state.coordUnlocked) {
+        await resetUserMonthQuota(rq.dataset.resetQuotaUid, rq.dataset.resetQuotaPhone);
+        toast('Monthly quota reset for user');
+        return;
+      }
       const app = e.target.closest('[data-approve]');
       if (app && state.coordUnlocked) { await updateItem(app.dataset.approve, { approvalStatus: 'approved', status: 'available' }); toast('Approved & published!'); return; }
       const rej = e.target.closest('[data-reject]');
@@ -2327,6 +2956,7 @@
     document.getElementById('s-zone').addEventListener('change', e => populateShareTowns(e.target.value));
     document.getElementById('s-area').addEventListener('change', updateShareZoneNote);
     document.getElementById('pm-area').addEventListener('change', updatePickupFeasibilityNotice);
+    document.getElementById('pm-phone').addEventListener('input', e => updatePickupQuotaUI(e.target.value));
 
     document.getElementById('share-form').addEventListener('submit', async e => {
       e.preventDefault();
@@ -2380,9 +3010,10 @@
     });
     document.getElementById('btn-share-another').addEventListener('click', () => openShareModal(state.shareCategory));
 
-    // Pickup Request -> Chat Connection
+    // Pickup Request -> Enforce Auth & 5/Month Limit -> Chat Connection
     document.getElementById('pickup-form').addEventListener('submit', async e => {
       e.preventDefault();
+      if (!state.authUser) { openAuthModal(''); return; }
       const item = state.items.find(x => x.id === document.getElementById('pm-item-id').value); if (!item) return;
       const name = document.getElementById('pm-name').value.trim();
       const phone = cleanPhone(document.getElementById('pm-phone').value);
@@ -2391,9 +3022,17 @@
       if (phone.length !== 10) { document.getElementById('pm-phone-err').classList.remove('hidden'); return; }
       document.getElementById('pm-phone-err').classList.add('hidden');
 
+      const usage = getUserMonthlyUsage(state.authUser, phone);
+      if (usage.limitReached) {
+        updatePickupQuotaUI(phone);
+        toast(`Monthly limit reached (${usage.used}/${usage.max}). Resets ${usage.resetLabel}`, 'error');
+        return;
+      }
+
       state.user = { name, phone, area };
       saveLocal();
 
+      const { monthKey } = getISTMonthInfo();
       const chatCode = makeChatCode();
       const itemZone = getZoneById(item.zone);
       const reqZone = findZoneForTown(area) || itemZone;
@@ -2403,6 +3042,7 @@
 
       const tid = await createChatThread({
         chatCode,
+        monthKey,
         itemId: item.id,
         itemTitle: item.title,
         itemCategory: item.category,
@@ -2411,6 +3051,8 @@
         itemCover: item.photoDataUrl || '',
         sharerName: item.sharerName || state.settings.coordinatorName || 'Growing Together Library',
         sharerPhone: item.sharerPhone || state.settings.coordinatorPhone || '',
+        requesterUid: state.authUser.uid,
+        requesterProvider: state.authUser.provider,
         requesterName: name,
         requesterPhone: phone,
         requesterZone: reqZone.id,
@@ -2421,6 +3063,19 @@
         lastMessage: msg || `Pickup requested by ${name}`,
         lastSenderRole: msg ? 'requester' : 'system'
       }, firstMsgs);
+
+      await recordRequestLog({
+        uid: state.authUser.uid,
+        provider: state.authUser.provider,
+        name,
+        email: state.authUser.email || '',
+        phone,
+        monthKey,
+        itemId: item.id,
+        itemTitle: item.title,
+        itemCategory: item.category,
+        chatCode
+      });
 
       await updateItem(item.id, { status: 'reserved', activeChatId: tid, chatCode });
       closeModal('pickup-modal');
@@ -2474,9 +3129,6 @@
       if (found.length) { openChatById(found[0].id); toast(`Opened ${found[0].chatCode}`); }
       else toast('No matching chat found', 'amber');
     });
-    document.getElementById('btn-clear-session').addEventListener('click', () => {
-      state.user = null; state.lookupQuery = ''; state.activeChatId = null; saveLocal(); renderChats();
-    });
 
     // Filters & Exports
     document.getElementById('cat-search').addEventListener('input', e => { state.search = e.target.value; renderExplore(); });
@@ -2510,12 +3162,8 @@
     document.getElementById('btn-wa-copy-again').addEventListener('click', () => {
       const ta = document.getElementById('wa-text');
       try {
-        if (navigator.clipboard?.writeText) {
-          navigator.clipboard.writeText(ta.value);
-        } else {
-          ta.select();
-          document.execCommand('copy');
-        }
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(ta.value);
+        else { ta.select(); document.execCommand('copy'); }
         toast('Copied!');
       } catch (e) {
         try { ta.select(); document.execCommand('copy'); toast('Copied!'); } catch (err) {}
@@ -2580,6 +3228,14 @@
       if (state.live && fb) await fb.setDoc(setsDoc(), state.settings, { merge: true }); else saveLocal();
       toast('Contact defaults saved');
     });
+    document.getElementById('coord-quota-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const val = Math.max(1, Math.min(30, parseInt(document.getElementById('cfg-max-req').value, 10) || 5));
+      state.settings.maxRequestsPerMonth = val;
+      if (state.live && fb) await fb.setDoc(setsDoc(), state.settings, { merge: true }); else saveLocal();
+      renderAll();
+      toast(`Monthly limit set to ${val}`);
+    });
     document.getElementById('coord-pin-change-form').addEventListener('submit', async e => {
       e.preventDefault();
       const np = document.getElementById('cfg-new-pin').value.trim();
@@ -2590,7 +3246,7 @@
       toast('Coordinator PIN updated');
     });
     document.getElementById('btn-export-json').addEventListener('click', () => {
-      const data = { exportedAt: new Date().toISOString(), items: state.items, chats: state.chats, messagesByThread: state.messagesByThread };
+      const data = { exportedAt: new Date().toISOString(), items: state.items, chats: state.chats, requestLogs: state.requestLogs, messagesByThread: state.messagesByThread };
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
       a.download = 'growing-together-backup.json'; a.click();
@@ -2599,12 +3255,12 @@
     document.getElementById('btn-open-reset-modal').addEventListener('click', () => openModal('reset-modal'));
     document.getElementById('btn-confirm-reset').addEventListener('click', () => {
       state.items = STARTER_ITEMS.map(x => ({ ...x }));
-      state.chats = []; state.messagesByThread = {}; state.activeChatId = null;
+      state.chats = []; state.requestLogs = []; state.messagesByThread = {}; state.activeChatId = null;
       saveLocal(); closeModal('reset-modal'); renderAll(); toast('Demo data reset to 38 starter books');
     });
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') ['share-modal','pickup-modal','detail-modal','edit-modal','pin-modal','reset-modal','wa-modal'].forEach(closeModal);
+      if (e.key === 'Escape') ['auth-modal','share-modal','pickup-modal','detail-modal','edit-modal','pin-modal','reset-modal','wa-modal'].forEach(closeModal);
     });
 
     boot();
