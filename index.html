@@ -96,7 +96,7 @@
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <span id="sync-badge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amberBg text-amberText border border-amber-200/80">
             <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-amberText"></span>
-            <span id="sync-label">Connecting…</span>
+            <span id="sync-label">Local Demo</span>
           </span>
 
           <!-- Sign In / Account Chip -->
@@ -130,7 +130,7 @@
         </nav>
         <span id="sync-badge-mobile" class="md:hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amberBg text-amberText border border-amber-200/80 shrink-0">
           <span id="sync-dot-m" class="w-1.5 h-1.5 rounded-full bg-amberText"></span>
-          <span id="sync-label-m">…</span>
+          <span id="sync-label-m">Demo</span>
         </span>
       </div>
     </div>
@@ -141,20 +141,12 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2 font-medium">
         <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
-        <span>Coordinator Mode Active (<span id="coord-bar-email">makrooshakir@gmail.com</span>) — Approvals, private contacts, chats, quotas &amp; settings.</span>
+        <span>Coordinator Mode Active (makrooshakir@gmail.com) — Managing approvals, private contacts, chats &amp; quotas.</span>
       </div>
       <div class="flex items-center gap-2">
         <button type="button" data-nav="coordinator" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-semibold">Open Console</button>
-        <button type="button" id="btn-coord-lock-top" class="px-2.5 py-1 rounded-lg bg-amberBg text-amberText font-semibold">Sign Out</button>
+        <button type="button" id="btn-coord-lock-top" class="px-2.5 py-1 rounded-lg bg-amberBg text-amberText font-semibold">Lock</button>
       </div>
-    </div>
-  </div>
-
-  <!-- Live Sync Error Banner (if Security Rules aren't published yet) -->
-  <div id="fb-alert-banner" class="hidden bg-red-50 border-b border-red-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 text-xs text-red-800 flex flex-wrap items-center justify-between gap-2">
-      <span id="fb-alert-text" class="font-medium"></span>
-      <button type="button" id="btn-fb-alert-close" class="px-2 py-0.5 rounded bg-red-100 hover:bg-red-200 font-semibold">Dismiss</button>
     </div>
   </div>
 
@@ -179,7 +171,7 @@
             </p>
             <div class="flex flex-wrap items-center gap-2 pt-0.5">
               <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sage/75 text-primary border border-primary/15">Shared Growth, Not Charity</span>
-              <span id="hero-quota-badge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-surfaceMuted text-ink border border-borderLine">Fair 5 Requests / Month</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-surfaceMuted text-ink border border-borderLine">Fair 5 Requests / Month</span>
               <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#E8EFEA] text-primary border border-primary/15">Reduces Local Waste</span>
             </div>
           </div>
@@ -331,7 +323,7 @@
             </div>
 
             <form id="chat-lookup-form" class="hidden p-2.5 rounded-xl bg-surfaceMuted border border-borderLine space-y-2">
-              <div class="text-[11px] font-semibold text-ink">Filter your chats by 10-digit Phone or Code (e.g. GT-48K2)</div>
+              <div class="text-[11px] font-semibold text-ink">Find chat by 10-digit Phone or Code (e.g. GT-48K2)</div>
               <div class="flex gap-1.5">
                 <input id="chat-lookup-input" type="text" placeholder="Phone or GT-XXXX" class="flex-1 min-w-0 px-2.5 py-1.5 text-xs bg-white border border-borderLine rounded-lg" />
                 <button type="submit" class="px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold shrink-0">Open</button>
@@ -350,10 +342,10 @@
               </svg>
             </div>
             <h3 class="font-editorial text-xl font-bold text-primary">Connected Pickup Conversations</h3>
-            <p class="text-xs sm:text-sm text-muted max-w-sm">When a signed-in neighbor requests pickup for an item, both Sharer and Requester connect privately here with direct Call, WhatsApp, and chat.</p>
+            <p class="text-xs sm:text-sm text-muted max-w-sm">When a neighbor requests pickup for any book, gadget, or useful item, both Sharer and Requester connect right here with direct Call, WhatsApp, and chat.</p>
             <div class="flex flex-wrap justify-center gap-2 pt-1">
               <button type="button" data-nav="explore" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold">Explore Available Items</button>
-              <button type="button" id="btn-empty-signin" class="px-4 py-2 rounded-xl border border-borderLine text-ink text-xs font-semibold hover:bg-surfaceMuted">Sign In to View My Chats</button>
+              <button type="button" id="btn-empty-lookup" class="px-4 py-2 rounded-xl border border-borderLine text-ink text-xs font-semibold hover:bg-surfaceMuted">Find Chat by Phone / Code</button>
             </div>
           </div>
 
@@ -394,7 +386,7 @@
             <div class="border-t border-borderLine bg-surface p-3 space-y-2">
               <div id="ch-quick-replies" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
               <form id="ch-compose-form" class="flex items-center gap-2">
-                <input id="ch-msg-input" type="text" maxlength="2000" placeholder="Write a message to coordinate pickup…"
+                <input id="ch-msg-input" type="text" placeholder="Write a message to coordinate pickup…"
                   class="flex-1 px-3.5 py-2.5 text-sm bg-bg border border-borderLine rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" />
                 <button type="submit" class="px-4 py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shrink-0">
                   <span>Send</span>
@@ -422,11 +414,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3">
             <div class="p-4 rounded-xl bg-bg border border-borderLine">
               <div class="text-xs font-bold text-primary mb-1">1. Share what's extra</div>
-              <p class="text-xs text-muted">Sign in with Google and post clean, usable books, electronics, or essentials with a real photo and your pickup zone.</p>
+              <p class="text-xs text-muted">Post clean, usable books, electronics, or essentials with a real photo and your pickup zone.</p>
             </div>
             <div class="p-4 rounded-xl bg-bg border border-borderLine">
               <div class="text-xs font-bold text-primary mb-1">2. Verified &amp; fair requests</div>
-              <p class="text-xs text-muted">Requesters sign in with Google and can request up to <strong id="guide-max-lbl">5</strong> <strong>items per month</strong> to prevent repeat hoarding.</p>
+              <p class="text-xs text-muted">Requesters sign in with Google and can request up to <strong>5 items per month</strong> to prevent repeat hoarding. (Phone OTP will be added later.)</p>
             </div>
             <div class="p-4 rounded-xl bg-bg border border-borderLine">
               <div class="text-xs font-bold text-primary mb-1">3. Connect &amp; hand over locally</div>
@@ -474,7 +466,7 @@
             <div class="bg-sage/55 border border-primary/20 rounded-2xl p-5 space-y-2">
               <div class="text-sm font-bold text-primary">Privacy &amp; Safe Local Handover</div>
               <ul class="text-xs sm:text-sm text-ink/90 list-disc pl-4 space-y-1">
-                <li><strong>Sharer privacy:</strong> Your real name and phone number are stored privately and never displayed on the public catalog, search, or exports.</li>
+                <li><strong>Sharer privacy:</strong> Your real name and phone number are never displayed on the public catalog, search, or exports.</li>
                 <li>Meet at daytime public spots, town chowks, or highway bus hubs in your zone.</li>
                 <li>Test electronics briefly together during handover.</li>
               </ul>
@@ -483,10 +475,10 @@
         </div>
 
         <!-- MaC Developers Credit Card inside Guidelines -->
-        <!-- Note: Inline SVG crest used to avoid 404 console errors; upload mac-developers-logo.png later if desired -->
         <div class="rounded-2xl bg-[#0B1B2E] text-white p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border border-amber-400/30 shadow-sm">
           <div class="flex items-center gap-4">
-            <svg viewBox="0 0 120 120" class="w-11 h-11 rounded-lg border border-amber-400/40 shrink-0" aria-label="MaC Developers Logo">
+            <img src="mac-developers-logo.png" alt="MaC Developers" class="w-11 h-11 rounded-lg object-cover border border-amber-400/40 shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <svg viewBox="0 0 120 120" class="w-11 h-11 rounded-lg border border-amber-400/40 shrink-0" style="display:none;" aria-label="MaC Developers Logo">
               <defs>
                 <linearGradient id="macBgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0B1B2E"/><stop offset="100%" stop-color="#07111F"/></linearGradient>
                 <linearGradient id="macLeafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFA94D"/><stop offset="100%" stop-color="#E05A1E"/></linearGradient>
@@ -518,10 +510,7 @@
           <h2 class="font-editorial text-xl font-bold text-primary">Coordinator Console</h2>
           <p class="text-xs text-muted mt-0.5">Review pending submissions across all 3 categories and 6 Kashmir zones, manage chats, monthly quotas, cover photos &amp; backups.</p>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" id="btn-seed-starter" class="hidden px-3.5 py-2 rounded-xl bg-sage text-primary border border-primary/20 text-xs font-semibold hover:bg-[#cddbcc]">Seed 38 Starter Books</button>
-          <button type="button" id="btn-coord-lock-main" class="px-3.5 py-2 rounded-xl bg-surfaceMuted border border-borderLine text-ink text-xs font-semibold hover:bg-[#e4dccb]">Sign Out</button>
-        </div>
+        <button type="button" id="btn-coord-lock-main" class="px-3.5 py-2 rounded-xl bg-surfaceMuted border border-borderLine text-ink text-xs font-semibold hover:bg-[#e4dccb]">Lock Console</button>
       </div>
 
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
@@ -588,21 +577,16 @@
       <div id="cpanel-settings" class="coord-panel hidden space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <form id="coord-defaults-form" class="bg-surface border border-borderLine rounded-2xl p-5 space-y-3">
-            <h3 class="text-sm font-bold text-primary">Coordinator Contact Settings</h3>
+            <h3 class="text-sm font-bold text-primary">Coordinator Contact Defaults</h3>
             <div>
-              <label for="cfg-coord-name" class="block text-xs font-semibold text-ink mb-1">Internal Default Name (Private)</label>
+              <label for="cfg-coord-name" class="block text-xs font-semibold text-ink mb-1">Default Sharer Name</label>
               <input id="cfg-coord-name" type="text" class="w-full px-3 py-2 text-xs bg-bg border border-borderLine rounded-xl" />
             </div>
             <div>
-              <label for="cfg-coord-phone" class="block text-xs font-semibold text-ink mb-1">Internal Phone (Private)</label>
+              <label for="cfg-coord-phone" class="block text-xs font-semibold text-ink mb-1">Public Helpline WhatsApp (Optional)</label>
               <input id="cfg-coord-phone" type="tel" placeholder="10-digit number" class="w-full px-3 py-2 text-xs bg-bg border border-borderLine rounded-xl" />
             </div>
-            <div>
-              <label for="cfg-coord-pub-phone" class="block text-xs font-semibold text-ink mb-1">Public Helpline / WhatsApp (Optional)</label>
-              <input id="cfg-coord-pub-phone" type="tel" placeholder="Leave blank to keep hidden" class="w-full px-3 py-2 text-xs bg-bg border border-borderLine rounded-xl" />
-              <p class="text-[10px] text-muted mt-1">If filled, shown inside pickup chats for coordination when a donor keeps their number private.</p>
-            </div>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold">Save Contact Settings</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold">Save Contact Defaults</button>
           </form>
 
           <form id="coord-quota-form" class="bg-surface border border-borderLine rounded-2xl p-5 space-y-3">
@@ -610,18 +594,21 @@
             <div>
               <label for="cfg-max-req" class="block text-xs font-semibold text-ink mb-1">Max Requests / User / Month</label>
               <input id="cfg-max-req" type="number" min="1" max="30" required class="w-full px-3 py-2 text-xs bg-bg border border-borderLine rounded-xl" />
-              <p class="text-[11px] text-muted mt-1">Enforced server-side via Firestore Security Rules per verified account in the IST calendar month.</p>
+              <p class="text-[11px] text-muted mt-1">Applied strictly per verified account &amp; phone in IST calendar month.</p>
             </div>
             <button type="submit" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold">Save Limit</button>
           </form>
 
-          <div class="bg-surface border border-borderLine rounded-2xl p-5 space-y-3">
-            <h3 class="text-sm font-bold text-primary">Coordinator Account Security</h3>
-            <div class="text-xs text-muted space-y-1">
-              <div>Secured with <strong>Firebase Authentication</strong> (not a client-side PIN) and locked to:</div>
-              <div class="font-semibold text-ink break-all">makrooshakir@gmail.com</div>
+          <div class="bg-surface border border-borderLine rounded-2xl p-5 space-y-3 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <h3 class="text-sm font-bold text-primary">Coordinator Account</h3>
+              <p class="text-xs text-muted">Secured by Firebase Auth (Email/Password).</p>
+              <div id="cfg-coord-email" class="text-xs font-semibold text-ink break-all">makrooshakir@gmail.com</div>
             </div>
-            <button type="button" id="btn-coord-reset-pw" class="px-4 py-2 rounded-xl bg-sage text-primary border border-primary/20 text-xs font-semibold hover:bg-[#cddbcc]">Send Password Reset Email</button>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-coord-reset-pw" class="px-3 py-2 rounded-xl bg-surfaceMuted hover:bg-[#e4dccb] border border-borderLine text-ink text-xs font-semibold">Email Password Reset</button>
+              <button type="button" id="btn-seed-starters" class="px-3 py-2 rounded-xl bg-sage text-primary border border-primary/20 text-xs font-semibold">Seed Starter Books</button>
+            </div>
           </div>
         </div>
 
@@ -651,8 +638,8 @@
 
         <div class="bg-surface border border-borderLine rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="text-sm font-bold text-ink">Private Backup &amp; Controls</h3>
-            <p id="backup-desc" class="text-xs text-muted mt-0.5">Download a coordinator-only JSON backup (includes private contact records, chats &amp; request logs).</p>
+            <h3 class="text-sm font-bold text-ink">Private Backup &amp; Demo Controls</h3>
+            <p class="text-xs text-muted mt-0.5">Download a coordinator-only JSON backup (includes private contact records &amp; request logs) or reset local demo storage.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button type="button" id="btn-export-json" class="px-3.5 py-2 rounded-xl bg-sage text-primary text-xs font-semibold border border-primary/20">Export Private JSON</button>
@@ -660,12 +647,13 @@
           </div>
         </div>
 
-        <div class="bg-sage/55 border border-primary/20 rounded-2xl p-4 text-xs text-primary leading-relaxed space-y-1.5">
-          <div class="font-bold">Launch Checklist Status:</div>
-          <ul class="list-disc pl-4 space-y-1 text-ink/85">
-            <li>Firebase Authentication (Google + Email/Password Coordinator) and <code>shakirmakroo-dev.github.io</code> authorised domain configured.</li>
-            <li>Private donor contacts split into Coordinator-only <code>item_contacts</code>, and monthly request cap enforced server-side via <code>user_quotas</code>.</li>
-            <li><strong>Next steps:</strong> Replace placeholder SVG covers on starter books with real photos, test donation → approval → pickup chat across two devices, then share into 1–2 local groups first.</li>
+        <div class="bg-sage/60 border border-primary/20 rounded-2xl p-4 text-xs text-primary leading-relaxed space-y-1.5">
+          <div class="font-bold">Live Security Status (growing-kashmir · Spark Plan):</div>
+          <ul class="list-disc pl-4 space-y-1 text-ink/90">
+            <li><strong>Coordinator Auth active:</strong> Locked to your Firebase Email/Password account (hardcoded PIN removed).</li>
+            <li><strong>Donor privacy split active:</strong> Real donor names &amp; phone numbers go to <code>item_private</code> (Coordinator-only) instead of public catalog documents.</li>
+            <li><strong>Important:</strong> Make sure you publish the matching <code>firestore.rules</code> file in <strong>Firebase Console → Firestore → Rules</strong>. Phone OTP SMS stays disabled until you decide to upgrade to Blaze billing.</li>
+            <li><strong>Later growth tip:</strong> Once you pass ~100–200 photo listings, move compressed uploads to a dedicated image host (e.g., Cloudinary free tier) to keep mobile loads snappy.</li>
           </ul>
         </div>
       </div>
@@ -685,7 +673,8 @@
 
       <!-- Dignified Compact Dark-Navy MaC Developers Credit Badge -->
       <div class="inline-flex items-center gap-3 px-3.5 py-2 rounded-xl bg-[#0B1B2E] text-white border border-amber-400/35 shadow-sm shrink-0">
-        <svg viewBox="0 0 120 120" class="w-11 h-11 rounded-lg border border-amber-400/40 shrink-0" aria-label="MaC Developers Logo">
+        <img src="mac-developers-logo.png" alt="MaC Developers" class="w-11 h-11 rounded-lg object-cover border border-amber-400/40 shrink-0" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <svg viewBox="0 0 120 120" class="w-11 h-11 rounded-lg border border-amber-400/40 shrink-0" style="display:none;" aria-label="MaC Developers Logo">
           <defs>
             <linearGradient id="macBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0B1B2E"/><stop offset="100%" stop-color="#07111F"/></linearGradient>
             <linearGradient id="macLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFA94D"/><stop offset="100%" stop-color="#E05A1E"/></linearGradient>
@@ -710,13 +699,13 @@
 
   <!-- ==================== MODALS ==================== -->
 
-  <!-- Auth Modal (Google Sign-In / Offline Demo Phone) -->
+  <!-- Auth Modal (Google / Phone OTP Sign-In) -->
   <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4" data-backdrop>
     <div class="bg-surface border border-borderLine rounded-2xl max-w-md w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-xl space-y-4">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h2 class="font-editorial text-xl sm:text-2xl font-bold text-primary">Sign In</h2>
-          <p class="text-xs text-muted mt-0.5">Verified accounts keep Kashmir community sharing fair and spam-free.</p>
+          <h2 class="font-editorial text-xl sm:text-2xl font-bold text-primary">Sign In to Request Items</h2>
+          <p class="text-xs text-muted mt-0.5">Verified accounts keep Kashmir community sharing fair.</p>
         </div>
         <button type="button" data-close="auth-modal" class="p-1 text-muted hover:text-ink rounded-lg hover:bg-surfaceMuted">✕</button>
       </div>
@@ -726,12 +715,12 @@
 
       <!-- Why sign in notice -->
       <div class="p-3 rounded-xl bg-sage/65 border border-primary/15 text-xs text-primary leading-relaxed">
-        <strong>Why sign in?</strong> Signing in with Google protects donor privacy, keeps pickup chats private between both parties, and enforces the fair <strong id="auth-max-lbl">5</strong> <strong>pickup requests per calendar month</strong> limit.
+        <strong>Why sign in?</strong> One verified Google account helps reduce repeat/spam requests and keeps sharing fair across Kashmir — up to <strong id="auth-max-lbl">5</strong> <strong>pickup requests per calendar month</strong>.
       </div>
 
-      <!-- Signed-out View -->
+      <!-- Signed-out View: Two Tabs -->
       <div id="auth-signed-out-view" class="space-y-4">
-        <div id="auth-mode-tabs" class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-surfaceMuted border border-borderLine">
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-surfaceMuted border border-borderLine">
           <button type="button" id="auth-tab-google" class="py-2 rounded-lg text-xs font-bold bg-surface text-primary shadow-sm">Google Sign-In</button>
           <button type="button" id="auth-tab-phone" class="py-2 rounded-lg text-xs font-semibold text-muted hover:text-ink">Phone Number (OTP)</button>
         </div>
@@ -743,12 +732,11 @@
               <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.4H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.8-2.1-6.8-5H1.2v3.1C3.2 21.4 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.2C.4 8.2 0 10.1 0 12s.4 3.8 1.2 5.4l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.2 2.6 1.2 6.6l4 3.1c1-2.9 3.6-4.9 6.8-4.9z"/></svg>
               <span>Continue with Google</span>
             </button>
-            <p class="text-[11px] text-muted text-center">One-tap sign-in using your Google account (free, no SMS needed).</p>
           </div>
 
           <form id="auth-google-demo-form" class="space-y-3">
             <div class="p-2.5 rounded-lg bg-amberBg/70 border border-amber-200 text-[11px] text-amberText">
-              Local Demo Mode — real Google OAuth activates automatically online.
+              Local Demo Mode — real Google OAuth activates once Firebase Auth is connected.
             </div>
             <div>
               <label for="ag-name" class="block text-xs font-semibold text-ink mb-1">Full Name <span class="text-red-600">*</span></label>
@@ -762,39 +750,38 @@
           </form>
         </div>
 
-        <!-- Tab B: Phone OTP Sign-In (Live note vs Demo form) -->
+        <!-- Tab B: Phone OTP Sign-In -->
         <div id="auth-panel-phone" class="hidden space-y-3">
-          <div id="auth-phone-live-note" class="hidden p-3 rounded-xl bg-surfaceMuted border border-borderLine text-xs text-ink leading-relaxed space-y-2">
-            <div class="font-bold text-primary">Phone OTP is currently paused</div>
-            <p class="text-muted">To keep GROWING TOGETHER 100% free without SMS billing, sign in using <strong>Google Sign-In</strong> instead. You'll still share your 10-digit WhatsApp/Call number privately inside pickup chats.</p>
-            <button type="button" id="btn-switch-to-google" class="w-full py-2 rounded-xl bg-primary text-white text-xs font-semibold">Use Google Sign-In</button>
+          <div id="auth-phone-live-notice" class="hidden p-3.5 rounded-xl bg-amberBg/75 border border-amber-300 text-xs text-amberText space-y-2.5">
+            <div class="font-bold">Phone OTP SMS is not enabled yet</div>
+            <p class="leading-relaxed">SMS verification requires Firebase paid billing setup. Use <strong>Google Sign-In</strong> for instant free verification and pickup chat access.</p>
+            <button type="button" id="btn-switch-to-google" class="px-3.5 py-2 rounded-lg bg-primary text-white text-xs font-semibold">Switch to Google Sign-In</button>
+          </div>
+          <div id="auth-phone-demo-banner" class="p-2.5 rounded-lg bg-amberBg/70 border border-amber-200 text-[11px] text-amberText">
+            Demo Mode: real SMS sends once Firebase Phone Auth is enabled. Enter demo code <strong>123456</strong> to verify.
           </div>
 
-          <div id="auth-phone-demo-wrap" class="space-y-3">
-            <div class="p-2.5 rounded-lg bg-amberBg/70 border border-amber-200 text-[11px] text-amberText">
-              Offline Demo Mode: enter demo code <strong>123456</strong> to verify.
+          <form id="auth-phone-send-form" class="space-y-3">
+            <div>
+              <label for="ap-phone" class="block text-xs font-semibold text-ink mb-1">Mobile Number <span class="text-red-600">*</span></label>
+              <div class="flex rounded-xl border border-borderLine bg-bg overflow-hidden focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary">
+                <span class="px-3 py-2 text-sm font-semibold text-muted bg-surfaceMuted border-r border-borderLine">+91</span>
+                <input id="ap-phone" type="tel" required inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" class="flex-1 px-3 py-2 text-sm bg-transparent focus:outline-none" />
+              </div>
+              <div id="ap-phone-err" class="hidden text-[11px] font-semibold text-red-700 mt-1">Enter a valid 10-digit Indian mobile number.</div>
             </div>
-            <form id="auth-phone-send-form" class="space-y-3">
-              <div>
-                <label for="ap-phone" class="block text-xs font-semibold text-ink mb-1">Mobile Number <span class="text-red-600">*</span></label>
-                <div class="flex rounded-xl border border-borderLine bg-bg overflow-hidden focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary">
-                  <span class="px-3 py-2 text-sm font-semibold text-muted bg-surfaceMuted border-r border-borderLine">+91</span>
-                  <input id="ap-phone" type="tel" required inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" class="flex-1 px-3 py-2 text-sm bg-transparent focus:outline-none" />
-                </div>
-                <div id="ap-phone-err" class="hidden text-[11px] font-semibold text-red-700 mt-1">Enter a valid 10-digit Indian mobile number.</div>
-              </div>
-              <button type="submit" id="btn-send-otp" class="w-full py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs sm:text-sm font-semibold">Send Demo OTP</button>
-            </form>
+            <div id="recaptcha-container"></div>
+            <button type="submit" id="btn-send-otp" class="w-full py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs sm:text-sm font-semibold">Send OTP</button>
+          </form>
 
-            <form id="auth-phone-verify-form" class="hidden space-y-3 pt-2 border-t border-borderLine">
-              <div>
-                <label for="ap-otp" class="block text-xs font-semibold text-ink mb-1">Enter 6-digit OTP <span class="text-red-600">*</span></label>
-                <input id="ap-otp" type="text" required inputmode="numeric" maxlength="6" placeholder="123456" class="w-full px-3 py-2 text-sm tracking-widest text-center font-bold bg-bg border border-borderLine rounded-xl" />
-                <div id="ap-otp-err" class="hidden text-[11px] font-semibold text-red-700 mt-1"></div>
-              </div>
-              <button type="submit" id="btn-verify-otp" class="w-full py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs sm:text-sm font-semibold">Verify &amp; Sign In</button>
-            </form>
-          </div>
+          <form id="auth-phone-verify-form" class="hidden space-y-3 pt-2 border-t border-borderLine">
+            <div>
+              <label for="ap-otp" class="block text-xs font-semibold text-ink mb-1">Enter 6-digit OTP <span class="text-red-600">*</span></label>
+              <input id="ap-otp" type="text" required inputmode="numeric" maxlength="6" placeholder="123456" class="w-full px-3 py-2 text-sm tracking-widest text-center font-bold bg-bg border border-borderLine rounded-xl" />
+              <div id="ap-otp-err" class="hidden text-[11px] font-semibold text-red-700 mt-1"></div>
+            </div>
+            <button type="submit" id="btn-verify-otp" class="w-full py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs sm:text-sm font-semibold">Verify &amp; Sign In</button>
+          </form>
         </div>
 
         <div id="auth-err" class="hidden p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs font-semibold text-red-700"></div>
@@ -843,7 +830,7 @@
         </div>
 
         <div class="mb-4 p-3 rounded-xl bg-sage/60 border border-primary/15 text-xs text-primary">
-          Submissions wait for coordinator approval before going live. Your phone number is stored <strong>privately</strong> — only the Coordinator can view it, and it is never posted publicly.
+          Submissions wait for coordinator approval before going live. Your phone number stays <strong>private</strong> and is shared only inside your connected pickup chat.
         </div>
 
         <form id="share-form" class="space-y-4">
@@ -871,7 +858,7 @@
 
           <div>
             <label for="s-title" class="block text-xs font-semibold text-ink mb-1">Item Title <span class="text-red-600">*</span></label>
-            <input id="s-title" type="text" required minlength="2" placeholder="e.g., Class 12 Chemistry Set, Study Lamp, Laptop Backpack" class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl" />
+            <input id="s-title" type="text" required placeholder="e.g., Class 12 Chemistry Set, Study Lamp, Laptop Backpack" class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl" />
             <div id="s-dup-banner" class="hidden mt-2 p-2.5 rounded-xl bg-amberBg/80 border border-amber-300 text-xs text-amberText">
               Possible similar listing(s) already shared: <strong id="s-dup-list"></strong>
             </div>
@@ -925,7 +912,7 @@
 
           <div class="pt-2 border-t border-borderLine space-y-3">
             <div class="p-3 rounded-xl bg-sage/60 border border-primary/15 text-xs text-primary">
-              <strong>Privacy Promise:</strong> Your name and phone number are stored in a separate Coordinator-only record and never exposed in the public catalog.
+              <strong>Privacy Promise:</strong> Your name and phone number stay hidden from the public catalog. Only the Coordinator sees them for approval, and your contact details are never posted publicly.
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
@@ -942,7 +929,7 @@
 
           <div class="flex justify-end gap-2 pt-2">
             <button type="button" data-close="share-modal" class="px-4 py-2 rounded-xl border border-borderLine text-xs font-semibold text-muted hover:bg-surfaceMuted">Cancel</button>
-            <button type="submit" id="s-submit-btn" class="px-5 py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs sm:text-sm font-semibold shadow-sm disabled:opacity-60">Submit for Approval</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs sm:text-sm font-semibold shadow-sm">Submit for Approval</button>
           </div>
         </form>
       </div>
@@ -950,7 +937,7 @@
       <div id="share-done" class="hidden py-6 text-center space-y-3">
         <div class="w-14 h-14 rounded-full bg-sage text-primary border border-primary/20 mx-auto flex items-center justify-center text-2xl font-bold">✓</div>
         <h3 class="font-editorial text-2xl font-bold text-primary">Thank you for sharing!</h3>
-        <p class="text-sm text-muted max-w-md mx-auto">Your item is queued for coordinator approval and will appear in the Kashmir catalog once approved. Reference ID: <strong id="share-ref-id" class="text-ink"></strong></p>
+        <p class="text-sm text-muted max-w-md mx-auto">Your item is queued for coordinator approval and will appear in the Kashmir catalog shortly. Reference ID: <strong id="share-ref-id" class="text-ink"></strong></p>
         <div class="flex justify-center gap-2 pt-2">
           <button type="button" id="btn-share-another" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold">Share Another Item</button>
           <button type="button" data-close="share-modal" class="px-4 py-2 rounded-xl border border-borderLine text-ink text-xs font-semibold">Back to Explore</button>
@@ -1008,10 +995,10 @@
         </div>
         <div>
           <label for="pm-msg" class="block text-xs font-semibold text-ink mb-1">Initial Message to Sharer</label>
-          <textarea id="pm-msg" rows="2" maxlength="1000" class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl"></textarea>
+          <textarea id="pm-msg" rows="2" class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl"></textarea>
         </div>
         <div class="p-2.5 rounded-xl bg-sage/60 border border-primary/15 text-[11px] text-primary">
-          Your name and phone number are shared only with the Sharer / Coordinator inside your private pickup chat.
+          Your name and phone number are shared only with the Sharer inside your connected pickup chat.
         </div>
         <div class="flex justify-end gap-2 pt-1">
           <button type="button" data-close="pickup-modal" class="px-4 py-2 rounded-xl border border-borderLine text-xs font-semibold text-muted hover:bg-surfaceMuted">Cancel</button>
@@ -1080,33 +1067,33 @@
     </div>
   </div>
 
-  <!-- Coordinator Login Modal (Firebase Email/Password Auth) -->
-  <div id="coord-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" data-backdrop>
+  <!-- Coordinator Firebase Auth Login Modal -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" data-backdrop>
     <div class="bg-surface border border-borderLine rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-3.5">
-      <div class="flex items-start justify-between">
+      <div class="flex items-start justify-between gap-2">
         <div>
           <h3 class="font-editorial text-xl font-bold text-primary">Coordinator Login</h3>
-          <p class="text-xs text-muted mt-0.5">Sign in with your Firebase Coordinator account to manage approvals, chats &amp; settings.</p>
+          <p class="text-xs text-muted mt-0.5">Sign in with your Coordinator email &amp; password to manage approvals, donor contacts, chats &amp; quotas.</p>
         </div>
-        <button type="button" data-close="coord-login-modal" class="p-1 text-muted hover:text-ink rounded-lg">✕</button>
+        <button type="button" data-close="pin-modal" class="p-1 text-muted hover:text-ink rounded-lg">✕</button>
       </div>
-      <form id="coord-login-form" class="space-y-3">
+      <form id="pin-form" class="space-y-3">
         <div>
-          <label for="coord-email" class="block text-xs font-semibold text-ink mb-1">Coordinator Email</label>
-          <input id="coord-email" type="email" required value="makrooshakir@gmail.com"
+          <label for="coord-email-input" class="block text-xs font-semibold text-ink mb-1">Coordinator Email</label>
+          <input id="coord-email-input" type="email" required value="makrooshakir@gmail.com" autocomplete="username"
             class="w-full px-3.5 py-2.5 text-sm bg-bg border border-borderLine rounded-xl" />
         </div>
         <div>
-          <label for="coord-pass" class="block text-xs font-semibold text-ink mb-1">Password</label>
-          <input id="coord-pass" type="password" required placeholder="Enter Coordinator password"
+          <label for="pin-input" class="block text-xs font-semibold text-ink mb-1">Password</label>
+          <input id="pin-input" type="password" required placeholder="Enter Coordinator password" autocomplete="current-password"
             class="w-full px-3.5 py-2.5 text-sm bg-bg border border-borderLine rounded-xl" />
         </div>
-        <div id="coord-login-err" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg p-2"></div>
-        <div class="flex items-center justify-between gap-2 pt-1">
-          <button type="button" id="btn-coord-forgot" class="text-[11px] font-semibold text-primary hover:underline">Forgot password?</button>
+        <div id="pin-err" class="hidden text-xs font-semibold text-red-700 leading-snug"></div>
+        <div class="flex items-center justify-between gap-2 pt-0.5">
+          <button type="button" id="btn-forgot-coord-pw" class="text-[11px] font-semibold text-primary hover:underline">Forgot password?</button>
           <div class="flex gap-2">
-            <button type="button" data-close="coord-login-modal" class="px-3.5 py-2 rounded-xl border border-borderLine text-xs font-semibold text-muted">Cancel</button>
-            <button type="submit" id="btn-coord-submit" class="px-5 py-2 rounded-xl bg-primary text-white text-xs font-semibold disabled:opacity-60">Sign In</button>
+            <button type="button" data-close="pin-modal" class="px-4 py-2 rounded-xl border border-borderLine text-xs font-semibold text-muted">Cancel</button>
+            <button type="submit" id="btn-coord-login-submit" class="px-5 py-2 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs font-semibold">Sign In</button>
           </div>
         </div>
       </form>
@@ -1117,7 +1104,7 @@
   <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" data-backdrop>
     <div class="bg-surface border border-borderLine rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-3.5">
       <h3 class="font-editorial text-lg font-bold text-primary">Reset Local Demo Data?</h3>
-      <p class="text-xs text-muted">This will restore the 38 starter books (68 units) and clear any locally saved demo chats, pending items, and request logs.</p>
+      <p class="text-xs text-muted">This resets only browser local demo storage (used when offline). Your live Firebase database is not deleted by this button.</p>
       <div class="flex justify-end gap-2">
         <button type="button" data-close="reset-modal" class="px-4 py-2 rounded-xl border border-borderLine text-xs font-semibold text-muted">Cancel</button>
         <button type="button" id="btn-confirm-reset" class="px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-semibold">Yes, Reset Data</button>
@@ -1146,29 +1133,15 @@
 
   <!-- ==================== MAIN APPLICATION SCRIPT ==================== -->
   <script>
-    // Your live Firebase Web App configuration (growing-kashmir)
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyAHwpM1rzMgG4p6GRNzWlzhy_Agv5seSHI",
-      authDomain: "growing-kashmir.firebaseapp.com",
-      projectId: "growing-kashmir",
-      storageBucket: "growing-kashmir.firebasestorage.app",
-      messagingSenderId: "990316635014",
-      appId: "1:990316635014:web:416a4e6f6337632b310207"
-    };
-    const COORD_EMAIL = 'makrooshakir@gmail.com';
-    const COORD_UID = 'HwSeo8DDhvduAcATpW73fcokHHv1';
-    const FB_SDK_VER = '13.5.1';
-
     const LS = {
-      items: 'growing_together_items_v5',
-      contacts: 'growing_together_contacts_v5',
-      chats: 'growing_together_chats_v5',
-      messages: 'growing_together_messages_v5',
-      settings: 'growing_together_settings_v5',
-      user: 'growing_together_user_v5',
-      authUser: 'growing_together_auth_v5',
-      requestLogs: 'growing_together_request_logs_v5',
-      legacyItems: ['growing_together_items_v4', 'growing_together_items_v3', 'growing_together_items_v2', 'growing_together_books_v1']
+      items: 'growing_together_items_v4',
+      chats: 'growing_together_chats_v4',
+      messages: 'growing_together_messages_v4',
+      settings: 'growing_together_settings_v4',
+      user: 'growing_together_user_v4',
+      authUser: 'growing_together_auth_v4',
+      requestLogs: 'growing_together_request_logs_v4',
+      legacyItems: ['growing_together_items_v3', 'growing_together_items_v2', 'growing_together_books_v1']
     };
 
     const CATEGORIES = ['Books', 'Electronics', 'Other'];
@@ -1292,4 +1265,2388 @@
       ['#6', "Trueman's Elementary Biology Class XII Vol. II, 2018", 'School / JKBOSE / NCERT', 'Class 12', 'Biology', 1, 'available', 'K.N. Bhatia & M.P. Tyagi', '2018'],
       ['#7', 'MBD English Guide Class XII Kashmir Winter Zone', 'School / JKBOSE / NCERT', 'Class 12', 'English', 1, 'available', 'MBD', ''],
       ['#8', "Trueman's Subjective Question Bank Biology Class XII", 'School / JKBOSE / NCERT', 'Class 12', 'Biology', 1, 'available', 'Dr. Arvind Goyal', ''],
-      ['#9', 'Chinar II: Anthology of Prose & Poems Class XII', 'School / JKBOSE / NCERT', 'Class 
+      ['#9', 'Chinar II: Anthology of Prose & Poems Class XII', 'School / JKBOSE / NCERT', 'Class 12', 'English', 1, 'available', 'Neena Kaul & Renu Anand', ''],
+      ['#10', 'AB Narendera Physical Education Class 12th', 'School / JKBOSE / NCERT', 'Class 12', 'Physical Ed', 1, 'available', 'AB Narendera', ''],
+      ['#11', 'MBD Physical Education Class XII J&K', 'School / JKBOSE / NCERT', 'Class 12', 'Physical Ed', 1, 'available', 'MBD', ''],
+      ['#12', "Eagle's Applied Physics-I", 'College / University', 'Polytechnic / Diploma', 'Physics', 1, 'available', 'R.A. Banwat', ''],
+      ['#13', 'Instant Notes Physical Education Class 11th, Revised 2025', 'School / JKBOSE / NCERT', 'Class 11', 'Physical Ed', 1, 'available', 'Sanguine Multimedia Studies', '2025'],
+      ['#14', 'Advanced Twentieth Century Dictionary — Eng–Eng & Urdu', 'Dictionary / Grammar', 'Reference', 'Reference', 1, 'available', 'Farid Book Depot, Qureshi / Haq', ''],
+      ['#15', 'Oxford English Language Reference 5-Book Box Set', 'Dictionary / Grammar', 'Reference (torn slipcase note)', 'Reference', 5, 'available', 'Oxford', ''],
+      ['#16', "Educational's 21st Century Advanced Practical Dictionary — Eng–Eng & Urdu", 'Dictionary / Grammar', 'Reference', 'Reference', 1, 'available', 'S.A. Bhatti et al.', ''],
+      ['#17', 'Jame Firoz-ul-Lughat Urdu–Urdu Dictionary, 2011 ed.', 'Dictionary / Grammar', 'Urdu Reference', 'Urdu', 1, 'available', 'Maulvi Firozuddin', '2011'],
+      ['#18', 'DK Illustrated Oxford Dictionary', 'Dictionary / Grammar', 'Reference (tape-reinforced spine)', 'Reference', 1, 'available', 'DK / Oxford', ''],
+      ['#19', 'Nigar-i-Urdu Grammar & Composition', 'Dictionary / Grammar', 'Grammar', 'Urdu', 1, 'available', 'Kapoor Brothers', ''],
+      ['#21', "BYJU'S Class 8 CBSE Math Set", 'School / JKBOSE / NCERT', 'Class 8 (Learn 1–3 + Practice 1–2, print use only)', 'Math', 5, 'available', "BYJU'S", ''],
+      ['#22', "BYJU'S Class 8 CBSE Science Set", 'School / JKBOSE / NCERT', 'Class 8 (Learn 1–3 + Practice 1–2, print use only)', 'Science', 5, 'available', "BYJU'S", ''],
+      ['#23', 'Physical Education Class XII — CBSE Syllabus', 'School / JKBOSE / NCERT', 'Class 12 CBSE', 'Physical Ed', 1, 'available', 'Sondhi & Saini', ''],
+      ['#24', 'Instant Notes Zoology Class 12th, Rationalised 2023–24', 'School / JKBOSE / NCERT', 'Class 12', 'Biology', 1, 'available', 'Sanguine Multimedia Studies', '2023–24'],
+      ['#25', 'Instant Notes Botany Class 12th, Rationalised 2023–24', 'School / JKBOSE / NCERT', 'Class 12', 'Biology', 1, 'available', 'Irfan Rashid', '2023–24'],
+      ['#26', 'Instant Notes Chemistry Class 12th Vol. 1 & 2, Rationalised 2023–24', 'School / JKBOSE / NCERT', 'Class 12', 'Chemistry', 2, 'available', 'Prof. Tanveer Ahmad Andrabi', '2023–24'],
+      ['#27', 'Instant Notes Physics Class 12th Vol. 1 & 2, Rationalised 2023–24', 'School / JKBOSE / NCERT', 'Class 12', 'Physics', 2, 'available', 'Sanguine Multimedia Studies', '2023–24'],
+      ['#33', 'University Botany Semester 1st — Kashmir/Cluster Univ.', 'College / University', 'UG Sem 1 (check NEP syllabus)', 'Biology', 1, 'available', 'Mohammad Yaqoob Baba et al.', ''],
+      ['#34', 'Mamta Series Chemistry (1) with MCQs — UG', 'College / University', 'UG Sem 1 (check NEP syllabus)', 'Chemistry', 1, 'available', 'Dr. M.L. Anand & Dr. B.K. Sharma', ''],
+      ['#35', 'Mamta Series Zoology (1): Animal Diversity — UG', 'College / University', 'UG Sem 1', 'Biology', 1, 'available', 'Dr. S.C. Gupta & Dr. R.D. Arora', ''],
+      ['#36', 'Cambridge AECC English — Univ. of Kashmir', 'College / University', 'UG (older 3-year degree note)', 'English', 1, 'available', 'Lily Want, Nusrat Jan, Iffat Maqbool', ''],
+      ['#41', 'Mamta Environmental Studies for U.G. Courses', 'College / University', 'UG', 'Science', 1, 'available', 'Zubair Ahmad Wani et al.', ''],
+      ['#42', 'Compact Oxford English Dictionary', 'Dictionary / Grammar', 'Reference', 'Reference', 1, 'available', 'Oxford', ''],
+      ['#43', "BYJU'S Class 9 CBSE Maths Set", 'School / JKBOSE / NCERT', 'Class 9 (Learn 1–2 + Practice, print use only)', 'Math', 3, 'available', "BYJU'S", ''],
+      ['#44', "BYJU'S Class 9 CBSE Science Set", 'School / JKBOSE / NCERT', 'Class 9 (Learn 1–2 + Practice, print use only)', 'Science', 3, 'available', "BYJU'S", '']
+    ];
+
+    const STARTER_ITEMS = STARTER_RAW.map(([code, title, subcategory, level, subject, count, status, author, edition], idx) => ({
+      id: 'gt-starter-' + code.replace('#', '').padStart(2, '0'),
+      code,
+      category: 'Books',
+      subcategory,
+      title,
+      count,
+      condition: 'Good',
+      zone: 'anantnag_kulgam',
+      area: 'South Kashmir',
+      locality: '',
+      status,
+      approvalStatus: 'approved',
+      note: author ? `Author / Publisher: ${author}` : '',
+      specifics: { level, subject, edition, author },
+      sharerName: 'Community Sharer',
+      sharerPhone: '',
+      photoDataUrl: '',
+      hasRealPhoto: false,
+      createdAt: Date.now() - (50 - idx) * 60000
+    }));
+
+    // Live Firebase Configuration (growing-kashmir — Spark Free Plan)
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAHwpM1rzMgG4p6GRNzWlzhy_Agv5seSHI",
+      authDomain: "growing-kashmir.firebaseapp.com",
+      projectId: "growing-kashmir",
+      storageBucket: "growing-kashmir.firebasestorage.app",
+      messagingSenderId: "990316635014",
+      appId: "1:990316635014:web:416a4e6f6337632b310207"
+    };
+    const FIREBASE_APP_ID = 'growing-together';
+    const COORDINATOR_UID = 'HwSeo8DDhvduAcATpW73fcokHHv1';
+    const COORDINATOR_EMAIL = 'makrooshakir@gmail.com';
+    const FIREBASE_SDK_VERSION = '13.5.1';
+
+    let fb = null;
+    let recaptchaVerifier = null;
+    let phoneConfirmationResult = null;
+    let demoPendingPhone = '';
+    let unsubs = [];
+    let seedingStarters = false;
+    let initialItemsLoaded = false;
+
+    const state = {
+      live: false, db: null, auth: null,
+      appId: FIREBASE_APP_ID,
+      items: [],
+      itemPrivate: {},  // Coordinator-only private donor contacts keyed by itemId
+      chats: [],
+      requestLogs: [],
+      userQuotaCount: 0,
+      messagesByThread: {},
+      settings: {
+        coordinatorName: 'Growing Together Library',
+        coordinatorPhone: '',
+        maxRequestsPerMonth: 5
+      },
+      user: null,       // local chat/pickup form preference
+      authUser: null,   // verified Google or Phone OTP user { uid, provider, name, email, phone }
+      pendingRequestItemId: null,
+      coordUnlocked: false,
+      tab: 'explore',
+      coordTab: 'approvals',
+      search: '',
+      catFilter: 'All',
+      zoneFilter: 'all',
+      statusFilter: 'all',
+      condFilter: 'all',
+      areaFilter: 'all',
+      sortBy: 'newest',
+      view: 'cards',
+      activeChatId: null,
+      chatRole: 'requester',
+      chatUnsub: null,
+      lookupQuery: '',
+      shareCategory: 'Books',
+      shareZone: 'srinagar_hub',
+      sharePhoto: '',
+      coordCatFilter: 'All',
+      coordZoneFilter: 'All',
+      quickPhotoItemId: null
+    };
+
+    const svgCache = new Map();
+
+    // ==================== HELPERS & IST MONTH QUOTA ====================
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+    function norm(s) { return String(s ?? '').toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim(); }
+    function cleanPhone(raw) {
+      let d = String(raw || '').replace(/\D/g, '');
+      if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+      if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+      return d;
+    }
+    function maskPhone(raw) {
+      const p = cleanPhone(raw);
+      return p.length >= 4 ? `+91 ••••${p.slice(-4)}` : 'Phone User';
+    }
+    function makeChatCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = 'GT-';
+      for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+    function makeId(prefix = 'gt') {
+      return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+    }
+    function getISTMonthInfo() {
+      const now = new Date();
+      // IST offset = UTC + 5h30m
+      const ist = new Date(now.getTime() + (330 + now.getTimezoneOffset()) * 60000);
+      const y = ist.getFullYear();
+      const m = ist.getMonth(); // 0-11
+      const monthKey = `${y}-${String(m + 1).padStart(2, '0')}`;
+      const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const monthLabel = `${months[m]} ${y}`;
+      const nextM = (m + 1) % 12;
+      const nextY = m === 11 ? y + 1 : y;
+      const resetLabel = `1 ${months[nextM]} ${nextY}`;
+      return { monthKey, monthLabel, resetLabel };
+    }
+    function getMaxRequests() {
+      const n = parseInt(state.settings.maxRequestsPerMonth, 10);
+      return (n >= 1 && n <= 30) ? n : 5;
+    }
+    function getUserMonthlyUsage(account, phoneOptional = '') {
+      const { monthKey, monthLabel, resetLabel } = getISTMonthInfo();
+      const max = getMaxRequests();
+      const uid = account?.uid || '';
+      const phones = new Set();
+      const acctPhone = cleanPhone(account?.phone || '');
+      const optPhone = cleanPhone(phoneOptional || '');
+      if (acctPhone.length === 10) phones.add(acctPhone);
+      if (optPhone.length === 10) phones.add(optPhone);
+
+      const seen = new Set();
+      const matched = [];
+
+      for (const log of state.requestLogs) {
+        if ((log.monthKey || '') !== monthKey) continue;
+        const lPhone = cleanPhone(log.phone || '');
+        const hitUid = uid && log.uid === uid;
+        const hitPhone = lPhone.length === 10 && phones.has(lPhone);
+        if (hitUid || hitPhone) {
+          const key = log.chatCode || log.id;
+          if (!seen.has(key)) {
+            seen.add(key);
+            matched.push(log);
+          }
+        }
+      }
+      // Fallback check against chat_threads for any legacy threads in same month
+      for (const t of state.chats) {
+        const tMonth = t.monthKey || '';
+        if (tMonth !== monthKey) continue;
+        const rPhone = cleanPhone(t.requesterPhone || '');
+        const hitUid = uid && t.requesterUid === uid;
+        const hitPhone = rPhone.length === 10 && phones.has(rPhone);
+        if (hitUid || hitPhone) {
+          const key = t.chatCode || t.id;
+          if (!seen.has(key)) {
+            seen.add(key);
+            matched.push({ id: t.id, itemTitle: t.itemTitle, chatCode: t.chatCode, createdAt: t.createdAt, monthKey });
+          }
+        }
+      }
+      const isCurrentUser = state.authUser && uid && uid === state.authUser.uid && !phoneOptional;
+      const used = Math.max(matched.length, isCurrentUser ? (state.userQuotaCount || 0) : 0);
+      return { used, max, remaining: Math.max(0, max - used), limitReached: used >= max, monthKey, monthLabel, resetLabel, logs: matched };
+    }
+    function isApproved(item) { return (item.approvalStatus || 'approved') === 'approved'; }
+    function formatTime(ts) {
+      if (!ts) return '';
+      const d = ts.toDate ? ts.toDate() : new Date(ts);
+      return isNaN(d.getTime()) ? '' : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    function toast(msg, tone = 'primary') {
+      const t = document.getElementById('toast');
+      const b = document.getElementById('toast-msg');
+      b.textContent = msg;
+      b.className = 'px-4 py-2.5 rounded-xl text-white text-xs sm:text-sm font-semibold shadow-lg ' +
+        (tone === 'error' ? 'bg-red-700' : tone === 'amber' ? 'bg-amberText' : 'bg-primary');
+      t.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => t.classList.add('opacity-0', 'translate-y-2'), 3000);
+    }
+    function openModal(id) { const m = document.getElementById(id); if (!m) return; m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeModal(id) { const m = document.getElementById(id); if (!m) return; m.classList.add('hidden'); m.classList.remove('flex'); }
+
+    function getZoneById(zoneId) { return ZONES.find(z => z.id === zoneId) || ZONES[2]; }
+    function findZoneForTown(town) {
+      const target = String(town || '').trim().toLowerCase();
+      if (!target) return null;
+      for (const z of ZONES) {
+        if (z.towns.some(t => t.toLowerCase() === target)) return z;
+      }
+      if (/srinagar|lal chowk|bemina|hyderpora|parimpora|hazratbal|soura|zakura|nowhatta|downtown|nowgam|pantha|lasjan/.test(target)) return getZoneById('srinagar_hub');
+      if (/budgam|chadoora|beerwah|magam|charar|ganderbal|kangan|sonamarg/.test(target)) return getZoneById('budgam_ganderbal');
+      if (/pulwama|pampore|awantipora|kakapora|tral|shopian|zainapora/.test(target)) return getZoneById('pulwama_shopian');
+      if (/baramulla|sopore|pattan|tangmarg|gulmarg|kunzer|rafiabad|uri/.test(target)) return getZoneById('baramulla_pattan');
+      if (/bandipora|sumbal|hajin|kupwara|handwara|trehgam|lolab|gurez|tangdhar/.test(target)) return getZoneById('bandipora_kupwara');
+      if (/anantnag|arwani|bijbehara|qazigund|dooru|mattan|shangus|kokernag|pahalgam|kulgam|yaripora|frisal|south kashmir/.test(target)) return getZoneById('anantnag_kulgam');
+      return null;
+    }
+    function formatTownLabel(t) { return t === 'South Kashmir' ? 'South Kashmir (Anantnag / Kulgam belt)' : t; }
+    function buildOptGroupTownsHtml() {
+      return ZONES.map(z =>
+        `<optgroup label="${esc(z.name)} — ${esc(z.feasibility)}">` +
+        z.towns.map(t => `<option value="${esc(t)}">${esc(formatTownLabel(t))}</option>`).join('') +
+        `</optgroup>`
+      ).join('');
+    }
+    function isRemoteTown(t) { return /\*|seasonal/i.test(String(t || '')); }
+
+    function normalizeLegacyItem(raw) {
+      const inferredZone = ZONES.some(z => z.id === raw.zone)
+        ? raw.zone
+        : (findZoneForTown(raw.area)?.id || 'anantnag_kulgam');
+      return {
+        ...raw,
+        category: CATEGORIES.includes(raw.category) ? raw.category : 'Books',
+        subcategory: raw.subcategory || '',
+        zone: inferredZone,
+        sharerName: raw.sharerName || raw.donorName || 'Community Sharer',
+        sharerPhone: raw.sharerPhone || raw.donorPhone || '',
+        status: raw.status === 'donated' ? 'handed_over' : (raw.status || 'available'),
+        approvalStatus: raw.approvalStatus || 'approved',
+        specifics: raw.specifics || { level: raw.level || '', subject: raw.subject || '', edition: '', author: raw.author || '' },
+        count: Math.max(1, parseInt(raw.count, 10) || 1)
+      };
+    }
+
+    function catIconSvg(cat, cls = 'w-5 h-5') {
+      const icons = {
+        Books: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+        Electronics: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="12" rx="2"/><path d="M2 20h20"/><path d="M12 16v4"/></svg>`,
+        Other: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>`
+      };
+      return icons[cat] || icons.Other;
+    }
+
+    function getSpecificsChips(item) {
+      const sp = item.specifics || {};
+      const chips = [];
+      if (item.category === 'Books') {
+        if (sp.level) chips.push(sp.level);
+        if (sp.edition && !String(item.title || '').includes(sp.edition)) chips.push(sp.edition);
+      } else if (item.category === 'Electronics') {
+        if (sp.workingStatus) chips.push(sp.workingStatus);
+        if (sp.brand) chips.push(sp.brand);
+      } else {
+        if (sp.sizeNote) chips.push(sp.sizeNote);
+      }
+      return chips.filter(Boolean).slice(0, 3);
+    }
+
+    function wrapText(text, maxChars = 18, maxLines = 3) {
+      const words = String(text || 'Item').replace(/—/g, '-').split(/\s+/);
+      const lines = [];
+      let cur = '';
+      for (const w of words) {
+        if ((cur + ' ' + w).trim().length <= maxChars) cur = (cur + ' ' + w).trim();
+        else { lines.push(cur); cur = w; if (lines.length === maxLines - 1) break; }
+      }
+      if (cur && lines.length < maxLines) lines.push(cur.slice(0, maxChars + 2));
+      return lines;
+    }
+
+    function generateItemCoverSvg(item) {
+      const key = `${item.id}|${item.category}|${item.title}|${item.count}|${JSON.stringify(item.specifics || {})}`;
+      if (svgCache.has(key)) return svgCache.get(key);
+      const meta = CAT_META[item.category] || CAT_META.Other;
+      const sp = item.specifics || {};
+      const lines = wrapText(item.title, 17, 3);
+      const titleSvg = lines.map((l, i) => `<text x="200" y="${158 + i * 24}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="18" fill="#FFFFFF">${esc(l)}</text>`).join('');
+      let motif = '';
+      let badgeText = `${item.count || 1} unit${(item.count || 1) > 1 ? 's' : ''}`;
+
+      if (item.category === 'Books') {
+        motif = `<rect x="0" y="0" width="22" height="300" fill="#000000" opacity="0.18"/>
+                 <rect x="34" y="20" width="332" height="260" rx="8" fill="none" stroke="#DCE5DC" stroke-width="1.5" opacity="0.5"/>`;
+        badgeText = sp.edition || (item.count > 1 ? `${item.count}-book set` : '1 book');
+      } else if (item.category === 'Electronics') {
+        motif = `<rect x="148" y="48" width="104" height="58" rx="6" fill="none" stroke="#E1ECEF" stroke-width="2" opacity="0.55"/>
+                 <line x1="138" y1="114" x2="262" y2="114" stroke="#E1ECEF" stroke-width="2.5" opacity="0.55"/>`;
+        badgeText = sp.workingStatus || 'Electronics';
+      } else {
+        motif = `<rect x="165" y="52" width="70" height="54" rx="8" fill="none" stroke="#ECEEE8" stroke-width="2" opacity="0.5"/>
+                 <line x1="165" y1="70" x2="235" y2="70" stroke="#ECEEE8" stroke-width="2" opacity="0.5"/>`;
+        badgeText = sp.sizeNote || 'Useful Item';
+      }
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+        <rect width="400" height="300" fill="${meta.color}"/>
+        ${motif}
+        <text x="200" y="38" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="11" letter-spacing="1.6" fill="#FFFFFF" opacity="0.82">${esc((item.category || 'ITEM').toUpperCase())}</text>
+        ${titleSvg}
+        <rect x="112" y="236" width="176" height="30" rx="15" fill="#FFFFFF" opacity="0.18"/>
+        <text x="200" y="256" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="11" fill="#FFFFFF">${esc(String(badgeText).slice(0, 24))}</text>
+      </svg>`;
+      const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      svgCache.set(key, url);
+      return url;
+    }
+
+    function getCover(item) { return item.photoDataUrl ? item.photoDataUrl : generateItemCoverSvg(item); }
+
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('File read error'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image file'));
+          img.onload = () => {
+            const maxW = 480;
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            let quality = 0.72;
+            let dataUrl = canvas.toDataURL('image/jpeg', quality);
+            while (dataUrl.length > 800000 && quality > 0.35) {
+              quality -= 0.12;
+              dataUrl = canvas.toDataURL('image/jpeg', quality);
+            }
+            resolve({ dataUrl, kb: Math.round((dataUrl.length * 0.75) / 1024) });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ==================== PERSISTENCE ====================
+    function setSyncBadge(isLive) {
+      state.live = isLive;
+      const b = document.getElementById('sync-badge');
+      const d = document.getElementById('sync-dot');
+      const l = document.getElementById('sync-label');
+      const bm = document.getElementById('sync-badge-mobile');
+      const dm = document.getElementById('sync-dot-m');
+      const lm = document.getElementById('sync-label-m');
+      const cls = isLive ? 'bg-sage text-primary border border-primary/15' : 'bg-amberBg text-amberText border border-amber-200/80';
+      b.className = 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ' + cls;
+      d.className = 'w-1.5 h-1.5 rounded-full ' + (isLive ? 'bg-primary' : 'bg-amberText');
+      l.textContent = isLive ? 'Live Sync' : 'Local Demo';
+      bm.className = 'md:hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0 ' + cls;
+      dm.className = 'w-1.5 h-1.5 rounded-full ' + (isLive ? 'bg-primary' : 'bg-amberText');
+      lm.textContent = isLive ? 'Live' : 'Demo';
+      document.getElementById('footer-sync-note').textContent = isLive ? 'Connected: Live Sync (growing-kashmir)' : 'Running in Local Demo Mode (saved in browser)';
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(LS.items, JSON.stringify(state.items));
+        localStorage.setItem(LS.chats, JSON.stringify(state.chats));
+        localStorage.setItem(LS.messages, JSON.stringify(state.messagesByThread));
+        localStorage.setItem(LS.settings, JSON.stringify(state.settings));
+        localStorage.setItem(LS.requestLogs, JSON.stringify(state.requestLogs));
+        if (state.user) localStorage.setItem(LS.user, JSON.stringify(state.user));
+        else localStorage.removeItem(LS.user);
+        if (state.authUser) localStorage.setItem(LS.authUser, JSON.stringify(state.authUser));
+        else localStorage.removeItem(LS.authUser);
+      } catch (e) { toast('Storage full — try a smaller photo', 'error'); }
+    }
+
+    function loadLocal() {
+      try {
+        let itemsRaw = JSON.parse(localStorage.getItem(LS.items) || 'null');
+        if (!Array.isArray(itemsRaw) || !itemsRaw.length) {
+          for (const k of LS.legacyItems) {
+            const legacy = JSON.parse(localStorage.getItem(k) || 'null');
+            if (Array.isArray(legacy) && legacy.length) {
+              itemsRaw = legacy.filter(x => x && CATEGORIES.includes(x.category)).map(normalizeLegacyItem);
+              if (itemsRaw.length) break;
+            }
+          }
+          if (!Array.isArray(itemsRaw) || !itemsRaw.length) itemsRaw = STARTER_ITEMS.map(x => ({ ...x }));
+        } else {
+          itemsRaw = itemsRaw.filter(x => x && CATEGORIES.includes(x.category)).map(normalizeLegacyItem);
+          if (!itemsRaw.length) itemsRaw = STARTER_ITEMS.map(x => ({ ...x }));
+        }
+        state.items = itemsRaw;
+        state.chats = JSON.parse(localStorage.getItem(LS.chats) || '[]') || [];
+        state.requestLogs = JSON.parse(localStorage.getItem(LS.requestLogs) || '[]') || [];
+        state.messagesByThread = JSON.parse(localStorage.getItem(LS.messages) || '{}') || {};
+        state.user = JSON.parse(localStorage.getItem(LS.user) || 'null');
+        state.authUser = JSON.parse(localStorage.getItem(LS.authUser) || 'null');
+        const s = JSON.parse(localStorage.getItem(LS.settings) || 'null');
+        if (s && typeof s === 'object') state.settings = { ...state.settings, ...s };
+        saveLocal();
+      } catch (e) {
+        state.items = STARTER_ITEMS.map(x => ({ ...x }));
+      }
+    }
+
+    window.addEventListener('storage', e => {
+      if (!state.live && [LS.items, LS.chats, LS.messages, LS.settings, LS.requestLogs, LS.authUser].includes(e.key)) {
+        loadLocal();
+        renderAll();
+      }
+    });
+
+    function isCoordUser(u) {
+      return !!u && u.uid === COORDINATOR_UID && String(u.email || '').toLowerCase() === COORDINATOR_EMAIL.toLowerCase();
+    }
+
+    function itemsCol() { return fb.collection(state.db, 'artifacts', state.appId, 'public', 'data', 'items'); }
+    function itemPrivateCol() { return fb.collection(state.db, 'artifacts', state.appId, 'public', 'data', 'item_private'); }
+    function chatsCol() { return fb.collection(state.db, 'artifacts', state.appId, 'public', 'data', 'chat_threads'); }
+    function reqLogsCol() { return fb.collection(state.db, 'artifacts', state.appId, 'public', 'data', 'request_logs'); }
+    function userQuotasCol() { return fb.collection(state.db, 'artifacts', state.appId, 'public', 'data', 'user_quotas'); }
+    function msgsCol(tid) { return fb.collection(state.db, 'artifacts', state.appId, 'public', 'data', 'chat_threads', tid, 'messages'); }
+    function setsDoc() { return fb.doc(state.db, 'artifacts', state.appId, 'public', 'data', 'settings', 'main'); }
+
+    function clearDataListeners() {
+      unsubs.forEach(fn => { try { fn(); } catch (e) {} });
+      unsubs = [];
+      if (state.chatUnsub) { try { state.chatUnsub(); } catch (e) {} state.chatUnsub = null; }
+    }
+
+    function getSharerContact(itemId, fallbackObj = {}) {
+      const priv = state.itemPrivate[itemId];
+      if (priv && (priv.sharerName || priv.sharerPhone)) {
+        return { name: priv.sharerName || 'Community Sharer', phone: priv.sharerPhone || '' };
+      }
+      return { name: fallbackObj.sharerName || 'Community Sharer', phone: fallbackObj.sharerPhone || '' };
+    }
+
+    async function seedStarterBooksIfMissing() {
+      if (!state.live || !fb || !state.coordUnlocked || seedingStarters) return 0;
+      seedingStarters = true;
+      let added = 0;
+      try {
+        const existingSnap = await fb.getDocs(itemsCol());
+        const existingIds = new Set(existingSnap.docs.map(d => d.id));
+        for (const item of STARTER_ITEMS) {
+          if (!existingIds.has(item.id)) {
+            await fb.setDoc(fb.doc(itemsCol(), item.id), {
+              ...item,
+              sharerName: 'Community Sharer',
+              sharerPhone: ''
+            });
+            added++;
+          }
+        }
+      } catch (err) {
+        console.warn('Seed starter books error:', err);
+        throw err;
+      } finally {
+        seedingStarters = false;
+      }
+      return added;
+    }
+
+    function attachListenersForUser(u) {
+      clearDataListeners();
+      if (!state.live || !fb) return;
+
+      const isCoord = isCoordUser(u);
+      state.coordUnlocked = isCoord;
+      if (!isCoord) {
+        state.itemPrivate = {};
+        if (state.tab === 'coordinator') {
+          state.tab = 'explore';
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById('tab-explore').classList.remove('hidden');
+        }
+      }
+
+      const logErr = (label) => (err) => {
+        console.warn(`Firestore listener (${label}):`, err?.code || err?.message || err);
+      };
+
+      // 1. Items — public sees ONLY approved items; Coordinator sees all (pending + approved)
+      const iQuery = isCoord
+        ? itemsCol()
+        : fb.query(itemsCol(), fb.where('approvalStatus', '==', 'approved'));
+      unsubs.push(fb.onSnapshot(iQuery, async s => {
+        state.items = s.docs.map(d => normalizeLegacyItem({ ...d.data(), id: d.id }));
+        if (isCoord && !initialItemsLoaded) {
+          initialItemsLoaded = true;
+          if (state.items.length === 0) {
+            try {
+              const count = await seedStarterBooksIfMissing();
+              if (count > 0) toast(`Loaded ${count} starter books into Firestore!`);
+            } catch (e) {}
+          }
+        }
+        renderAll();
+      }, logErr('items')));
+
+      // 2. Public Settings (no PIN/secrets stored here)
+      unsubs.push(fb.onSnapshot(setsDoc(), s => {
+        if (s.exists()) {
+          const data = s.data() || {};
+          state.settings = {
+            coordinatorName: data.coordinatorName || 'Growing Together Library',
+            coordinatorPhone: data.coordinatorPhone || '',
+            maxRequestsPerMonth: data.maxRequestsPerMonth || 5
+          };
+          renderAll();
+        }
+      }, logErr('settings')));
+
+      // 3. Coordinator-only private donor contacts
+      if (isCoord) {
+        unsubs.push(fb.onSnapshot(itemPrivateCol(), s => {
+          const map = {};
+          s.docs.forEach(d => { map[d.id] = d.data() || {}; });
+          state.itemPrivate = map;
+          renderAll();
+        }, logErr('item_private')));
+      }
+
+      // 4. Chats, Request Logs & Monthly Quota Counter (strictly scoped by UID unless Coordinator)
+      if (isCoord) {
+        unsubs.push(fb.onSnapshot(chatsCol(), s => {
+          state.chats = s.docs.map(d => ({ ...d.data(), id: d.id }));
+          renderAll();
+        }, logErr('chats-coord')));
+        unsubs.push(fb.onSnapshot(reqLogsCol(), s => {
+          state.requestLogs = s.docs.map(d => ({ ...d.data(), id: d.id }));
+          renderAll();
+        }, logErr('request_logs-coord')));
+      } else if (u && !u.isAnonymous) {
+        const cQuery = fb.query(chatsCol(), fb.where('requesterUid', '==', u.uid));
+        unsubs.push(fb.onSnapshot(cQuery, s => {
+          state.chats = s.docs.map(d => ({ ...d.data(), id: d.id }));
+          renderAll();
+        }, logErr('chats-user')));
+
+        const rQuery = fb.query(reqLogsCol(), fb.where('uid', '==', u.uid));
+        unsubs.push(fb.onSnapshot(rQuery, s => {
+          state.requestLogs = s.docs.map(d => ({ ...d.data(), id: d.id }));
+          renderAll();
+        }, logErr('request_logs-user')));
+
+        const { monthKey } = getISTMonthInfo();
+        const qDoc = fb.doc(userQuotasCol(), `${u.uid}_${monthKey}`);
+        unsubs.push(fb.onSnapshot(qDoc, s => {
+          state.userQuotaCount = s.exists() ? (parseInt(s.data()?.count, 10) || 0) : 0;
+          renderAll();
+        }, logErr('user_quota')));
+      } else {
+        state.chats = [];
+        state.requestLogs = [];
+        state.userQuotaCount = 0;
+        renderAll();
+      }
+    }
+
+    // ==================== CRUD PERSISTENCE FUNCTIONS ====================
+    async function addItem(item) {
+      const id = item.id || makeId('item');
+      const createdAt = item.createdAt || Date.now();
+      const realSharerName = (item.sharerName || '').trim();
+      const realSharerPhone = cleanPhone(item.sharerPhone || '');
+
+      if (state.live && fb) {
+        // Public catalog document contains NO donor phone/name (rules enforce this!)
+        const publicRec = {
+          id,
+          code: item.code || makeChatCode(),
+          category: item.category,
+          subcategory: item.subcategory || '',
+          title: item.title,
+          count: Math.max(1, parseInt(item.count, 10) || 1),
+          condition: item.condition || 'Good',
+          zone: item.zone,
+          area: item.area,
+          locality: item.locality || '',
+          note: item.note || '',
+          specifics: item.specifics || {},
+          photoDataUrl: item.photoDataUrl || '',
+          hasRealPhoto: !!item.photoDataUrl,
+          sharerName: 'Community Sharer',
+          sharerPhone: '',
+          status: 'available',
+          approvalStatus: state.coordUnlocked ? (item.approvalStatus || 'pending') : 'pending',
+          createdAt
+        };
+        await fb.setDoc(fb.doc(itemsCol(), id), publicRec);
+
+        // Real donor contact saved strictly in Coordinator-only collection
+        if (realSharerPhone.length === 10 && realSharerName) {
+          await fb.setDoc(fb.doc(itemPrivateCol(), id), {
+            itemId: id,
+            sharerName: realSharerName,
+            sharerPhone: realSharerPhone,
+            createdAt
+          });
+        }
+      } else {
+        const rec = { ...item, id, createdAt, sharerName: realSharerName || 'Community Sharer', sharerPhone: realSharerPhone };
+        state.items.unshift(rec);
+        saveLocal();
+        renderAll();
+      }
+      return id;
+    }
+
+    async function updateItem(id, patch) {
+      if (state.live && fb) await fb.updateDoc(fb.doc(itemsCol(), id), patch);
+      else {
+        const idx = state.items.findIndex(x => x.id === id);
+        if (idx >= 0) { state.items[idx] = { ...state.items[idx], ...patch }; saveLocal(); renderAll(); }
+      }
+    }
+
+    async function removeItem(id) {
+      if (state.live && fb) {
+        await fb.deleteDoc(fb.doc(itemsCol(), id));
+        if (state.coordUnlocked) {
+          try { await fb.deleteDoc(fb.doc(itemPrivateCol(), id)); } catch (e) {}
+        }
+      } else {
+        state.items = state.items.filter(x => x.id !== id);
+        saveLocal();
+        renderAll();
+      }
+    }
+
+    async function incrementUserQuotaDoc(uid, monthKey) {
+      if (!state.live || !fb) return;
+      const qRef = fb.doc(userQuotasCol(), `${uid}_${monthKey}`);
+      const snap = await fb.getDoc(qRef);
+      if (!snap.exists()) {
+        await fb.setDoc(qRef, { uid, monthKey, count: 1, updatedAt: Date.now() });
+      } else {
+        const cur = parseInt(snap.data()?.count, 10) || 0;
+        await fb.updateDoc(qRef, { count: cur + 1, updatedAt: Date.now() });
+      }
+    }
+
+    async function recordRequestLog(log) {
+      const id = `${log.monthKey}_${makeId('req')}`;
+      const rec = { ...log, id, createdAt: log.createdAt || Date.now() };
+      if (state.live && fb) {
+        await fb.setDoc(fb.doc(reqLogsCol(), id), rec);
+      } else {
+        state.requestLogs.unshift(rec);
+        saveLocal();
+      }
+      return id;
+    }
+
+    async function resetUserMonthQuota(uid, phone) {
+      const { monthKey } = getISTMonthInfo();
+      const targetPhone = cleanPhone(phone || '');
+      const toRemove = state.requestLogs.filter(l => {
+        if (l.monthKey !== monthKey) return false;
+        const hitUid = uid && l.uid === uid;
+        const hitPhone = targetPhone.length === 10 && cleanPhone(l.phone || '') === targetPhone;
+        return hitUid || hitPhone;
+      });
+      if (state.live && fb) {
+        for (const r of toRemove) {
+          await fb.deleteDoc(fb.doc(reqLogsCol(), r.id));
+        }
+        const uidsToReset = new Set(toRemove.map(r => r.uid).filter(Boolean));
+        if (uid) uidsToReset.add(uid);
+        for (const u of uidsToReset) {
+          try { await fb.deleteDoc(fb.doc(userQuotasCol(), `${u}_${monthKey}`)); } catch (e) {}
+        }
+      } else {
+        const ids = new Set(toRemove.map(r => r.id));
+        state.requestLogs = state.requestLogs.filter(l => !ids.has(l.id));
+        saveLocal();
+        renderAll();
+      }
+    }
+
+    async function createChatThread(thread, firstMsgs = []) {
+      const tid = thread.id || makeId('chat');
+      const now = Date.now();
+      const rec = { ...thread, id: tid, createdAt: thread.createdAt || now, updatedAt: thread.updatedAt || now };
+      if (state.live && fb) {
+        await fb.setDoc(fb.doc(chatsCol(), tid), rec);
+        for (let idx = 0; idx < firstMsgs.length; idx++) {
+          const m = firstMsgs[idx];
+          const mid = makeId('msg');
+          await fb.setDoc(fb.doc(msgsCol(tid), mid), { ...m, id: mid, createdAt: m.createdAt || (now + idx) });
+        }
+      } else {
+        state.chats.unshift(rec);
+        state.messagesByThread[tid] = firstMsgs.map((m, idx) => ({ ...m, id: makeId('msg'), createdAt: m.createdAt || (now + idx) }));
+        saveLocal();
+        renderAll();
+      }
+      return tid;
+    }
+
+    async function updateThread(tid, patch) {
+      const updated = { ...patch, updatedAt: Date.now() };
+      if (state.live && fb) await fb.updateDoc(fb.doc(chatsCol(), tid), updated);
+      else {
+        const idx = state.chats.findIndex(x => x.id === tid);
+        if (idx >= 0) { state.chats[idx] = { ...state.chats[idx], ...updated }; saveLocal(); renderAll(); }
+      }
+    }
+
+    async function sendChatMessage(tid, msg) {
+      const mid = makeId('msg');
+      const now = Date.now();
+      const rec = { ...msg, id: mid, createdAt: msg.createdAt || now };
+      const threadPatch = { lastMessage: msg.text || '', lastSenderRole: msg.senderRole || 'system', updatedAt: now };
+      if (state.live && fb) {
+        await fb.setDoc(fb.doc(msgsCol(tid), mid), rec);
+        await fb.updateDoc(fb.doc(chatsCol(), tid), threadPatch);
+      } else {
+        if (!Array.isArray(state.messagesByThread[tid])) state.messagesByThread[tid] = [];
+        state.messagesByThread[tid].push(rec);
+        const idx = state.chats.findIndex(x => x.id === tid);
+        if (idx >= 0) state.chats[idx] = { ...state.chats[idx], ...threadPatch };
+        saveLocal();
+        renderChats();
+      }
+    }
+
+    function mapFirebaseUser(u) {
+      if (!u || u.isAnonymous) return null;
+      const isPhone = !!u.phoneNumber || (u.providerData || []).some(p => p.providerId === 'phone');
+      const cleanPh = cleanPhone(u.phoneNumber || '');
+      return {
+        uid: u.uid,
+        provider: isPhone ? 'phone' : 'google',
+        name: u.displayName || (isPhone ? maskPhone(cleanPh) : (u.email || 'Member').split('@')[0]),
+        email: u.email || '',
+        phone: cleanPh
+      };
+    }
+
+    async function boot() {
+      populateTownSelects();
+      try {
+        // Load lightweight local form preference (preferred town/name) without overwriting live DB
+        try { state.user = JSON.parse(localStorage.getItem(LS.user) || 'null'); } catch (e) {}
+
+        const base = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import(`${base}/firebase-app.js`),
+          import(`${base}/firebase-auth.js`),
+          import(`${base}/firebase-firestore.js`)
+        ]);
+        fb = {
+          initializeApp: appMod.initializeApp,
+          getAuth: authMod.getAuth,
+          GoogleAuthProvider: authMod.GoogleAuthProvider,
+          signInWithPopup: authMod.signInWithPopup,
+          signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+          sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+          signOut: authMod.signOut,
+          onAuthStateChanged: authMod.onAuthStateChanged,
+          getFirestore: fsMod.getFirestore,
+          collection: fsMod.collection,
+          doc: fsMod.doc,
+          getDoc: fsMod.getDoc,
+          getDocs: fsMod.getDocs,
+          setDoc: fsMod.setDoc,
+          updateDoc: fsMod.updateDoc,
+          deleteDoc: fsMod.deleteDoc,
+          onSnapshot: fsMod.onSnapshot,
+          query: fsMod.query,
+          where: fsMod.where,
+          orderBy: fsMod.orderBy
+        };
+
+        const app = fb.initializeApp(FIREBASE_CONFIG);
+        state.auth = fb.getAuth(app);
+        state.db = fb.getFirestore(app);
+        setSyncBadge(true);
+
+        // Listen for Google or Coordinator Email/Password session changes
+        // (No Anonymous sign-in needed — public visitors browse approved catalog directly!)
+        fb.onAuthStateChanged(state.auth, u => {
+          state.authUser = mapFirebaseUser(u);
+          attachListenersForUser(u);
+          renderAll();
+        });
+      } catch (e) {
+        console.warn('Falling back to Local Demo Mode:', e);
+        fb = null;
+        setSyncBadge(false);
+        loadLocal();
+        renderAll();
+      }
+    }
+
+    function populateTownSelects() {
+      const zoneOpts = ZONES.map(z => `<option value="${esc(z.id)}">${esc(z.name)} (${esc(z.feasibility)})</option>`).join('');
+      const groupedTowns = buildOptGroupTownsHtml();
+
+      document.getElementById('cat-zone').innerHTML = `<option value="all">All Kashmir Zones</option>` + ZONES.map(z => `<option value="${esc(z.id)}">${esc(z.name)}</option>`).join('');
+      document.getElementById('coord-zone-filter').innerHTML = `<option value="All">All Zones</option>` + ZONES.map(z => `<option value="${esc(z.id)}">${esc(z.name)}</option>`).join('');
+      document.getElementById('s-zone').innerHTML = zoneOpts;
+      document.getElementById('pm-area').innerHTML = groupedTowns;
+      document.getElementById('ed-area').innerHTML = groupedTowns;
+
+      populateExploreTownFilter();
+      populateShareTowns(state.shareZone);
+    }
+
+    function populateExploreTownFilter() {
+      const sel = document.getElementById('cat-area');
+      const prev = state.areaFilter;
+      if (state.zoneFilter === 'all') {
+        sel.innerHTML = `<option value="all">All Towns</option>` + buildOptGroupTownsHtml();
+      } else {
+        const z = getZoneById(state.zoneFilter);
+        sel.innerHTML = `<option value="all">All in ${esc(z.short)}</option>` +
+          z.towns.map(t => `<option value="${esc(t)}">${esc(formatTownLabel(t))}</option>`).join('');
+      }
+      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+      else { sel.value = 'all'; state.areaFilter = 'all'; }
+    }
+
+    function populateShareTowns(zoneId) {
+      const z = getZoneById(zoneId);
+      state.shareZone = z.id;
+      document.getElementById('s-zone').value = z.id;
+      document.getElementById('s-area').innerHTML = z.towns
+        .map(t => `<option value="${esc(t)}">${esc(formatTownLabel(t))}</option>`).join('');
+      updateShareZoneNote();
+    }
+
+    function updateShareZoneNote() {
+      const z = getZoneById(document.getElementById('s-zone').value);
+      const town = document.getElementById('s-area').value;
+      const remoteWarn = isRemoteTown(town)
+        ? ` <strong class="text-amberText">Remote/seasonal area:</strong> Consider meeting at the nearest main town hub or highway point (especially in winter).`
+        : '';
+      document.getElementById('s-zone-note').innerHTML =
+        `<strong class="text-primary">${esc(z.name)}</strong> · ${esc(z.feasibility)} — ${esc(z.hubNote)}${remoteWarn}`;
+    }
+
+    function updatePickupFeasibilityNotice() {
+      const noteEl = document.getElementById('pm-feasibility-note');
+      const item = state.items.find(x => x.id === document.getElementById('pm-item-id').value);
+      if (!item) { noteEl.classList.add('hidden'); return; }
+      const reqTown = document.getElementById('pm-area').value;
+      const reqZone = findZoneForTown(reqTown);
+      const itemZone = getZoneById(item.zone);
+      noteEl.classList.remove('hidden');
+
+      if (reqZone && reqZone.id === itemZone.id) {
+        const remote = isRemoteTown(reqTown) || isRemoteTown(item.area);
+        noteEl.className = 'mt-1.5 p-2 rounded-lg text-[11px] font-medium border ' +
+          (remote ? 'bg-amberBg/70 text-amberText border-amber-200' : 'bg-sage/60 text-primary border-primary/20');
+        noteEl.textContent = remote
+          ? `Same zone (${itemZone.name}). Remote/seasonal town selected — confirm a main town-hub spot in chat.`
+          : `Same pickup zone (${itemZone.name}) — feasible local handover.`;
+      } else {
+        noteEl.className = 'mt-1.5 p-2 rounded-lg text-[11px] font-medium border bg-amberBg text-amberText border-amber-300';
+        noteEl.textContent = `Cross-zone request: Item is in ${itemZone.name}, you selected ${reqZone ? reqZone.name : reqTown}. Only request if you can travel, meet at a highway hub, or have a local contact.`;
+      }
+    }
+
+    function updatePickupQuotaUI(phoneTyped = '') {
+      const u = getUserMonthlyUsage(state.authUser, phoneTyped);
+      const pct = Math.min(100, Math.round((u.used / u.max) * 100));
+      document.getElementById('pm-quota-text').textContent = `Requests used in ${u.monthLabel}: ${u.used} / ${u.max} · ${u.remaining} remaining`;
+      document.getElementById('pm-quota-reset').textContent = `Resets ${u.resetLabel}`;
+      const bar = document.getElementById('pm-quota-bar');
+      bar.style.width = `${pct}%`;
+      bar.className = 'h-full transition-all ' + (u.used >= u.max ? 'bg-red-600' : u.used === u.max - 1 ? 'bg-amber-500' : 'bg-primary');
+
+      const banner = document.getElementById('pm-limit-banner');
+      const hist = document.getElementById('pm-limit-history');
+      const btn = document.getElementById('pm-submit-btn');
+
+      if (u.limitReached) {
+        banner.classList.remove('hidden');
+        banner.textContent = `Monthly limit reached (${u.used}/${u.max} requests used in ${u.monthLabel}). Next request opens on ${u.resetLabel}.`;
+        hist.classList.remove('hidden');
+        hist.innerHTML = `<div class="font-semibold text-ink">Your requests this month:</div>` +
+          u.logs.map((l, idx) => `<div>${idx + 1}. ${esc(l.itemTitle || 'Item')} <span class="opacity-70">(${esc(l.chatCode || '')})</span></div>`).join('');
+        btn.disabled = true;
+        btn.textContent = `Monthly Limit Reached (${u.used}/${u.max})`;
+      } else {
+        banner.classList.add('hidden');
+        hist.classList.add('hidden');
+        btn.disabled = false;
+        btn.textContent = 'Confirm Pickup & Open Chat';
+      }
+    }
+
+    function subscribeThreadMessages(tid) {
+      if (state.chatUnsub) { state.chatUnsub(); state.chatUnsub = null; }
+      if (!state.live || !fb || !tid) return;
+      state.chatUnsub = fb.onSnapshot(fb.query(msgsCol(tid), fb.orderBy('createdAt', 'asc')), s => {
+        state.messagesByThread[tid] = s.docs.map(d => ({ ...d.data(), id: d.id }));
+        renderActiveChat();
+      });
+    }
+
+    // ==================== STATUS & CHATS HELPERS ====================
+    function statusPill(status) {
+      const map = {
+        available: ['bg-sage text-primary border-primary/20', 'Available'],
+        reserved: ['bg-amberBg text-amberText border-amber-300', 'Reserved'],
+        owner_hold: ['bg-amberBg/70 text-amberText border-amber-200', 'Owner Hold'],
+        handed_over: ['bg-[#ECEEE8] text-muted border-borderLine', 'Handed Over'],
+        open: ['bg-amberBg text-amberText border-amber-300', 'Pickup Requested'],
+        confirmed: ['bg-sage text-primary border-primary/20', 'Confirmed'],
+        cancelled: ['bg-red-50 text-red-700 border-red-200', 'Cancelled']
+      };
+      const [cls, lbl] = map[status] || ['bg-surfaceMuted text-muted border-borderLine', status];
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${cls}">${esc(lbl)}</span>`;
+    }
+
+    function getAccessibleChats() {
+      if (state.coordUnlocked) return [...state.chats].sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+      const uid = state.authUser?.uid || '';
+      const phone = cleanPhone(state.authUser?.phone || state.user?.phone || '');
+      const lq = String(state.lookupQuery || '').trim().toUpperCase();
+      return state.chats.filter(c => {
+        if (uid && c.requesterUid === uid) return true;
+        if (phone && (cleanPhone(c.requesterPhone) === phone || cleanPhone(c.sharerPhone) === phone)) return true;
+        if (lq && (String(c.chatCode || '').toUpperCase() === lq || cleanPhone(c.requesterPhone) === cleanPhone(lq) || cleanPhone(c.sharerPhone) === cleanPhone(lq))) return true;
+        return false;
+      }).sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+    }
+
+    // ==================== AUTH MODAL & FLOWS ====================
+    function openAuthModal(contextTitle = '') {
+      const ctx = document.getElementById('auth-context-banner');
+      document.getElementById('auth-err').classList.add('hidden');
+      document.getElementById('auth-max-lbl').textContent = getMaxRequests();
+
+      if (state.authUser) {
+        document.getElementById('auth-signed-out-view').classList.add('hidden');
+        document.getElementById('auth-signed-in-view').classList.remove('hidden');
+        ctx.classList.add('hidden');
+        const u = getUserMonthlyUsage(state.authUser);
+        document.getElementById('acct-name').textContent = state.authUser.name || 'Member';
+        document.getElementById('acct-provider-badge').textContent = state.authUser.provider === 'phone' ? 'Phone Verified' : 'Google Account';
+        document.getElementById('acct-contact').textContent = state.authUser.provider === 'phone' ? `+91 ${state.authUser.phone}` : state.authUser.email;
+        document.getElementById('acct-quota-text').textContent = `${u.used} / ${u.max} requests used (${u.monthLabel})`;
+        document.getElementById('acct-reset-text').textContent = `Resets ${u.resetLabel}`;
+        const bar = document.getElementById('acct-quota-bar');
+        bar.style.width = `${Math.min(100, Math.round((u.used / u.max) * 100))}%`;
+        bar.className = 'h-full transition-all ' + (u.used >= u.max ? 'bg-red-600' : u.used === u.max - 1 ? 'bg-amber-500' : 'bg-primary');
+      } else {
+        document.getElementById('auth-signed-out-view').classList.remove('hidden');
+        document.getElementById('auth-signed-in-view').classList.add('hidden');
+        if (contextTitle) {
+          ctx.classList.remove('hidden');
+          ctx.textContent = `Sign in to request "${contextTitle}"`;
+        } else ctx.classList.add('hidden');
+
+        // Toggle Live vs Demo views
+        document.getElementById('auth-google-live-box').classList.toggle('hidden', !state.live);
+        document.getElementById('auth-google-demo-form').classList.toggle('hidden', state.live);
+        document.getElementById('auth-phone-live-notice').classList.toggle('hidden', !state.live);
+        document.getElementById('auth-phone-demo-banner').classList.toggle('hidden', state.live);
+        document.getElementById('auth-phone-send-form').classList.toggle('hidden', state.live);
+        document.getElementById('auth-phone-verify-form').classList.add('hidden');
+        document.getElementById('ap-phone-err').classList.add('hidden');
+        document.getElementById('ap-otp-err').classList.add('hidden');
+      }
+      openModal('auth-modal');
+    }
+
+    function finishSignIn(acct) {
+      state.authUser = acct;
+      if (acct.phone) state.user = { ...(state.user || {}), name: acct.name, phone: acct.phone };
+      saveLocal();
+      closeModal('auth-modal');
+      renderAll();
+      toast(`Signed in as ${acct.name}`);
+      if (state.pendingRequestItemId) {
+        const pid = state.pendingRequestItemId;
+        state.pendingRequestItemId = null;
+        openPickupModal(pid);
+      }
+    }
+
+    function requireAuthAndRequest(itemId) {
+      const item = state.items.find(x => x.id === itemId);
+      if (!item) return;
+      if (!state.authUser) {
+        state.pendingRequestItemId = itemId;
+        openAuthModal(item.title);
+        return;
+      }
+      openPickupModal(itemId);
+    }
+
+    function openPickupModal(itemId) {
+      const i = state.items.find(x => x.id === itemId);
+      if (!i) return;
+      document.getElementById('pm-item-id').value = i.id;
+      document.getElementById('pm-cover').src = getCover(i);
+      document.getElementById('pm-title').textContent = i.title;
+      document.getElementById('pm-meta').textContent = `${i.category} · ${getZoneById(i.zone).name} · ${i.area || 'Kashmir'}`;
+
+      const nameEl = document.getElementById('pm-name');
+      const phoneEl = document.getElementById('pm-phone');
+      const verBadge = document.getElementById('pm-phone-verified');
+
+      nameEl.value = state.authUser?.name || state.user?.name || '';
+      if (state.authUser?.provider === 'phone' && state.authUser?.phone) {
+        phoneEl.value = state.authUser.phone;
+        phoneEl.readOnly = true;
+        phoneEl.classList.add('bg-surfaceMuted', 'cursor-not-allowed');
+        verBadge.classList.remove('hidden');
+      } else {
+        phoneEl.value = state.authUser?.phone || state.user?.phone || '';
+        phoneEl.readOnly = false;
+        phoneEl.classList.remove('bg-surfaceMuted', 'cursor-not-allowed');
+        verBadge.classList.add('hidden');
+      }
+
+      const pmArea = document.getElementById('pm-area');
+      if (state.user?.area && [...pmArea.options].some(o => o.value === state.user.area)) pmArea.value = state.user.area;
+      else if ([...pmArea.options].some(o => o.value === i.area)) pmArea.value = i.area;
+      else pmArea.value = getZoneById(i.zone).towns[0];
+
+      updatePickupFeasibilityNotice();
+      updatePickupQuotaUI(phoneEl.value);
+      document.getElementById('pm-msg').value = `Assalam-u-Alaikum! I'd love to request "${i.title}". When is a good time for pickup?`;
+      document.getElementById('pm-phone-err').classList.add('hidden');
+      openModal('pickup-modal');
+    }
+
+    // ==================== RENDERING ====================
+    function renderAll() {
+      renderHeaderAuth();
+      renderStatsAndTiles();
+      renderZonesPanel();
+      renderExplore();
+      renderChats();
+      renderCoordinator();
+      document.getElementById('coord-bar').classList.toggle('hidden', !state.coordUnlocked);
+      document.getElementById('chat-coord-pill').classList.toggle('hidden', !state.coordUnlocked);
+    }
+
+    function renderHeaderAuth() {
+      const dot = document.getElementById('header-auth-dot');
+      const lbl = document.getElementById('header-auth-label');
+      const pill = document.getElementById('header-quota-pill');
+      if (state.authUser) {
+        const u = getUserMonthlyUsage(state.authUser);
+        dot.classList.remove('hidden');
+        dot.className = 'w-2 h-2 rounded-full shrink-0 ' + (state.authUser.provider === 'phone' ? 'bg-emerald-600' : 'bg-blue-600');
+        lbl.textContent = state.authUser.provider === 'phone' ? maskPhone(state.authUser.phone) : (state.authUser.name.split(' ')[0] || 'Account');
+        pill.classList.remove('hidden');
+        pill.textContent = `${u.remaining}/${u.max}`;
+        pill.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-bold leading-none border ' +
+          (u.limitReached ? 'bg-red-50 text-red-700 border-red-200' : u.remaining === 1 ? 'bg-amberBg text-amberText border-amber-300' : 'bg-sage text-primary border-primary/15');
+      } else {
+        dot.classList.add('hidden');
+        lbl.textContent = 'Sign In';
+        pill.classList.add('hidden');
+      }
+    }
+
+    function renderZonesPanel() {
+      const pub = state.items.filter(isApproved);
+      const zoneGrid = document.getElementById('zone-grid');
+      const guideGrid = document.getElementById('guidelines-zones-grid');
+      const btnAll = document.getElementById('btn-zone-all');
+      btnAll.classList.toggle('hidden', state.zoneFilter === 'all');
+
+      zoneGrid.innerHTML = ZONES.map(z => {
+        const itemsInZone = pub.filter(i => i.zone === z.id);
+        const availCount = itemsInZone.filter(i => i.status === 'available').length;
+        const active = state.zoneFilter === z.id;
+        return `
+          <div class="p-3 rounded-xl border transition-all flex flex-col gap-2 ${active ? 'bg-surface border-primary ring-2 ring-primary/15' : 'bg-bg border-borderLine hover:border-primary/40'}">
+            <button type="button" data-zone-pick="${esc(z.id)}" class="text-left space-y-1 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-ink truncate">${esc(z.name)}</div>
+                  <div class="text-[11px] text-muted truncate">${esc(z.districts)}</div>
+                </div>
+                <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold border ${z.badgeCls}">${esc(availCount)} ready</span>
+              </div>
+              <div class="text-[10px] font-semibold text-primary/90">${esc(z.feasibility)}</div>
+            </button>
+            <div class="flex items-center justify-between gap-2 pt-1 border-t border-borderLine/70 text-[10px]">
+              <span class="text-muted truncate">${itemsInZone.length} total listing${itemsInZone.length === 1 ? '' : 's'}</span>
+              <button type="button" data-open-share-zone="${esc(z.id)}" class="font-bold text-primary hover:underline shrink-0">+ Share here</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      guideGrid.innerHTML = ZONES.map(z => `
+        <div class="bg-surface border border-borderLine rounded-2xl p-4 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold text-primary">${esc(z.name)}</div>
+              <div class="text-[11px] text-muted">${esc(z.districts)}</div>
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold border ${z.badgeCls}">${esc(z.feasibility)}</span>
+          </div>
+          <p class="text-xs text-ink/85 leading-relaxed">${esc(z.hubNote)}</p>
+          <div class="flex flex-wrap gap-1 pt-1">
+            ${z.towns.map(t => `<span class="px-1.5 py-0.5 rounded bg-bg border border-borderLine text-[10px] text-muted">${esc(t === 'South Kashmir' ? 'Anantnag / Kulgam belt' : t)}</span>`).join('')}
+          </div>
+        </div>`).join('');
+    }
+
+    function renderStatsAndTiles() {
+      const pub = state.items.filter(isApproved);
+      const availItems = pub.filter(i => i.status === 'available');
+      const availUnits = availItems.reduce((s, i) => s + (parseInt(i.count, 10) || 1), 0);
+      const totalUnits = pub.reduce((s, i) => s + (parseInt(i.count, 10) || 1), 0);
+      const reusedUnits = pub.filter(i => i.status === 'handed_over').reduce((s, i) => s + (parseInt(i.count, 10) || 1), 0);
+      const reservedCount = pub.filter(i => i.status === 'reserved').length;
+      const activeCats = new Set(pub.map(i => i.category)).size;
+
+      document.getElementById('stat-avail-units').textContent = availUnits;
+      document.getElementById('stat-avail-sets').textContent = `${availItems.length} listings ready`;
+      document.getElementById('stat-reused').textContent = reusedUnits;
+      document.getElementById('stat-reserved').textContent = reservedCount;
+      document.getElementById('stat-active-cats').textContent = `${activeCats} / 3`;
+      document.getElementById('stat-total-units').textContent = `${totalUnits} total units cataloged`;
+
+      const activeChats = getAccessibleChats().filter(c => ['open', 'confirmed'].includes(c.status)).length;
+      const cb = document.getElementById('chats-nav-badge');
+      cb.textContent = activeChats;
+      cb.classList.toggle('hidden', activeChats === 0);
+
+      const pend = state.items.filter(i => i.approvalStatus === 'pending').length;
+      const cnb = document.getElementById('coord-nav-badge');
+      cnb.textContent = pend;
+      cnb.classList.toggle('hidden', pend === 0);
+      document.getElementById('ct-app-n').textContent = pend;
+      document.getElementById('ct-pick-n').textContent = state.chats.length;
+
+      document.getElementById('category-tiles').innerHTML = CATEGORIES.map(cat => {
+        const meta = CAT_META[cat];
+        const count = pub.filter(i => i.category === cat).length;
+        const active = state.catFilter === cat;
+        return `
+          <div class="p-3 rounded-xl border transition-all flex items-center justify-between gap-2 ${active ? 'bg-surface border-primary ring-2 ring-primary/15' : 'bg-bg border-borderLine hover:border-primary/40'}">
+            <button type="button" data-chip="${esc(cat)}" class="flex items-center gap-2.5 text-left min-w-0 flex-1">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style="background:${meta.bg};color:${meta.color}">${catIconSvg(cat, 'w-5 h-5')}</div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-ink truncate">${esc(cat)}</div>
+                <div class="text-[11px] text-muted">${count} listing${count === 1 ? '' : 's'}</div>
+              </div>
+            </button>
+            ${count === 0 ? `<button type="button" data-open-share="${esc(cat)}" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-surface border border-borderLine text-primary hover:bg-sage shrink-0">+ Share</button>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    function renderExplore() {
+      const pub = state.items.filter(isApproved);
+      const chips = ['All', ...CATEGORIES];
+      document.getElementById('cat-chips').innerHTML = chips.map(c => {
+        const n = c === 'All' ? pub.length : pub.filter(i => i.category === c).length;
+        const active = state.catFilter === c;
+        return `<button type="button" data-chip="${esc(c)}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${active ? 'bg-primary text-white border-primary' : 'bg-bg text-ink border-borderLine hover:bg-surfaceMuted'}">${esc(c)} <span class="opacity-75">(${n})</span></button>`;
+      }).join('');
+
+      const q = norm(state.search);
+      let list = pub.filter(i => {
+        if (state.catFilter !== 'All' && i.category !== state.catFilter) return false;
+        if (state.zoneFilter !== 'all' && i.zone !== state.zoneFilter) return false;
+        if (state.statusFilter !== 'all' && i.status !== state.statusFilter) return false;
+        if (state.condFilter !== 'all' && i.condition !== state.condFilter) return false;
+        if (state.areaFilter !== 'all' && String(i.area || '') !== state.areaFilter) return false;
+        if (q) {
+          const z = getZoneById(i.zone);
+          const hay = norm([i.code, i.title, i.category, i.subcategory, z.name, z.districts, i.area, i.locality, i.note, i.condition, ...Object.values(i.specifics || {})].join(' '));
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sortBy === 'title') list.sort((a, b) => a.title.localeCompare(b.title));
+      else if (state.sortBy === 'category') list.sort((a, b) => a.category.localeCompare(b.category) || a.title.localeCompare(b.title));
+      else if (state.sortBy === 'count') list.sort((a, b) => (b.count || 1) - (a.count || 1));
+      else list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      document.getElementById('cat-count').textContent = `${list.length} item${list.length === 1 ? '' : 's'} shown`;
+      const grid = document.getElementById('items-grid');
+      const wrap = document.getElementById('items-table-wrap');
+      const empty = document.getElementById('items-empty');
+
+      if (!list.length) {
+        grid.classList.add('hidden'); wrap.classList.add('hidden'); empty.classList.remove('hidden');
+        const isZoneEmpty = state.zoneFilter !== 'all' && !q && state.catFilter === 'All' && state.statusFilter === 'all' && state.condFilter === 'all' && state.areaFilter === 'all';
+        const isCatEmpty = state.catFilter !== 'All' && !q && state.zoneFilter === 'all' && state.statusFilter === 'all' && state.condFilter === 'all' && state.areaFilter === 'all';
+        if (isZoneEmpty) {
+          const z = getZoneById(state.zoneFilter);
+          empty.innerHTML = `
+            <div class="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center bg-sage text-primary font-bold text-lg">📍</div>
+            <h3 class="font-editorial text-xl font-bold text-primary">No items shared in ${esc(z.name)} yet</h3>
+            <p class="text-sm text-muted max-w-md mx-auto">${esc(z.hubNote)} Be the first neighbor to kick off sharing in this zone!</p>
+            <div class="flex flex-wrap justify-center gap-2 pt-1">
+              <button type="button" data-open-share-zone="${esc(z.id)}" class="px-5 py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs sm:text-sm font-semibold shadow-sm">+ Share First Item in ${esc(z.short)}</button>
+              <button type="button" id="btn-reset-filters" class="px-4 py-2.5 rounded-xl border border-borderLine text-ink text-xs sm:text-sm font-semibold hover:bg-surfaceMuted">Show All Kashmir</button>
+            </div>`;
+        } else if (isCatEmpty) {
+          const meta = CAT_META[state.catFilter] || CAT_META.Other;
+          const emptyHint = state.catFilter === 'Electronics'
+            ? 'Share spare calculators, study lamps, chargers, cables, tablets, or working small gadgets across Kashmir.'
+            : state.catFilter === 'Other'
+              ? 'Share backpacks, stationery, kitchenware, baby gear, tools, or other useful household items across Kashmir.'
+              : `Be the first neighbor in Kashmir to share clean, usable ${state.catFilter.toLowerCase()} — saving money and keeping useful items in circulation.`;
+          empty.innerHTML = `
+            <div class="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center" style="background:${meta.bg};color:${meta.color}">${catIconSvg(state.catFilter, 'w-7 h-7')}</div>
+            <h3 class="font-editorial text-xl font-bold text-primary">No ${esc(state.catFilter)} shared yet</h3>
+            <p class="text-sm text-muted max-w-md mx-auto">${esc(emptyHint)}</p>
+            <button type="button" data-open-share="${esc(state.catFilter)}" class="mt-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs sm:text-sm font-semibold shadow-sm">+ Share the First Item in ${esc(state.catFilter)}</button>`;
+        } else {
+          empty.innerHTML = `
+            <div class="text-base font-bold text-ink">No matching items found</div>
+            <p class="text-xs text-muted">Try adjusting your zone, town, or search filters.</p>
+            <button type="button" id="btn-reset-filters" class="mt-2 px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold">Reset Filters</button>`;
+        }
+        return;
+      }
+
+      empty.classList.add('hidden');
+      const canOpenChat = item => item.status === 'reserved' && (state.coordUnlocked || getAccessibleChats().some(c => c.id === item.activeChatId));
+
+      if (state.view === 'cards') {
+        grid.classList.remove('hidden'); wrap.classList.add('hidden');
+        grid.innerHTML = list.map(i => {
+          const meta = CAT_META[i.category] || CAT_META.Other;
+          const spChips = getSpecificsChips(i);
+          return `
+            <article class="bg-surface border border-borderLine rounded-2xl overflow-hidden flex flex-col hover:border-primary/40 transition-colors">
+              <button type="button" data-detail="${esc(i.id)}" class="relative aspect-[4/3] w-full bg-surfaceMuted p-2.5 flex items-center justify-center overflow-hidden group">
+                <img src="${esc(getCover(i))}" alt="${esc(i.title)}" class="w-full h-full object-cover rounded-lg item-cover-frame group-hover:scale-[1.02] transition-transform" />
+                <div class="absolute top-2.5 left-2.5">${statusPill(i.status)}</div>
+                <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/70 text-white">${i.count > 1 ? `${i.count} units` : '1 unit'}</span>
+              </button>
+              <div class="p-3.5 flex flex-col flex-1 gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${meta.pill}">${esc(i.category)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-bg border border-borderLine text-muted">${esc(i.condition)}</span>
+                </div>
+                <button type="button" data-detail="${esc(i.id)}" class="text-left">
+                  <h3 class="text-sm font-bold text-ink leading-snug line-clamp-2 hover:text-primary">${esc(i.title)}</h3>
+                </button>
+                ${spChips.length ? `<div class="flex flex-wrap gap-1">${spChips.map(c => `<span class="px-1.5 py-0.5 rounded bg-surfaceMuted text-[10px] font-medium text-ink/85">${esc(c)}</span>`).join('')}</div>` : ''}
+                <div class="text-[11px] text-muted truncate">${esc(getZoneById(i.zone).short)} · ${esc(i.area || 'Kashmir')}</div>
+                <div class="mt-auto pt-2.5 border-t border-borderLine/70 flex items-center gap-2">
+                  ${i.status === 'available'
+                    ? `<button type="button" data-req="${esc(i.id)}" class="flex-1 py-2 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs font-semibold transition-colors">Request Pickup</button>`
+                    : canOpenChat(i)
+                      ? `<button type="button" data-open-chat="${esc(i.activeChatId)}" class="flex-1 py-2 rounded-xl bg-sage hover:bg-[#cddbcc] text-primary text-xs font-bold border border-primary/20">Open Chat</button>`
+                      : `<button type="button" data-detail="${esc(i.id)}" class="flex-1 py-2 rounded-xl bg-surfaceMuted text-muted text-xs font-semibold">View Details</button>`}
+                </div>
+              </div>
+            </article>`;
+        }).join('');
+      } else {
+        grid.classList.add('hidden'); wrap.classList.remove('hidden');
+        document.getElementById('items-table-body').innerHTML = list.map(i => {
+          const meta = CAT_META[i.category] || CAT_META.Other;
+          return `
+            <tr class="hover:bg-bg/60">
+              <td class="px-3 py-2"><img src="${esc(getCover(i))}" class="w-12 h-9 object-cover rounded border border-borderLine" alt="" /></td>
+              <td class="px-3 py-2 min-w-[200px]">
+                <button type="button" data-detail="${esc(i.id)}" class="text-left font-semibold text-ink hover:text-primary">${esc(i.title)}</button>
+                <div class="text-[11px] text-muted">${esc(getSpecificsChips(i).join(' · ') || i.subcategory || '')}</div>
+              </td>
+              <td class="px-3 py-2 hidden md:table-cell"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${meta.pill}">${esc(i.category)}</span></td>
+              <td class="px-3 py-2 text-xs hidden sm:table-cell">${esc(i.count || 1)}</td>
+              <td class="px-3 py-2 text-xs text-muted hidden lg:table-cell">${esc(i.condition)}</td>
+              <td class="px-3 py-2 text-xs text-muted hidden lg:table-cell"><div>${esc(getZoneById(i.zone).short)}</div><div class="text-[10px] opacity-80">${esc(i.area)}</div></td>
+              <td class="px-3 py-2 whitespace-nowrap">${statusPill(i.status)}</td>
+              <td class="px-3 py-2 text-right whitespace-nowrap">
+                ${i.status === 'available'
+                  ? `<button type="button" data-req="${esc(i.id)}" class="px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold">Request</button>`
+                  : canOpenChat(i)
+                    ? `<button type="button" data-open-chat="${esc(i.activeChatId)}" class="px-3 py-1.5 rounded-lg bg-sage text-primary text-xs font-bold">Chat</button>`
+                    : `<button type="button" data-detail="${esc(i.id)}" class="px-3 py-1.5 rounded-lg bg-surfaceMuted text-muted text-xs font-semibold">Details</button>`}
+              </td>
+            </tr>`;
+        }).join('');
+      }
+    }
+
+    // ==================== CHATS ====================
+    function renderChats() {
+      const threads = getAccessibleChats();
+      const userBar = document.getElementById('chat-user-bar');
+      if (state.authUser) {
+        const u = getUserMonthlyUsage(state.authUser);
+        userBar.classList.remove('hidden'); userBar.classList.add('flex');
+        document.getElementById('chat-user-label').textContent = `${state.authUser.name} (${state.authUser.provider === 'phone' ? 'Phone' : 'Google'})`;
+        document.getElementById('chat-user-quota').textContent = `${u.used} / ${u.max} requests this month · ${u.remaining} left`;
+      } else if (state.user?.phone) {
+        userBar.classList.remove('hidden'); userBar.classList.add('flex');
+        document.getElementById('chat-user-label').textContent = `${state.user.name || 'User'} · ${state.user.phone}`;
+        document.getElementById('chat-user-quota').textContent = '';
+      } else {
+        userBar.classList.add('hidden'); userBar.classList.remove('flex');
+      }
+
+      const listEl = document.getElementById('chat-thread-list');
+      if (!threads.length) {
+        listEl.innerHTML = `<div class="p-6 text-center text-xs text-muted space-y-2">
+          <div>No connected pickup chats yet.</div>
+          <div class="text-[11px]">Request pickup on any available item or click <strong>Find Chat</strong> with your phone or GT-XXXX code.</div>
+        </div>`;
+      } else {
+        listEl.innerHTML = threads.map(t => {
+          const active = t.id === state.activeChatId;
+          return `
+            <button type="button" data-select-chat="${esc(t.id)}" class="w-full text-left p-3.5 flex items-start gap-2.5 transition-colors ${active ? 'bg-sage/70' : 'hover:bg-surfaceMuted/60'}">
+              <img src="${esc(t.itemCover || generateItemCoverSvg({ id: t.itemId, title: t.itemTitle, category: t.itemCategory }))}" alt="" class="w-11 h-11 object-cover rounded-lg border border-borderLine shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] font-bold text-primary">${esc(t.chatCode)} · ${esc(t.itemCategory || 'Item')}</span>
+                  <span class="text-[10px] text-muted">${formatTime(t.updatedAt || t.createdAt)}</span>
+                </div>
+                <div class="text-xs font-bold text-ink truncate mt-0.5">${esc(t.itemTitle)}</div>
+                <div class="text-[11px] text-muted truncate">${esc(t.requesterName)} ↔ ${state.coordUnlocked ? esc(t.sharerName) : 'Community Sharer'}</div>
+                <div class="mt-1 flex items-center justify-between gap-1">
+                  <span class="text-[11px] text-ink/80 truncate">${esc(t.lastMessage || 'Pickup requested')}</span>
+                  ${statusPill(t.status)}
+                </div>
+              </div>
+            </button>`;
+        }).join('');
+      }
+      renderActiveChat();
+    }
+
+    function renderActiveChat() {
+      const thread = state.chats.find(t => t.id === state.activeChatId);
+      const noSel = document.getElementById('chat-no-selection');
+      const view = document.getElementById('chat-active-view');
+      const inbox = document.getElementById('chat-inbox-pane');
+      const mainPane = document.getElementById('chat-main-pane');
+
+      if (!thread) {
+        noSel.classList.remove('hidden'); view.classList.add('hidden');
+        if (window.innerWidth < 768) { inbox.classList.remove('hidden'); mainPane.classList.add('hidden'); }
+        return;
+      }
+
+      noSel.classList.add('hidden'); view.classList.remove('hidden');
+      if (window.innerWidth < 768) { inbox.classList.add('hidden'); mainPane.classList.remove('hidden'); mainPane.classList.add('flex'); }
+
+      document.getElementById('ch-cover').src = thread.itemCover || generateItemCoverSvg({ id: thread.itemId, title: thread.itemTitle, category: thread.itemCategory });
+      document.getElementById('ch-code').textContent = thread.chatCode;
+      document.getElementById('ch-title').textContent = thread.itemTitle;
+      document.getElementById('ch-status').innerHTML = statusPill(thread.status);
+
+      const rt = document.getElementById('btn-role-toggle');
+      rt.classList.toggle('hidden', state.live);
+      document.getElementById('ch-role-label').textContent = state.chatRole === 'sharer' ? 'Sharer' : 'Requester';
+
+      const contactLinks = (phone) => {
+        const clean = cleanPhone(phone);
+        if (!clean) return `<span class="text-[10px] text-muted italic">Chat here</span>`;
+        return `<div class="flex items-center gap-1 shrink-0">
+          <a href="tel:+91${esc(clean)}" class="px-2 py-1 rounded-lg bg-sage text-primary text-[10px] font-bold hover:bg-[#cddbcc]">Call</a>
+          <a href="https://wa.me/91${esc(clean)}?text=${encodeURIComponent(`Assalam-u-Alaikum! About "${thread.itemTitle}" (${thread.chatCode}) on GROWING TOGETHER Kashmir.`)}" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg bg-primary text-white text-[10px] font-bold hover:bg-primaryLight">WhatsApp</a>
+        </div>`;
+      };
+
+      const itemZone = getZoneById(thread.itemZone || findZoneForTown(thread.itemArea)?.id || 'anantnag_kulgam');
+      const reqZone = thread.requesterZone ? getZoneById(thread.requesterZone) : findZoneForTown(thread.requesterArea);
+      const isCrossZone = reqZone && reqZone.id !== itemZone.id;
+      document.getElementById('ch-zone-hint').innerHTML = isCrossZone
+        ? `<strong class="text-amberText">Cross-zone (${esc(reqZone.short)} ↔ ${esc(itemZone.short)}):</strong> Confirm a highway/town hub handover before travelling.`
+        : `Same zone (${esc(itemZone.name)}) — meet at a daytime public spot &amp; check items together.`;
+
+      document.getElementById('ch-contact-requester').innerHTML = `
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold text-primary uppercase">Requester</div>
+          <div class="font-bold text-ink truncate">${esc(thread.requesterName)}</div>
+          <div class="text-[11px] text-muted">${esc(thread.requesterPhone)} · ${esc(thread.requesterArea || 'Kashmir')}</div>
+        </div>${contactLinks(thread.requesterPhone)}`;
+
+      const privSharer = state.coordUnlocked ? getSharerContact(thread.itemId, thread) : { name: 'Community Sharer', phone: '' };
+      const sharerPh = state.coordUnlocked
+        ? (privSharer.phone || thread.sharerPhone || state.settings.coordinatorPhone || '')
+        : (thread.sharerPhoneShared ? (thread.sharerPhone || state.settings.coordinatorPhone || '') : '');
+      const canSeeSharerPhone = state.coordUnlocked || !!thread.sharerPhoneShared;
+      document.getElementById('ch-contact-sharer').innerHTML = `
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold text-primary uppercase">Sharer</div>
+          <div class="font-bold text-ink truncate">${state.coordUnlocked ? esc(privSharer.name) : 'Community Sharer'}</div>
+          <div class="text-[11px] text-muted">${canSeeSharerPhone && sharerPh ? esc(sharerPh) : 'Name &amp; phone kept private — chat right here!'}</div>
+          ${state.coordUnlocked && sharerPh ? `
+            <label class="mt-1 inline-flex items-center gap-1.5 text-[10px] font-semibold text-primary cursor-pointer">
+              <input id="ch-share-phone-toggle" type="checkbox" ${thread.sharerPhoneShared ? 'checked' : ''} class="rounded border-borderLine" />
+              <span>Share this phone number in this chat (name stays hidden)</span>
+            </label>` : ''}
+        </div>${canSeeSharerPhone && sharerPh ? contactLinks(sharerPh) : (state.settings.coordinatorPhone ? contactLinks(state.settings.coordinatorPhone) : `<span class="text-[10px] text-muted italic">Private</span>`)}`;
+
+      const actionsEl = document.getElementById('ch-action-btns');
+      if (thread.status === 'open') {
+        actionsEl.innerHTML = (state.coordUnlocked || !state.live ? `
+          <button type="button" data-ch-act="confirm" class="px-2.5 py-1 rounded-lg bg-sage text-primary font-bold border border-primary/20">Confirm Pickup</button>
+          <button type="button" data-ch-act="handover" class="px-2.5 py-1 rounded-lg bg-primary text-white font-bold">Mark Handed Over</button>` : '') + `
+          <button type="button" data-ch-act="cancel" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 font-bold">Cancel &amp; Re-list</button>`;
+      } else if (thread.status === 'confirmed') {
+        actionsEl.innerHTML = (state.coordUnlocked || !state.live ? `
+          <button type="button" data-ch-act="handover" class="px-2.5 py-1 rounded-lg bg-primary text-white font-bold">Mark Handed Over</button>` : '') + `
+          <button type="button" data-ch-act="cancel" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 font-bold">Cancel &amp; Re-list</button>`;
+      } else actionsEl.innerHTML = '';
+
+      const msgs = state.messagesByThread[thread.id] || [];
+      const feed = document.getElementById('ch-messages');
+      feed.innerHTML = msgs.map(m => {
+        if (m.senderRole === 'system') {
+          return `<div class="flex justify-center"><span class="px-3 py-1 rounded-full bg-surfaceMuted text-muted text-[11px] text-center max-w-[90%]">${esc(m.text)}</span></div>`;
+        }
+        const mine = m.senderRole === state.chatRole;
+        const displayName = (m.senderRole === 'sharer' && !state.coordUnlocked) ? 'Community Sharer' : m.senderName;
+        return `<div class="flex ${mine ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[82%] rounded-2xl px-3.5 py-2.5 text-sm shadow-sm ${mine ? 'bg-primary text-white rounded-br-sm' : 'bg-surface border border-borderLine text-ink rounded-bl-sm'}">
+            <div class="flex items-center gap-2 text-[10px] mb-0.5 ${mine ? 'text-emerald-200' : 'text-muted'}">
+              <span class="font-bold">${esc(displayName)}</span>
+              <span class="uppercase">${esc(m.senderRole)}</span>
+              <span>${formatTime(m.createdAt)}</span>
+            </div>
+            <div class="leading-snug">${esc(m.text)}</div>
+          </div>
+        </div>`;
+      }).join('');
+      feed.scrollTop = feed.scrollHeight;
+
+      document.getElementById('ch-quick-replies').innerHTML = QUICK_REPLIES.map(q =>
+        `<button type="button" data-quick="${esc(q)}" class="shrink-0 px-2.5 py-1 rounded-full bg-bg border border-borderLine text-[11px] font-medium text-ink hover:bg-surfaceMuted">${esc(q)}</button>`
+      ).join('');
+    }
+
+    // ==================== COORDINATOR ====================
+    function renderCoordinator() {
+      if (!state.coordUnlocked) return;
+      document.getElementById('cfg-coord-name').value = state.settings.coordinatorName || '';
+      document.getElementById('cfg-coord-phone').value = state.settings.coordinatorPhone || '';
+      document.getElementById('cfg-max-req').value = getMaxRequests();
+
+      const pending = state.items.filter(i => i.approvalStatus === 'pending');
+      document.getElementById('cpanel-approvals').innerHTML = pending.length ? pending.map(i => `
+        <div class="bg-surface border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row gap-4">
+          <img src="${esc(getCover(i))}" class="w-28 h-24 object-cover rounded-lg border border-borderLine shrink-0" alt="" />
+          <div class="flex-1 space-y-1.5 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${(CAT_META[i.category]||CAT_META.Other).pill}">${esc(i.category)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${getZoneById(i.zone).badgeCls}">${esc(getZoneById(i.zone).name)}</span>
+              <strong class="text-base text-ink">${esc(i.title)}</strong>
+            </div>
+            <div class="text-muted">${esc(i.subcategory || '')} · ${esc(i.count || 1)} unit(s) · ${esc(i.condition)} · ${esc(i.area)} ${i.locality ? `(${esc(i.locality)})` : ''}</div>
+            ${getSpecificsChips(i).length ? `<div class="text-ink">${esc(getSpecificsChips(i).join(' · '))}</div>` : ''}
+            ${i.note ? `<div class="text-muted italic">"${esc(i.note)}"</div>` : ''}
+            <div class="bg-surfaceMuted rounded-lg px-3 py-1.5"><strong>Sharer (Private):</strong> ${esc(getSharerContact(i.id, i).name)} · <strong>Phone:</strong> ${esc(getSharerContact(i.id, i).phone || "—")}</div>
+            <div class="flex flex-wrap gap-2 pt-1.5">
+              <button type="button" data-approve="${esc(i.id)}" class="px-3.5 py-1.5 rounded-lg bg-primary text-white font-semibold">Approve &amp; Publish</button>
+              <button type="button" data-edit-item="${esc(i.id)}" class="px-3.5 py-1.5 rounded-lg bg-surfaceMuted text-ink font-semibold">Edit Details</button>
+              <button type="button" data-reject="${esc(i.id)}" class="px-3.5 py-1.5 rounded-lg bg-red-50 text-red-700 font-semibold">Decline / Delete</button>
+            </div>
+          </div>
+        </div>`).join('') : `<div class="bg-surface border border-borderLine rounded-2xl p-8 text-center text-xs text-muted">No pending submissions waiting for approval.</div>`;
+
+      document.getElementById('coord-pickups-list').innerHTML = state.chats.length ? state.chats.map(t => {
+        const prov = t.requesterProvider === 'phone' ? 'Phone OTP' : t.requesterProvider === 'google' ? 'Google' : 'Verified';
+        const u = getUserMonthlyUsage({ uid: t.requesterUid || '', phone: t.requesterPhone || '' });
+        return `
+          <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="space-y-0.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-bold text-primary">${esc(t.chatCode)}</span>
+                ${statusPill(t.status)}
+                <span class="px-1.5 py-0.5 rounded bg-surfaceMuted text-[10px] font-bold text-ink">${esc(prov)}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${u.limitReached ? 'bg-red-50 text-red-700' : 'bg-sage text-primary'}">${u.used}/${u.max} mo</span>
+                <strong class="text-ink">${esc(t.itemTitle)}</strong>
+              </div>
+              <div class="text-muted"><strong>Requester:</strong> ${esc(t.requesterName)} (${esc(t.requesterPhone)}) · ${esc(t.requesterArea)}</div>
+              <div class="text-muted"><strong>Sharer (Private):</strong> ${esc(getSharerContact(t.itemId, t).name)} ${getSharerContact(t.itemId, t).phone ? `(${esc(getSharerContact(t.itemId, t).phone)})` : ''}</div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 shrink-0">
+              <button type="button" data-open-chat="${esc(t.id)}" class="px-3 py-1.5 rounded-lg bg-sage text-primary font-bold">Open Chat</button>
+              ${['open', 'confirmed'].includes(t.status) ? `
+                <button type="button" data-coord-handover="${esc(t.id)}" class="px-3 py-1.5 rounded-lg bg-primary text-white font-bold">Mark Handed Over</button>
+                <button type="button" data-coord-release="${esc(t.id)}" class="px-3 py-1.5 rounded-lg border border-borderLine text-ink font-semibold">Re-list</button>` : ''}
+            </div>
+          </div>`;
+      }).join('') : `<div class="p-8 text-center text-xs text-muted">No pickup requests or active chats yet.</div>`;
+
+      // Monthly Usage & Quota Manager Table
+      const { monthKey, monthLabel } = getISTMonthInfo();
+      document.getElementById('coord-quota-month-label').textContent = monthLabel;
+      const maxReq = getMaxRequests();
+      const map = new Map();
+      state.requestLogs.filter(l => l.monthKey === monthKey).forEach(l => {
+        const key = l.uid || cleanPhone(l.phone) || l.email;
+        if (!map.has(key)) map.set(key, { uid: l.uid || '', provider: l.provider || 'google', email: l.email || '', phone: cleanPhone(l.phone || ''), name: l.name || l.email || maskPhone(l.phone), count: 0 });
+        map.get(key).count++;
+      });
+      const rows = [...map.values()].sort((a, b) => b.count - a.count);
+      document.getElementById('coord-quota-tbody').innerHTML = rows.length ? rows.map(r => `
+        <tr>
+          <td class="px-3 py-2 font-semibold text-ink">${esc(r.name)}</td>
+          <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-surfaceMuted text-ink">${esc(r.provider === 'phone' ? 'Phone OTP' : 'Google')}</span></td>
+          <td class="px-3 py-2 text-muted">${esc(r.email || '')}${r.email && r.phone ? ' · ' : ''}${esc(r.phone || '')}</td>
+          <td class="px-3 py-2 font-bold ${r.count >= maxReq ? 'text-red-700' : 'text-primary'}">${r.count} / ${maxReq}</td>
+          <td class="px-3 py-2 text-right">
+            <button type="button" data-reset-quota-uid="${esc(r.uid)}" data-reset-quota-phone="${esc(r.phone)}" class="px-2.5 py-1 rounded-lg bg-amberBg text-amberText border border-amber-300 text-[11px] font-semibold">Reset Month</button>
+          </td>
+        </tr>`).join('') : `<tr><td colspan="5" class="px-3 py-6 text-center text-muted">No pickup requests recorded in ${esc(monthLabel)} yet.</td></tr>`;
+
+      // Catalog & Photos
+      const pub = state.items.filter(isApproved);
+      const real = pub.filter(i => i.hasRealPhoto && i.photoDataUrl).length;
+      const pct = pub.length ? Math.round((real / pub.length) * 100) : 0;
+      document.getElementById('coord-photo-stats').textContent = `${real} / ${pub.length} (${pct}%)`;
+      document.getElementById('coord-photo-bar').style.width = `${pct}%`;
+
+      const filtered = pub.filter(i =>
+        (state.coordCatFilter === 'All' || i.category === state.coordCatFilter) &&
+        (state.coordZoneFilter === 'All' || i.zone === state.coordZoneFilter)
+      );
+      document.getElementById('coord-items-tbody').innerHTML = filtered.map(i => `
+        <tr>
+          <td class="px-3 py-2"><img src="${esc(getCover(i))}" class="w-12 h-9 object-cover rounded border border-borderLine" alt="" /></td>
+          <td class="px-3 py-2"><div class="font-semibold text-ink">${esc(i.title)}</div><div class="text-[11px] text-muted">${esc(getZoneById(i.zone).short)} · ${i.hasRealPhoto ? 'Real photo uploaded' : 'Illustrated SVG cover'}</div></td>
+          <td class="px-3 py-2 hidden sm:table-cell">${esc(i.category)}</td>
+          <td class="px-3 py-2">
+            <select data-cstatus="${esc(i.id)}" class="px-2 py-1 rounded border border-borderLine bg-white text-xs">
+              ${[['available','Available'],['owner_hold','Owner Hold'],['reserved','Reserved'],['handed_over','Handed Over']].map(([k,l]) => `<option value="${k}" ${i.status===k?'selected':''}>${l}</option>`).join('')}
+            </select>
+          </td>
+          <td class="px-3 py-2 text-right whitespace-nowrap space-x-1">
+            <button type="button" data-upload-cover="${esc(i.id)}" class="px-2.5 py-1 rounded-lg bg-sage text-primary font-semibold">Photo</button>
+            <button type="button" data-edit-item="${esc(i.id)}" class="px-2.5 py-1 rounded-lg bg-surfaceMuted text-ink font-semibold">Edit</button>
+            <button type="button" data-del-item="${esc(i.id)}" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 font-semibold">Delete</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    // ==================== SHARE MODAL DYNAMIC FIELDS ====================
+    function openShareModal(preCat = 'Books', preZone = null) {
+      state.shareCategory = CATEGORIES.includes(preCat) ? preCat : 'Books';
+      state.shareZone = ZONES.some(z => z.id === preZone)
+        ? preZone
+        : (state.zoneFilter !== 'all' ? state.zoneFilter : 'srinagar_hub');
+      state.sharePhoto = '';
+      document.getElementById('s-photo').value = '';
+      const prevWrap = document.getElementById('s-photo-preview-wrap');
+      prevWrap.classList.add('hidden');
+      prevWrap.classList.remove('flex');
+      document.getElementById('s-title').value = '';
+      document.getElementById('s-dup-banner').classList.add('hidden');
+      document.getElementById('share-form-wrap').classList.remove('hidden');
+      document.getElementById('share-done').classList.add('hidden');
+      document.getElementById('s-photo-err').classList.add('hidden');
+      document.getElementById('s-phone-err').classList.add('hidden');
+      populateShareTowns(state.shareZone);
+      renderShareCategoryControls();
+      openModal('share-modal');
+    }
+
+    function renderShareCategoryControls() {
+      const cat = state.shareCategory;
+      document.getElementById('s-cat-pills').innerHTML = CATEGORIES.map(c => {
+        const active = c === cat;
+        return `<button type="button" data-scat="${esc(c)}" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${active ? 'bg-primary text-white border-primary' : 'bg-bg text-ink border-borderLine hover:bg-surfaceMuted'}">${esc(c)}</button>`;
+      }).join('');
+
+      document.getElementById('s-subcat').innerHTML = (SUBCATEGORIES[cat] || []).map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+
+      const dyn = document.getElementById('s-dynamic-fields');
+      if (cat === 'Books') {
+        dyn.innerHTML = `<div class="text-[11px] font-bold text-primary uppercase">Book Details (optional)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="sp-level" type="text" placeholder="Class / Stream / Exam (e.g., Class 12 / NEET)" class="px-3 py-2 text-xs bg-surface border border-borderLine rounded-lg" />
+            <input id="sp-edition" type="text" placeholder="Edition Year / Author" class="px-3 py-2 text-xs bg-surface border border-borderLine rounded-lg" />
+          </div>`;
+      } else if (cat === 'Electronics') {
+        dyn.innerHTML = `<div class="text-[11px] font-bold text-catElectronics uppercase">Electronics Details (optional)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <select id="sp-work" class="px-3 py-2 text-xs bg-surface border border-borderLine rounded-lg"><option>Fully Working</option><option>Minor Issue</option><option>For Parts / Easy Repair</option></select>
+            <input id="sp-brand" type="text" placeholder="Brand / Model" class="px-3 py-2 text-xs bg-surface border border-borderLine rounded-lg" />
+            <input id="sp-acc" type="text" placeholder="Included (e.g., charger)" class="px-3 py-2 text-xs bg-surface border border-borderLine rounded-lg" />
+          </div>`;
+      } else {
+        dyn.innerHTML = `<div class="text-[11px] font-bold text-catOther uppercase">Additional Details (optional)</div>
+          <input id="sp-sizenote" type="text" placeholder="Approx size / use note (e.g., Medium backpack, fits laptop)" class="w-full px-3 py-2 text-xs bg-surface border border-borderLine rounded-lg" />`;
+      }
+      checkShareDuplicate();
+    }
+
+    function checkShareDuplicate() {
+      const q = norm(document.getElementById('s-title').value);
+      const banner = document.getElementById('s-dup-banner');
+      if (q.length < 4) { banner.classList.add('hidden'); return; }
+      const hits = state.items.filter(i => isApproved(i) && i.category === state.shareCategory)
+        .filter(i => norm(i.title).includes(q) || q.includes(norm(i.title).slice(0, 12))).slice(0, 2);
+      if (hits.length) {
+        document.getElementById('s-dup-list').textContent = hits.map(h => h.title).join(' · ');
+        banner.classList.remove('hidden');
+      } else banner.classList.add('hidden');
+    }
+
+    // ==================== NAVIGATION & EXPORTS ====================
+    function switchTab(tab) {
+      if (tab === 'coordinator' && !state.coordUnlocked) { openModal('pin-modal'); return; }
+      state.tab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        const active = b.dataset.tab === tab || (tab === 'coordinator' && b.id === 'btn-coord-nav');
+        b.classList.toggle('border-primary', active);
+        b.classList.toggle('text-primary', active);
+        b.classList.toggle('font-semibold', active);
+        b.classList.toggle('border-transparent', !active);
+        b.classList.toggle('text-muted', !active);
+      });
+      if (tab === 'chats') renderChats();
+      if (tab === 'coordinator') renderCoordinator();
+    }
+
+    function openChatById(tid) {
+      state.activeChatId = tid;
+      state.chatRole = state.coordUnlocked ? 'sharer' : 'requester';
+      subscribeThreadMessages(tid);
+      switchTab('chats');
+      renderActiveChat();
+    }
+
+    function buildWhatsAppList() {
+      const avail = state.items.filter(i => isApproved(i) && i.status === 'available');
+      const lines = ['Free Community Sharing — Kashmir | Growing Together', 'Saving money & reducing waste through local zone handovers.', ''];
+      ZONES.forEach(z => {
+        const grp = avail.filter(i => i.zone === z.id);
+        if (!grp.length) return;
+        lines.push(`*${z.name.toUpperCase()} (${grp.length}) — ${z.feasibility}*`);
+        grp.forEach((i, idx) => lines.push(`${idx + 1}. [${i.category}] ${i.title} (${i.count > 1 ? i.count + ' units' : '1 unit'}) — ${i.area}`));
+        lines.push('');
+      });
+      lines.push('Open GROWING TOGETHER to request pickup & connect directly in chat.');
+      return lines.join('\n');
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    document.getElementById('btn-header-auth').addEventListener('click', () => openAuthModal(''));
+    document.getElementById('auth-tab-google').addEventListener('click', () => {
+      document.getElementById('auth-tab-google').className = 'py-2 rounded-lg text-xs font-bold bg-surface text-primary shadow-sm';
+      document.getElementById('auth-tab-phone').className = 'py-2 rounded-lg text-xs font-semibold text-muted hover:text-ink';
+      document.getElementById('auth-panel-google').classList.remove('hidden');
+      document.getElementById('auth-panel-phone').classList.add('hidden');
+    });
+    document.getElementById('auth-tab-phone').addEventListener('click', () => {
+      document.getElementById('auth-tab-phone').className = 'py-2 rounded-lg text-xs font-bold bg-surface text-primary shadow-sm';
+      document.getElementById('auth-tab-google').className = 'py-2 rounded-lg text-xs font-semibold text-muted hover:text-ink';
+      document.getElementById('auth-panel-phone').classList.remove('hidden');
+      document.getElementById('auth-panel-google').classList.add('hidden');
+    });
+
+    // Real Firebase Google Popup Sign-In
+    document.getElementById('btn-google-popup').addEventListener('click', async () => {
+      const errEl = document.getElementById('auth-err');
+      const btn = document.getElementById('btn-google-popup');
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      try {
+        const provider = new fb.GoogleAuthProvider();
+        const res = await fb.signInWithPopup(state.auth, provider);
+        finishSignIn(mapFirebaseUser(res.user));
+      } catch (err) {
+        errEl.classList.remove('hidden');
+        errEl.textContent = err?.code === 'auth/popup-blocked'
+          ? 'Browser blocked the Google popup. Please allow popups for this site and try again.'
+          : err?.code === 'auth/popup-closed-by-user'
+            ? 'Google sign-in window was closed before finishing.'
+            : (err?.message || 'Google sign-in failed.');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Demo Google Sign-In
+    document.getElementById('auth-google-demo-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('ag-name').value.trim();
+      const email = document.getElementById('ag-email').value.trim().toLowerCase();
+      if (!name || !email) return;
+      finishSignIn({ uid: 'demo-g-' + email.replace(/[^a-z0-9]/g, ''), provider: 'google', name, email, phone: '' });
+    });
+
+    // Phone OTP Send
+    document.getElementById('auth-phone-send-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const ph = cleanPhone(document.getElementById('ap-phone').value);
+      const errEl = document.getElementById('ap-phone-err');
+      const authErr = document.getElementById('auth-err');
+      authErr.classList.add('hidden');
+      if (ph.length !== 10) { errEl.classList.remove('hidden'); return; }
+      errEl.classList.add('hidden');
+
+      if (state.live && fb) {
+        try {
+          if (!recaptchaVerifier) {
+            recaptchaVerifier = new fb.RecaptchaVerifier(state.auth, 'recaptcha-container', { size: 'normal' });
+          }
+          phoneConfirmationResult = await fb.signInWithPhoneNumber(state.auth, '+91' + ph, recaptchaVerifier);
+          demoPendingPhone = ph;
+          document.getElementById('auth-phone-verify-form').classList.remove('hidden');
+          toast('OTP sent via SMS!');
+        } catch (err) {
+          authErr.classList.remove('hidden');
+          authErr.textContent = err.message || 'Could not send OTP. Check Firebase Phone Auth settings.';
+        }
+      } else {
+        demoPendingPhone = ph;
+        document.getElementById('auth-phone-verify-form').classList.remove('hidden');
+        document.getElementById('ap-otp').focus();
+        toast('Demo mode: enter 123456 to verify');
+      }
+    });
+
+    // Phone OTP Verify
+    document.getElementById('auth-phone-verify-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const code = document.getElementById('ap-otp').value.trim();
+      const otpErr = document.getElementById('ap-otp-err');
+      otpErr.classList.add('hidden');
+
+      if (state.live && fb && phoneConfirmationResult) {
+        try {
+          const res = await phoneConfirmationResult.confirm(code);
+          finishSignIn(mapFirebaseUser(res.user));
+        } catch (err) {
+          otpErr.classList.remove('hidden');
+          otpErr.textContent = err.message || 'Invalid OTP code.';
+        }
+      } else {
+        if (code !== '123456') {
+          otpErr.classList.remove('hidden');
+          otpErr.textContent = 'Invalid demo code. Enter 123456.';
+          return;
+        }
+        finishSignIn({ uid: 'demo-p-' + demoPendingPhone, provider: 'phone', name: maskPhone(demoPendingPhone), email: '', phone: demoPendingPhone });
+      }
+    });
+
+    document.getElementById('btn-switch-to-google').addEventListener('click', () => document.getElementById('auth-tab-google').click());
+    document.getElementById('btn-acct-chats').addEventListener('click', () => { closeModal('auth-modal'); switchTab('chats'); });
+    async function signOutUser() {
+      if (state.live && fb && state.auth) {
+        try { await fb.signOut(state.auth); } catch (e) {}
+      }
+      state.authUser = null;
+      state.user = null;
+      state.activeChatId = null;
+      saveLocal();
+      closeModal('auth-modal');
+      renderAll();
+      toast('Signed out');
+    }
+    document.getElementById('btn-acct-signout').addEventListener('click', signOutUser);
+    document.getElementById('btn-clear-session').addEventListener('click', signOutUser);
+
+    document.addEventListener('click', async e => {
+      if (e.target.hasAttribute('data-backdrop')) { e.target.classList.add('hidden'); e.target.classList.remove('flex'); return; }
+      const cls = e.target.closest('[data-close]'); if (cls) { closeModal(cls.dataset.close); return; }
+      const nav = e.target.closest('[data-nav]'); if (nav) { switchTab(nav.dataset.nav); return; }
+      const tab = e.target.closest('.nav-tab[data-tab]'); if (tab) { switchTab(tab.dataset.tab); return; }
+      const openShZ = e.target.closest('[data-open-share-zone]'); if (openShZ) { openShareModal(state.catFilter !== 'All' ? state.catFilter : 'Books', openShZ.dataset.openShareZone); return; }
+      const openSh = e.target.closest('[data-open-share]'); if (openSh) { openShareModal(openSh.dataset.openShare || (state.catFilter !== 'All' ? state.catFilter : 'Books')); return; }
+      const zp = e.target.closest('[data-zone-pick]');
+      if (zp) {
+        state.zoneFilter = state.zoneFilter === zp.dataset.zonePick ? 'all' : zp.dataset.zonePick;
+        document.getElementById('cat-zone').value = state.zoneFilter;
+        populateExploreTownFilter();
+        renderZonesPanel(); renderExplore();
+        return;
+      }
+      const scat = e.target.closest('[data-scat]'); if (scat) { state.shareCategory = scat.dataset.scat; renderShareCategoryControls(); return; }
+      const chip = e.target.closest('[data-chip]'); if (chip) { state.catFilter = chip.dataset.chip; renderStatsAndTiles(); renderExplore(); return; }
+      if (e.target.id === 'btn-reset-filters' || e.target.id === 'btn-zone-all') {
+        state.search = ''; state.catFilter = 'All'; state.zoneFilter = 'all'; state.statusFilter = 'all'; state.condFilter = 'all'; state.areaFilter = 'all'; state.sortBy = 'newest';
+        document.getElementById('cat-search').value = ''; document.getElementById('cat-zone').value = 'all'; document.getElementById('cat-status').value = 'all';
+        document.getElementById('cat-condition').value = 'all'; document.getElementById('cat-sort').value = 'newest';
+        populateExploreTownFilter();
+        renderStatsAndTiles(); renderZonesPanel(); renderExplore(); return;
+      }
+
+      const ctab = e.target.closest('.coord-tab');
+      if (ctab) {
+        state.coordTab = ctab.dataset.ctab;
+        document.querySelectorAll('.coord-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('cpanel-' + ctab.dataset.ctab).classList.remove('hidden');
+        document.querySelectorAll('.coord-tab').forEach(b => {
+          b.className = b.dataset.ctab === ctab.dataset.ctab ? 'coord-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-primary text-white' : 'coord-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface border border-borderLine text-ink';
+        });
+        return;
+      }
+
+      const det = e.target.closest('[data-detail]');
+      if (det) {
+        const i = state.items.find(x => x.id === det.dataset.detail); if (!i) return;
+        const meta = CAT_META[i.category] || CAT_META.Other;
+        const sp = getSpecificsChips(i);
+        document.getElementById('detail-body').innerHTML = `
+          <div class="flex flex-col sm:flex-row gap-5">
+            <img src="${esc(getCover(i))}" class="w-full sm:w-52 aspect-[4/3] object-cover rounded-xl item-cover-frame" alt="${esc(i.title)}" />
+            <div class="flex-1 space-y-2.5">
+              <div class="flex flex-wrap gap-2 items-center">
+                ${statusPill(i.status)}
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${meta.pill}">${esc(i.category)}</span>
+                <span class="text-xs font-medium text-muted">${esc(i.condition)}</span>
+              </div>
+              <h3 class="font-editorial text-xl font-bold text-primary leading-snug">${esc(i.title)}</h3>
+              ${sp.length ? `<div class="flex flex-wrap gap-1.5">${sp.map(c => `<span class="px-2 py-0.5 rounded bg-surfaceMuted text-xs font-medium text-ink">${esc(c)}</span>`).join('')}</div>` : ''}
+              <div class="text-xs text-ink space-y-1 pt-2 border-t border-borderLine">
+                <div><strong>Subcategory:</strong> ${esc(i.subcategory || '—')} · <strong>Quantity:</strong> ${esc(i.count || 1)} unit(s)</div>
+                <div><strong>Pickup Zone:</strong> ${esc(getZoneById(i.zone).name)} (${esc(getZoneById(i.zone).feasibility)})</div>
+                <div><strong>Town / Hub:</strong> ${esc(i.area || 'Kashmir')} ${i.locality ? `· ${esc(i.locality)}` : ''}</div>
+                <div><strong>Shared by:</strong> Community Member <span class="text-muted">(name &amp; phone kept private)</span></div>
+              </div>
+              ${i.note ? `<p class="text-xs text-muted bg-bg p-2.5 rounded-xl border border-borderLine">${esc(i.note)}</p>` : ''}
+              <div class="pt-1">
+                ${i.status === 'available' ? `<button type="button" data-req="${esc(i.id)}" data-close-first="detail-modal" class="px-5 py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs font-semibold">Request Pickup &amp; Connect</button>` : ''}
+              </div>
+            </div>
+          </div>`;
+        openModal('detail-modal');
+        return;
+      }
+
+      const req = e.target.closest('[data-req]');
+      if (req) {
+        if (req.dataset.closeFirst) closeModal(req.dataset.closeFirst);
+        requireAuthAndRequest(req.dataset.req);
+        return;
+      }
+
+      const oc = e.target.closest('[data-open-chat]'); if (oc) { openChatById(oc.dataset.openChat); return; }
+      const sc = e.target.closest('[data-select-chat]'); if (sc) { openChatById(sc.dataset.selectChat); return; }
+      const qr = e.target.closest('[data-quick]'); if (qr) { document.getElementById('ch-msg-input').value = qr.dataset.quick; document.getElementById('ch-msg-input').focus(); return; }
+
+      const chAct = e.target.closest('[data-ch-act]');
+      if (chAct && state.activeChatId) {
+        const t = state.chats.find(x => x.id === state.activeChatId); if (!t) return;
+        try {
+          if (chAct.dataset.chAct === 'confirm') {
+            await updateThread(t.id, { status: 'confirmed' });
+            await sendChatMessage(t.id, { senderRole: 'system', senderName: 'System', text: 'Pickup confirmed! Meet in a safe public spot in your pickup zone.' });
+            toast('Pickup confirmed');
+          } else if (chAct.dataset.chAct === 'handover') {
+            await updateThread(t.id, { status: 'handed_over' });
+            await updateItem(t.itemId, { status: 'handed_over' });
+            await sendChatMessage(t.id, { senderRole: 'system', senderName: 'System', text: 'Marked as Handed Over / Reused! Thank you for growing together.' });
+            toast('Marked as Handed Over!');
+          } else if (chAct.dataset.chAct === 'cancel') {
+            await updateThread(t.id, { status: 'cancelled' });
+            await updateItem(t.itemId, { status: 'available', activeChatId: '', chatCode: '' });
+            await sendChatMessage(t.id, { senderRole: 'system', senderName: 'System', text: 'Pickup cancelled. Item has been re-listed as Available.' });
+            toast('Item re-listed as Available');
+          }
+        } catch (err) {
+          console.error('Chat action failed:', err);
+          toast('Action blocked or failed. Refresh and try again.', 'error');
+        }
+        return;
+      }
+
+      // Coordinator Actions
+      const rq = e.target.closest('[data-reset-quota-uid]');
+      if (rq && state.coordUnlocked) {
+        await resetUserMonthQuota(rq.dataset.resetQuotaUid, rq.dataset.resetQuotaPhone);
+        toast('Monthly quota reset for user');
+        return;
+      }
+      const app = e.target.closest('[data-approve]');
+      if (app && state.coordUnlocked) { await updateItem(app.dataset.approve, { approvalStatus: 'approved', status: 'available' }); toast('Approved & published!'); return; }
+      const rej = e.target.closest('[data-reject]');
+      if (rej && state.coordUnlocked) { await removeItem(rej.dataset.reject); toast('Declined & removed'); return; }
+      const edi = e.target.closest('[data-edit-item]');
+      if (edi && state.coordUnlocked) {
+        const i = state.items.find(x => x.id === edi.dataset.editItem); if (!i) return;
+        document.getElementById('ed-id').value = i.id;
+        document.getElementById('ed-title').value = i.title;
+        document.getElementById('ed-cat').value = i.category;
+        document.getElementById('ed-count').value = i.count || 1;
+        document.getElementById('ed-cond').value = i.condition || 'Good';
+        const edArea = document.getElementById('ed-area');
+        edArea.value = [...edArea.options].some(o => o.value === i.area) ? i.area : getZoneById(i.zone).towns[0];
+        document.getElementById('ed-note').value = i.note || '';
+        openModal('edit-modal'); return;
+      }
+      const uc = e.target.closest('[data-upload-cover]');
+      if (uc && state.coordUnlocked) { state.quickPhotoItemId = uc.dataset.uploadCover; document.getElementById('coord-photo-input').click(); return; }
+      const di = e.target.closest('[data-del-item]');
+      if (di && state.coordUnlocked) { await removeItem(di.dataset.delItem); toast('Item deleted'); return; }
+      const ch = e.target.closest('[data-coord-handover]');
+      if (ch && state.coordUnlocked) {
+        const t = state.chats.find(x => x.id === ch.dataset.coordHandover);
+        if (t) { await updateThread(t.id, { status: 'handed_over' }); await updateItem(t.itemId, { status: 'handed_over' }); toast('Marked Handed Over'); }
+        return;
+      }
+      const cr = e.target.closest('[data-coord-release]');
+      if (cr && state.coordUnlocked) {
+        const t = state.chats.find(x => x.id === cr.dataset.coordRelease);
+        if (t) { await updateThread(t.id, { status: 'cancelled' }); await updateItem(t.itemId, { status: 'available', activeChatId: '' }); toast('Item re-listed'); }
+        return;
+      }
+    });
+
+    // Share Form
+    document.getElementById('s-photo').addEventListener('change', async e => {
+      const f = e.target.files[0]; if (!f) return;
+      const res = await compressImage(f);
+      state.sharePhoto = res.dataUrl;
+      document.getElementById('s-photo-img').src = res.dataUrl;
+      document.getElementById('s-photo-kb').textContent = `Compressed (${res.kb} KB JPEG)`;
+      document.getElementById('s-photo-err').classList.add('hidden');
+      const pw = document.getElementById('s-photo-preview-wrap');
+      pw.classList.remove('hidden'); pw.classList.add('flex');
+    });
+    document.getElementById('s-photo-clear').addEventListener('click', () => {
+      state.sharePhoto = ''; document.getElementById('s-photo').value = '';
+      const pw = document.getElementById('s-photo-preview-wrap');
+      pw.classList.add('hidden'); pw.classList.remove('flex');
+    });
+    document.getElementById('s-title').addEventListener('input', checkShareDuplicate);
+    document.getElementById('s-zone').addEventListener('change', e => populateShareTowns(e.target.value));
+    document.getElementById('s-area').addEventListener('change', updateShareZoneNote);
+    document.getElementById('pm-area').addEventListener('change', updatePickupFeasibilityNotice);
+    document.getElementById('pm-phone').addEventListener('input', e => updatePickupQuotaUI(e.target.value));
+
+    document.getElementById('share-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!state.sharePhoto) { document.getElementById('s-photo-err').classList.remove('hidden'); toast('Item photo is required', 'error'); return; }
+      const phone = cleanPhone(document.getElementById('s-sharer-phone').value);
+      if (phone.length !== 10) { document.getElementById('s-phone-err').classList.remove('hidden'); return; }
+      document.getElementById('s-phone-err').classList.add('hidden');
+
+      const cat = state.shareCategory;
+      const specifics = {};
+      if (cat === 'Books') {
+        specifics.level = document.getElementById('sp-level')?.value.trim() || '';
+        specifics.edition = document.getElementById('sp-edition')?.value.trim() || '';
+      } else if (cat === 'Electronics') {
+        specifics.workingStatus = document.getElementById('sp-work')?.value || '';
+        specifics.brand = document.getElementById('sp-brand')?.value.trim() || '';
+        specifics.accessories = document.getElementById('sp-acc')?.value.trim() || '';
+      } else {
+        specifics.sizeNote = document.getElementById('sp-sizenote')?.value.trim() || '';
+      }
+
+      const subBtn = e.target.querySelector('button[type="submit"]');
+      const origLbl = subBtn ? subBtn.textContent : '';
+      if (subBtn) { subBtn.disabled = true; subBtn.textContent = 'Submitting…'; }
+      try {
+        const code = makeChatCode();
+        await addItem({
+          code,
+          category: cat,
+          subcategory: document.getElementById('s-subcat').value,
+          title: document.getElementById('s-title').value.trim(),
+          count: Math.max(1, parseInt(document.getElementById('s-count').value, 10) || 1),
+          condition: document.getElementById('s-condition').value,
+          zone: document.getElementById('s-zone').value,
+          area: document.getElementById('s-area').value,
+          locality: document.getElementById('s-locality').value.trim(),
+          note: document.getElementById('s-note').value.trim(),
+          specifics,
+          sharerName: document.getElementById('s-sharer-name').value.trim(),
+          sharerPhone: phone,
+          photoDataUrl: state.sharePhoto,
+          hasRealPhoto: true,
+          status: 'available',
+          approvalStatus: 'pending',
+          createdAt: Date.now()
+        });
+        e.target.reset(); state.sharePhoto = '';
+        const pw = document.getElementById('s-photo-preview-wrap');
+        pw.classList.add('hidden'); pw.classList.remove('flex');
+        document.getElementById('s-dup-banner').classList.add('hidden');
+        document.getElementById('share-ref-id').textContent = code;
+        document.getElementById('share-form-wrap').classList.add('hidden');
+        document.getElementById('share-done').classList.remove('hidden');
+        toast('Submitted for coordinator approval!');
+      } catch (err) {
+        console.error('Share submit failed:', err);
+        toast(err?.code === 'permission-denied'
+          ? 'Database rules blocked submission — publish firestore.rules in Firebase Console.'
+          : 'Could not submit right now. Check connection and try again.', 'error');
+      } finally {
+        if (subBtn) { subBtn.disabled = false; subBtn.textContent = origLbl; }
+      }
+    });
+    document.getElementById('btn-share-another').addEventListener('click', () => openShareModal(state.shareCategory));
+
+    // Pickup Request -> Enforce Auth & 5/Month Limit -> Chat Connection
+    document.getElementById('pickup-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!state.authUser) { openAuthModal(''); return; }
+      const item = state.items.find(x => x.id === document.getElementById('pm-item-id').value); if (!item) return;
+      const name = document.getElementById('pm-name').value.trim();
+      const phone = cleanPhone(document.getElementById('pm-phone').value);
+      const area = document.getElementById('pm-area').value;
+      const msg = document.getElementById('pm-msg').value.trim();
+      if (phone.length !== 10) { document.getElementById('pm-phone-err').classList.remove('hidden'); return; }
+      document.getElementById('pm-phone-err').classList.add('hidden');
+
+      const usage = getUserMonthlyUsage(state.authUser, phone);
+      if (usage.limitReached) {
+        updatePickupQuotaUI(phone);
+        toast(`Monthly limit reached (${usage.used}/${usage.max}). Resets ${usage.resetLabel}`, 'error');
+        return;
+      }
+
+      state.user = { name, phone, area };
+      saveLocal();
+
+      const { monthKey } = getISTMonthInfo();
+      const chatCode = makeChatCode();
+      const itemZone = getZoneById(item.zone);
+      const reqZone = findZoneForTown(area) || itemZone;
+      const crossNote = reqZone.id !== itemZone.id ? ` (Cross-zone: ${reqZone.short} ↔ ${itemZone.short} — coordinate a hub handover.)` : '';
+      const firstMsgs = [{ senderRole: 'system', senderName: 'System', text: `Pickup requested by ${name} (${reqZone.short} · ${area}) for "${item.title}".${crossNote} Save chat code ${chatCode} to return anytime.` }];
+      if (msg) firstMsgs.push({ senderRole: 'requester', senderName: name, text: msg });
+
+      const pmBtn = document.getElementById('pm-submit-btn');
+      pmBtn.disabled = true;
+      pmBtn.textContent = 'Connecting…';
+      try {
+        // Re-check live availability so two neighbors don't grab the same item
+        if (state.live && fb) {
+          const fresh = await fb.getDoc(fb.doc(itemsCol(), item.id));
+          if (!fresh.exists() || fresh.data()?.status !== 'available') {
+            toast('Sorry — this item was just reserved by another neighbor.', 'amber');
+            closeModal('pickup-modal');
+            return;
+          }
+          // Enforce server-side Spark-plan monthly quota counter FIRST
+          await incrementUserQuotaDoc(state.authUser.uid, monthKey);
+        }
+
+        const tid = await createChatThread({
+          chatCode,
+          monthKey,
+          itemId: item.id,
+          itemTitle: item.title,
+          itemCategory: item.category,
+          itemZone: itemZone.id,
+          itemArea: item.area,
+          itemCover: item.photoDataUrl || '',
+          sharerName: 'Community Sharer',
+          sharerPhone: '',
+          sharerPhoneShared: false,
+          requesterUid: state.authUser.uid,
+          requesterProvider: state.authUser.provider,
+          requesterName: name,
+          requesterPhone: phone,
+          requesterZone: reqZone.id,
+          requesterArea: area,
+          status: 'open',
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+          lastMessage: msg || `Pickup requested by ${name}`,
+          lastSenderRole: msg ? 'requester' : 'system'
+        }, firstMsgs);
+
+        await recordRequestLog({
+          uid: state.authUser.uid,
+          provider: state.authUser.provider,
+          name,
+          email: state.authUser.email || '',
+          phone,
+          monthKey,
+          itemId: item.id,
+          itemTitle: item.title,
+          itemCategory: item.category,
+          chatCode
+        });
+
+        await updateItem(item.id, { status: 'reserved', activeChatId: tid, chatCode });
+        closeModal('pickup-modal');
+        toast(`Connected! Chat Code: ${chatCode}`);
+        openChatById(tid);
+      } catch (err) {
+        console.error('Pickup request failed:', err);
+        toast(err?.code === 'permission-denied'
+          ? 'Monthly limit reached or database rules blocked this request.'
+          : 'Could not complete pickup request. Please try again.', 'error');
+      } finally {
+        updatePickupQuotaUI(phone);
+      }
+    });
+
+    // Chat Composer & Controls
+    document.getElementById('ch-contact-sharer').addEventListener('change', async e => {
+      if (e.target && e.target.id === 'ch-share-phone-toggle' && state.activeChatId && state.coordUnlocked) {
+        const t = state.chats.find(x => x.id === state.activeChatId);
+        if (!t) return;
+        const shared = !!e.target.checked;
+        const priv = getSharerContact(t.itemId, t);
+        const phToShare = priv.phone || state.settings.coordinatorPhone || '';
+        await updateThread(state.activeChatId, {
+          sharerPhoneShared: shared,
+          sharerPhone: shared ? phToShare : ''
+        });
+        await sendChatMessage(state.activeChatId, {
+          senderRole: 'system',
+          senderName: 'System',
+          text: shared ? 'Coordinator shared the pickup contact number for this handover (name stays hidden).' : 'Pickup contact number hidden.'
+        });
+        toast(shared ? 'Phone number shared in this chat' : 'Phone number hidden');
+      }
+    });
+    document.getElementById('ch-compose-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const inp = document.getElementById('ch-msg-input');
+      const text = inp.value.trim();
+      const t = state.chats.find(x => x.id === state.activeChatId);
+      if (!text || !t) return;
+      const senderName = state.chatRole === 'sharer' ? 'Community Sharer' : t.requesterName;
+      await sendChatMessage(t.id, { senderRole: state.chatRole, senderName, text });
+      inp.value = '';
+    });
+    document.getElementById('btn-role-toggle').addEventListener('click', () => {
+      state.chatRole = state.chatRole === 'requester' ? 'sharer' : 'requester';
+      renderActiveChat();
+      toast(`Viewing as ${state.chatRole === 'sharer' ? 'Sharer' : 'Requester'}`);
+    });
+    document.getElementById('btn-copy-code').addEventListener('click', () => {
+      const code = document.getElementById('ch-code').textContent;
+      try { navigator.clipboard?.writeText(code); toast(`Copied ${code}`); } catch (e) { toast(code); }
+    });
+    document.getElementById('btn-chat-back').addEventListener('click', () => {
+      state.activeChatId = null;
+      document.getElementById('chat-inbox-pane').classList.remove('hidden');
+      document.getElementById('chat-main-pane').classList.add('hidden');
+    });
+    document.getElementById('btn-toggle-lookup').addEventListener('click', () => document.getElementById('chat-lookup-form').classList.toggle('hidden'));
+    document.getElementById('btn-empty-lookup').addEventListener('click', () => document.getElementById('chat-lookup-form').classList.remove('hidden'));
+    document.getElementById('chat-lookup-form').addEventListener('submit', e => {
+      e.preventDefault();
+      state.lookupQuery = document.getElementById('chat-lookup-input').value.trim();
+      const found = getAccessibleChats();
+      if (found.length) { openChatById(found[0].id); toast(`Opened ${found[0].chatCode}`); }
+      else toast('No matching chat found', 'amber');
+    });
+
+    // Filters & Exports
+    document.getElementById('cat-search').addEventListener('input', e => { state.search = e.target.value; renderExplore(); });
+    document.getElementById('cat-zone').addEventListener('change', e => {
+      state.zoneFilter = e.target.value;
+      populateExploreTownFilter();
+      renderZonesPanel(); renderExplore();
+    });
+    document.getElementById('cat-status').addEventListener('change', e => { state.statusFilter = e.target.value; renderExplore(); });
+    document.getElementById('cat-condition').addEventListener('change', e => { state.condFilter = e.target.value; renderExplore(); });
+    document.getElementById('cat-area').addEventListener('change', e => { state.areaFilter = e.target.value; renderExplore(); });
+    document.getElementById('cat-sort').addEventListener('change', e => { state.sortBy = e.target.value; renderExplore(); });
+    document.getElementById('btn-view-cards').addEventListener('click', () => {
+      state.view = 'cards';
+      document.getElementById('btn-view-cards').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface text-primary border border-borderLine/70 shadow-sm';
+      document.getElementById('btn-view-table').className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink';
+      renderExplore();
+    });
+    document.getElementById('btn-view-table').addEventListener('click', () => {
+      state.view = 'table';
+      document.getElementById('btn-view-table').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface text-primary border border-borderLine/70 shadow-sm';
+      document.getElementById('btn-view-cards').className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink';
+      renderExplore();
+    });
+    document.getElementById('btn-wa-export').addEventListener('click', () => {
+      const txt = buildWhatsAppList();
+      document.getElementById('wa-text').value = txt;
+      try { navigator.clipboard?.writeText(txt); toast('WhatsApp list copied!'); } catch (e) {}
+      openModal('wa-modal');
+    });
+    document.getElementById('btn-wa-copy-again').addEventListener('click', () => {
+      const ta = document.getElementById('wa-text');
+      try {
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(ta.value);
+        else { ta.select(); document.execCommand('copy'); }
+        toast('Copied!');
+      } catch (e) {
+        try { ta.select(); document.execCommand('copy'); toast('Copied!'); } catch (err) {}
+      }
+    });
+    document.getElementById('btn-csv-export').addEventListener('click', () => {
+      const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const rows = ['Code,Category,Subcategory,Title,Quantity,Condition,Zone,Area,Status'];
+      state.items.filter(isApproved).forEach(i => rows.push([i.code, i.category, i.subcategory, i.title, i.count, i.condition, getZoneById(i.zone).name, i.area, i.status].map(q).join(',')));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv' }));
+      a.download = 'growing-together-kashmir.csv'; a.click();
+      toast('CSV exported!');
+    });
+
+    // Coordinator Firebase Email/Password Auth & Settings
+    document.getElementById('btn-coord-nav').addEventListener('click', () => {
+      if (state.coordUnlocked) switchTab('coordinator');
+      else {
+        document.getElementById('pin-err').classList.add('hidden');
+        document.getElementById('coord-email-input').value = COORDINATOR_EMAIL;
+        document.getElementById('pin-input').value = '';
+        openModal('pin-modal');
+      }
+    });
+    document.getElementById('pin-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = document.getElementById('coord-email-input').value.trim();
+      const pw = document.getElementById('pin-input').value;
+      const errEl = document.getElementById('pin-err');
+      const btn = document.getElementById('btn-coord-login-submit');
+      errEl.classList.add('hidden');
+
+      if (!state.live || !fb) {
+        errEl.classList.remove('hidden');
+        errEl.textContent = 'Offline / Local Demo Mode — connect to the internet to sign in as Coordinator.';
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Signing in…';
+      try {
+        const cred = await fb.signInWithEmailAndPassword(state.auth, email, pw);
+        if (!isCoordUser(cred.user)) {
+          await fb.signOut(state.auth);
+          errEl.classList.remove('hidden');
+          errEl.textContent = 'This account does not have Coordinator access.';
+          return;
+        }
+        state.coordUnlocked = true;
+        closeModal('pin-modal');
+        document.getElementById('pin-input').value = '';
+        attachListenersForUser(cred.user);
+        renderAll();
+        switchTab('coordinator');
+        toast('Coordinator Console unlocked');
+      } catch (err) {
+        errEl.classList.remove('hidden');
+        errEl.textContent = err?.code === 'auth/invalid-credential' || err?.code === 'auth/wrong-password'
+          ? 'Incorrect email or password.'
+          : err?.code === 'auth/too-many-requests'
+            ? 'Too many attempts. Please wait a minute and try again.'
+            : (err?.message || 'Sign-in failed.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+      }
+    });
+    async function sendCoordPasswordReset() {
+      if (!state.live || !fb) { toast('Connect to internet first', 'amber'); return; }
+      try {
+        await fb.sendPasswordResetEmail(state.auth, COORDINATOR_EMAIL);
+        toast(`Password reset link sent to ${COORDINATOR_EMAIL}`);
+      } catch (err) {
+        toast(err?.message || 'Could not send reset email', 'error');
+      }
+    }
+    document.getElementById('btn-forgot-coord-pw').addEventListener('click', sendCoordPasswordReset);
+    document.getElementById('btn-coord-reset-pw').addEventListener('click', sendCoordPasswordReset);
+    document.getElementById('btn-seed-starters').addEventListener('click', async () => {
+      try {
+        const added = await seedStarterBooksIfMissing();
+        toast(added > 0 ? `Added ${added} missing starter books!` : 'All 38 starter books are already loaded.');
+      } catch (err) {
+        toast('Failed to seed starter books — check Firestore Rules.', 'error');
+      }
+    });
+    const lockCoord = async () => {
+      if (state.live && fb && state.auth) {
+        try { await fb.signOut(state.auth); } catch (e) {}
+      }
+      state.coordUnlocked = false;
+      state.itemPrivate = {};
+      switchTab('explore');
+      renderAll();
+      toast('Coordinator signed out & locked');
+    };
+    document.getElementById('btn-coord-lock-top').addEventListener('click', lockCoord);
+    document.getElementById('btn-coord-lock-main').addEventListener('click', lockCoord);
+    document.getElementById('coord-cat-filter').addEventListener('change', e => { state.coordCatFilter = e.target.value; renderCoordinator(); });
+    document.getElementById('coord-zone-filter').addEventListener('change', e => { state.coordZoneFilter = e.target.value; renderCoordinator(); });
+    document.getElementById('coord-items-tbody').addEventListener('change', async e => {
+      const sel = e.target.closest('[data-cstatus]'); if (!sel) return;
+      await updateItem(sel.dataset.cstatus, { status: sel.value });
+      toast('Status updated');
+    });
+    document.getElementById('coord-photo-input').addEventListener('change', async e => {
+      const f = e.target.files[0]; if (!f || !state.quickPhotoItemId) return;
+      const res = await compressImage(f);
+      await updateItem(state.quickPhotoItemId, { photoDataUrl: res.dataUrl, hasRealPhoto: true });
+      e.target.value = '';
+      toast(`Cover updated (${res.kb} KB)`);
+    });
+    document.getElementById('edit-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const chosenArea = document.getElementById('ed-area').value;
+      await updateItem(document.getElementById('ed-id').value, {
+        title: document.getElementById('ed-title').value.trim(),
+        category: document.getElementById('ed-cat').value,
+        count: Math.max(1, parseInt(document.getElementById('ed-count').value, 10) || 1),
+        condition: document.getElementById('ed-cond').value,
+        zone: findZoneForTown(chosenArea)?.id || 'anantnag_kulgam',
+        area: chosenArea,
+        note: document.getElementById('ed-note').value.trim()
+      });
+      closeModal('edit-modal'); toast('Listing updated');
+    });
+    document.getElementById('coord-defaults-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      state.settings.coordinatorName = document.getElementById('cfg-coord-name').value.trim() || 'Growing Together Library';
+      state.settings.coordinatorPhone = cleanPhone(document.getElementById('cfg-coord-phone').value);
+      try {
+        if (state.live && fb) await fb.setDoc(setsDoc(), state.settings, { merge: true }); else saveLocal();
+        toast('Contact defaults saved');
+      } catch (err) { toast('Could not save settings', 'error'); }
+    });
+    document.getElementById('coord-quota-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const val = Math.max(1, Math.min(30, parseInt(document.getElementById('cfg-max-req').value, 10) || 5));
+      state.settings.maxRequestsPerMonth = val;
+      try {
+        if (state.live && fb) await fb.setDoc(setsDoc(), state.settings, { merge: true }); else saveLocal();
+        renderAll();
+        toast(`Monthly limit set to ${val}`);
+      } catch (err) { toast('Could not save limit', 'error'); }
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const data = { exportedAt: new Date().toISOString(), items: state.items, itemPrivate: state.itemPrivate, chats: state.chats, requestLogs: state.requestLogs, messagesByThread: state.messagesByThread };
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+      a.download = 'growing-together-backup.json'; a.click();
+      toast('JSON backup exported');
+    });
+    document.getElementById('btn-open-reset-modal').addEventListener('click', () => openModal('reset-modal'));
+    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      if (state.live) {
+        closeModal('reset-modal');
+        toast('Live Firebase DB is protected — edit/delete individual items directly.', 'amber');
+        return;
+      }
+      state.items = STARTER_ITEMS.map(x => ({ ...x }));
+      state.chats = []; state.requestLogs = []; state.messagesByThread = {}; state.activeChatId = null;
+      saveLocal(); closeModal('reset-modal'); renderAll(); toast('Local demo data reset to 38 starter books');
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') ['auth-modal','share-modal','pickup-modal','detail-modal','edit-modal','pin-modal','reset-modal','wa-modal'].forEach(closeModal);
+    });
+
+    boot();
+  </script>
+</body>
+</html>
