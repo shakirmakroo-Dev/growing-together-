@@ -1462,8 +1462,8 @@
           }
         }
       }
-      const isCurrentUser = state.authUser && uid && uid === state.authUser.uid && !phoneOptional;
-      const used = Math.max(matched.length, isCurrentUser ? (state.userQuotaCount || 0) : 0);
+      const isCurrentUser = state.authUser && uid && uid === state.authUser.uid && !state.coordUnlocked;
+      const used = isCurrentUser ? (state.userQuotaCount || 0) : (state.coordUnlocked && uid === state.authUser?.uid ? 0 : matched.length);
       return { used, max, remaining: Math.max(0, max - used), limitReached: used >= max, monthKey, monthLabel, resetLabel, logs: matched };
     }
     function isApproved(item) { return (item.approvalStatus || 'approved') === 'approved'; }
@@ -1738,8 +1738,7 @@
           if (!existingIds.has(item.id)) {
             await fb.setDoc(fb.doc(itemsCol(), item.id), {
               ...item,
-              sharerName: 'Community Sharer',
-              sharerPhone: ''
+              sharerName: 'Community Sharer'
             });
             added++;
           }
@@ -1875,22 +1874,23 @@
           photoDataUrl: item.photoDataUrl || '',
           hasRealPhoto: !!item.photoDataUrl,
           sharerName: 'Community Sharer',
-          sharerPhone: '',
           status: 'available',
           approvalStatus: state.coordUnlocked ? (item.approvalStatus || 'pending') : 'pending',
           createdAt
         };
-        await fb.setDoc(fb.doc(itemsCol(), id), publicRec);
+        const batch = fb.writeBatch(state.db);
+        batch.set(fb.doc(itemsCol(), id), publicRec);
 
         // Real donor contact saved strictly in Coordinator-only collection
         if (realSharerPhone.length === 10 && realSharerName) {
-          await fb.setDoc(fb.doc(itemPrivateCol(), id), {
+          batch.set(fb.doc(itemPrivateCol(), id), {
             itemId: id,
             sharerName: realSharerName,
             sharerPhone: realSharerPhone,
             createdAt
           });
         }
+        await batch.commit();
       } else {
         const rec = { ...item, id, createdAt, sharerName: realSharerName || 'Community Sharer', sharerPhone: realSharerPhone };
         state.items.unshift(rec);
@@ -2060,6 +2060,7 @@
           setDoc: fsMod.setDoc,
           updateDoc: fsMod.updateDoc,
           deleteDoc: fsMod.deleteDoc,
+          writeBatch: fsMod.writeBatch,
           onSnapshot: fsMod.onSnapshot,
           query: fsMod.query,
           where: fsMod.where,
@@ -3333,11 +3334,10 @@
             closeModal('pickup-modal');
             return;
           }
-          // Enforce server-side Spark-plan monthly quota counter FIRST
-          await incrementUserQuotaDoc(state.authUser.uid, monthKey);
         }
 
-        const tid = await createChatThread({
+        const tid = makeId('chat');
+        const thread = {
           chatCode,
           monthKey,
           itemId: item.id,
@@ -3360,9 +3360,9 @@
           updatedAt: Date.now(),
           lastMessage: msg || `Pickup requested by ${name}`,
           lastSenderRole: msg ? 'requester' : 'system'
-        }, firstMsgs);
-
-        await recordRequestLog({
+        };
+        thread.id = tid;
+        const requestLog = {
           uid: state.authUser.uid,
           provider: state.authUser.provider,
           name,
@@ -3373,16 +3373,38 @@
           itemTitle: item.title,
           itemCategory: item.category,
           chatCode
-        });
-
-        await updateItem(item.id, { status: 'reserved', activeChatId: tid, chatCode });
+        };
+        if (state.live && fb) {
+          const uid = state.authUser.uid;
+          const qRef = fb.doc(userQuotasCol(), `${uid}_${monthKey}`);
+          const snap = await fb.getDoc(qRef);
+          const count = (snap.exists() ? (parseInt(snap.data().count, 10) || 0) : 0) + 1;
+          const logId = `${monthKey}_${makeId('req')}`;
+          const batch = fb.writeBatch(state.db);
+          batch.set(qRef, { uid, monthKey, count, lastChatId: tid, updatedAt: Date.now() });
+          batch.set(fb.doc(chatsCol(), tid), thread);
+          batch.set(fb.doc(reqLogsCol(), logId), { ...requestLog, id: logId, createdAt: Date.now() });
+          batch.update(fb.doc(itemsCol(), item.id), { status: 'reserved', activeChatId: tid, chatCode });
+          await batch.commit();
+          // Messages go after the commit: their rule needs the thread to exist
+          try {
+            for (let n = 0; n < firstMsgs.length; n++) {
+              const mid = makeId('msg');
+              await fb.setDoc(fb.doc(msgsCol(tid), mid), { ...firstMsgs[n], id: mid, createdAt: Date.now() + n });
+            }
+          } catch (e) { console.warn('First messages failed:', e); }
+        } else {
+          await createChatThread(thread, firstMsgs);
+          await recordRequestLog(requestLog);
+          await updateItem(item.id, { status: 'reserved', activeChatId: tid, chatCode });
+        }
         closeModal('pickup-modal');
         toast(`Connected! Chat Code: ${chatCode}`);
         openChatById(tid);
       } catch (err) {
         console.error('Pickup request failed:', err);
         toast(err?.code === 'permission-denied'
-          ? 'Monthly limit reached or database rules blocked this request.'
+          ? 'Database rules blocked this request — publish the latest firestore.rules.'
           : 'Could not complete pickup request. Please try again.', 'error');
       } finally {
         updatePickupQuotaUI(phone);
@@ -3420,7 +3442,7 @@
       inp.value = '';
     });
     document.getElementById('btn-role-toggle').addEventListener('click', () => {
-      state.chatRole = state.chatRole === 'requester' ? 'sharer' : 'requester';
+      state.chatRole = state.coordUnlocked && state.chatRole === 'requester' ? 'sharer' : 'requester';
       renderActiveChat();
       toast(`Viewing as ${state.chatRole === 'sharer' ? 'Sharer' : 'Requester'}`);
     });
