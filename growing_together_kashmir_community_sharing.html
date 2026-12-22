@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GROWING TOGETHER — Kashmir Community Sharing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#F7F3EA',
+            surface: '#FFFFFF',
+            surfaceMuted: '#EFE9DC',
+            primary: '#1F4A38',
+            primaryLight: '#2D6A4F',
+            sage: '#DCE5DC',
+            ink: '#1C231E',
+            muted: '#59635B',
+            borderLine: '#E5DEC9',
+            catBooks: '#1F4A38',
+            catElectronics: '#335C67',
+            catOther: '#6B705C',
+            amberBg: '#FEF3C7',
+            amberText: '#92400E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #F7F3EA;
+      --surface: #FFFFFF;
+      --surface-muted: #EFE9DC;
+      --primary: #1F4A38;
+      --primary-light: #2D6A4F;
+      --sage: #DCE5DC;
+      --ink: #1C231E;
+      --muted: #59635B;
+      --border: #E5DEC9;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-editorial { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.02em; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .item-cover-frame {
+      box-shadow: 0 6px 16px rgba(31, 74, 56, 0.10), inset 3px 0 5px -2px rgba(0, 0, 0, 0.14);
+    }
+    .chat-scroll { scrollbar-width: thin; scrollbar-color: #CBD5CE transparent; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 2px solid #1F4A38;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="bg-surface/95 backdrop-blur border-b border-borderLine sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-2.5 gap-2">
+        <!-- Brand Logo + Wordmark -->
+        <button type="button" data-nav="explore" class="flex items-center gap-2.5 text-left min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" opacity="0.28" />
+              <path d="M12 18V9.5" />
+              <path d="M12 12.2c0-2.6 2.3-4.6 5.4-4.6 0 3.1-2.3 5.2-5.4 5.2" fill="#86EFAC" fill-opacity="0.35" />
+              <path d="M12 14.2c0-2.3-2-4-4.8-4 0 2.8 2 4.6 4.8 4.6" fill="#DCE5DC" fill-opacity="0.45" />
+              <path d="M7 18.5h10" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-editorial text-base sm:text-lg font-bold text-primary leading-tight truncate">GROWING TOGETHER</div>
+            <div class="text-[11px] text-muted truncate">All Kashmir · Circular Community Sharing</div>
+          </div>
+        </button>
+
+        <!-- Right Status + Primary CTA -->
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="sync-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amberBg text-amberText border border-amber-200/80">
+            <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-amberText"></span>
+            <span id="sync-label">Local Demo</span>
+          </span>
+          <button type="button" data-open-share="" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs font-semibold shadow-sm transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span class="hidden sm:inline">Share an Item</span>
+            <span class="sm:hidden">Share</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Nav Tabs -->
+      <div class="flex items-center justify-between gap-2 -mb-px">
+        <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar" aria-label="Main navigation">
+          <button type="button" data-tab="explore" class="nav-tab whitespace-nowrap px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-primary text-primary">Explore</button>
+          <button type="button" data-tab="chats" class="nav-tab whitespace-nowrap px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-muted hover:text-ink inline-flex items-center gap-1.5">
+            <span>Chats</span>
+            <span id="chats-nav-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-primary text-white leading-none">0</span>
+          </button>
+          <button type="button" data-tab="guidelines" class="nav-tab whitespace-nowrap px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-muted hover:text-ink">Guidelines</button>
+          <button type="button" id="btn-coord-nav" class="nav-tab whitespace-nowrap px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-muted hover:text-ink inline-flex items-center gap-1.5">
+            <span>Coordinator</span>
+            <span id="coord-nav-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amberBg text-amberText border border-amber-300 leading-none">0</span>
+          </button>
+        </nav>
+        <span id="sync-badge-mobile" class="sm:hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amberBg text-amberText border border-amber-200/80 shrink-0">
+          <span id="sync-dot-m" class="w-1.5 h-1.5 rounded-full bg-amberText"></span>
+          <span id="sync-label-m">Demo</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Active Coordinator Bar -->
+  <div id="coord-bar" class="hidden bg-primary text-white border-b border-primaryLight">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+        <span>Coordinator Mode Active — Managing approvals, all pickup chats, photos &amp; settings.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" data-nav="coordinator" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-semibold">Open Console</button>
+        <button type="button" id="btn-coord-lock-top" class="px-2.5 py-1 rounded-lg bg-amberBg text-amberText font-semibold">Lock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 flex-1 space-y-5">
+
+    <!-- ==================== TAB 1: EXPLORE ==================== -->
+    <section id="tab-explore" class="tab-panel space-y-5">
+
+      <!-- Editorial Hero -->
+      <div class="bg-surface border border-borderLine rounded-2xl p-5 sm:p-7">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5">
+          <div class="space-y-3 max-w-2xl">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sage text-primary border border-primary/15">
+              <span>All 10 Districts of Kashmir · 6 Feasible Pickup Zones</span>
+            </div>
+            <h1 class="font-editorial text-2xl sm:text-4xl font-bold text-primary leading-tight">
+              Excess in one home.<br class="hidden sm:block" /> Essential in another.
+            </h1>
+            <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+              Growing Together is a peer-to-peer community sharing platform for <strong class="text-ink">books, electronics, and everyday essentials</strong> across Kashmir — organized into <strong class="text-ink">6 realistic pickup zones</strong> so neighbors can share locally, save household money, and reduce waste without long travel.
+            </p>
+            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sage/75 text-primary border border-primary/15">Shared Growth, Not Charity</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-surfaceMuted text-ink border border-borderLine">Saves Household Money</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#E8EFEA] text-primary border border-primary/15">Reduces Local Waste</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" data-open-share="" class="px-4 py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">+ Share an Item</button>
+            <button type="button" id="btn-wa-export" class="px-4 py-2.5 rounded-xl bg-surface hover:bg-surfaceMuted text-primary text-xs sm:text-sm font-semibold border border-primary/30 transition-colors">Copy WhatsApp List</button>
+            <button type="button" id="btn-csv-export" class="px-3.5 py-2.5 rounded-xl bg-surfaceMuted hover:bg-[#e4dccb] text-ink text-xs sm:text-sm font-medium border border-borderLine transition-colors">Export CSV</button>
+          </div>
+        </div>
+
+        <!-- Live Impact Stats Bar -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5 pt-5 border-t border-borderLine">
+          <div class="bg-sage/65 rounded-xl px-4 py-3 border border-primary/15">
+            <div class="text-[11px] font-semibold text-primary">Available Units</div>
+            <div id="stat-avail-units" class="text-2xl font-bold text-primary font-editorial mt-0.5">0</div>
+            <div id="stat-avail-sets" class="text-[11px] text-primary/80">0 listings ready</div>
+          </div>
+          <div class="bg-[#EEF3EE] rounded-xl px-4 py-3 border border-primary/15">
+            <div class="text-[11px] font-semibold text-primary">Handed Over / Reused</div>
+            <div id="stat-reused" class="text-2xl font-bold text-primary font-editorial mt-0.5">0</div>
+            <div class="text-[11px] text-muted">kept out of waste</div>
+          </div>
+          <div class="bg-amberBg/70 rounded-xl px-4 py-3 border border-amber-200/80">
+            <div class="text-[11px] font-semibold text-amberText">Reserved / In Chat</div>
+            <div id="stat-reserved" class="text-2xl font-bold text-amberText font-editorial mt-0.5">0</div>
+            <div class="text-[11px] text-amberText/80">pickup in progress</div>
+          </div>
+          <div class="bg-surfaceMuted rounded-xl px-4 py-3 border border-borderLine">
+            <div class="text-[11px] font-semibold text-ink">Active Categories</div>
+            <div id="stat-active-cats" class="text-2xl font-bold text-ink font-editorial mt-0.5">0</div>
+            <div id="stat-total-units" class="text-[11px] text-muted">0 total units cataloged</div>
+          </div>
+        </div>
+
+        <!-- Quick Category Launch Tiles -->
+        <div id="category-tiles" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-4"></div>
+      </div>
+
+      <!-- Feasible Pickup Zones Across Kashmir -->
+      <div class="bg-surface border border-borderLine rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-editorial text-lg font-bold text-primary leading-tight">Feasible Pickup Zones Across Kashmir</h2>
+            <p class="text-[11px] sm:text-xs text-muted mt-0.5">Handovers work best inside the same corridor so items move fast with minimal travel. Select a zone to browse nearby items.</p>
+          </div>
+          <button type="button" id="btn-zone-all" class="hidden px-3 py-1.5 rounded-xl bg-sage text-primary text-xs font-semibold hover:bg-[#cddbcc] border border-primary/20">Show All Kashmir</button>
+        </div>
+        <div id="zone-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <!-- Search, Filters & View Toggle -->
+      <div class="bg-surface border border-borderLine rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-col lg:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input id="cat-search" type="search" placeholder="Search title, zone, town, category, subcategory, brand…"
+              class="w-full pl-9 pr-3 py-2 text-sm bg-bg border border-borderLine rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <select id="cat-zone" aria-label="Zone filter" class="px-2.5 py-2 text-xs bg-bg border border-borderLine rounded-xl font-medium">
+              <option value="all">All Kashmir Zones</option>
+            </select>
+            <select id="cat-area" aria-label="Town filter" class="px-2.5 py-2 text-xs bg-bg border border-borderLine rounded-xl">
+              <option value="all">All Towns</option>
+            </select>
+            <select id="cat-status" aria-label="Status filter" class="px-2.5 py-2 text-xs bg-bg border border-borderLine rounded-xl">
+              <option value="all">All Statuses</option>
+              <option value="available">Available</option>
+              <option value="reserved">Reserved</option>
+              <option value="handed_over">Handed Over</option>
+              <option value="owner_hold">Owner Hold</option>
+            </select>
+            <select id="cat-condition" aria-label="Condition filter" class="px-2.5 py-2 text-xs bg-bg border border-borderLine rounded-xl">
+              <option value="all">All Conditions</option>
+              <option value="Like New">Like New</option>
+              <option value="Good">Good</option>
+              <option value="Fair / Usable">Fair / Usable</option>
+              <option value="Needs Minor Fix">Needs Minor Fix</option>
+            </select>
+            <select id="cat-sort" aria-label="Sort items" class="px-2.5 py-2 text-xs bg-bg border border-borderLine rounded-xl">
+              <option value="newest">Newest</option>
+              <option value="title">Title A–Z</option>
+              <option value="category">Category</option>
+              <option value="count">Most Units</option>
+            </select>
+            <div class="inline-flex rounded-xl border border-borderLine bg-bg p-0.5">
+              <button type="button" id="btn-view-cards" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface text-primary border border-borderLine/70 shadow-sm">Cards</button>
+              <button type="button" id="btn-view-table" class="px-3 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink">Table</button>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="cat-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+          <div id="cat-count" class="text-xs font-medium text-muted shrink-0"></div>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+
+      <!-- Table View -->
+      <div id="items-table-wrap" class="hidden bg-surface border border-borderLine rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-surfaceMuted/80 border-b border-borderLine text-[11px] uppercase tracking-wide text-muted">
+              <tr>
+                <th class="px-3 py-2.5 font-semibold w-14">Cover</th>
+                <th class="px-3 py-2.5 font-semibold">Item &amp; Specifics</th>
+                <th class="px-3 py-2.5 font-semibold hidden md:table-cell">Category</th>
+                <th class="px-3 py-2.5 font-semibold hidden sm:table-cell">Qty</th>
+                <th class="px-3 py-2.5 font-semibold hidden lg:table-cell">Condition</th>
+                <th class="px-3 py-2.5 font-semibold hidden lg:table-cell">Zone / Area</th>
+                <th class="px-3 py-2.5 font-semibold">Status</th>
+                <th class="px-3 py-2.5 font-semibold text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="items-table-body" class="divide-y divide-borderLine/70"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Category / Search Empty State -->
+      <div id="items-empty" class="hidden bg-surface border border-borderLine rounded-2xl p-8 sm:p-12 text-center space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 2: CHATS ==================== -->
+    <section id="tab-chats" class="tab-panel hidden">
+      <div class="bg-surface border border-borderLine rounded-2xl overflow-hidden min-h-[540px] flex flex-col md:flex-row">
+        <!-- LEFT PANE: INBOX -->
+        <aside id="chat-inbox-pane" class="w-full md:w-[320px] lg:w-[360px] border-b md:border-b-0 md:border-r border-borderLine flex flex-col bg-bg/50 shrink-0">
+          <div class="p-3.5 border-b border-borderLine bg-surface space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <h2 class="font-editorial text-lg font-bold text-primary">Pickup Chats</h2>
+                <span id="chat-coord-pill" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-amberBg text-amberText border border-amber-300">All Chats</span>
+              </div>
+              <button type="button" id="btn-toggle-lookup" class="px-2.5 py-1 rounded-lg bg-sage text-primary text-[11px] font-semibold hover:bg-[#cddbcc]">Find Chat</button>
+            </div>
+
+            <div id="chat-user-bar" class="hidden items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-surfaceMuted text-[11px]">
+              <span class="truncate text-ink">Active: <strong id="chat-user-label"></strong></span>
+              <button type="button" id="btn-clear-session" class="text-primary font-semibold hover:underline shrink-0">Switch</button>
+            </div>
+
+            <form id="chat-lookup-form" class="hidden p-2.5 rounded-xl bg-surfaceMuted border border-borderLine space-y-2">
+              <div class="text-[11px] font-semibold text-ink">Find chat by 10-digit Phone or Code (e.g. GT-48K2)</div>
+              <div class="flex gap-1.5">
+                <input id="chat-lookup-input" type="text" placeholder="Phone or GT-XXXX" class="flex-1 min-w-0 px-2.5 py-1.5 text-xs bg-white border border-borderLine rounded-lg" />
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold shrink-0">Open</button>
+              </div>
+            </form>
+          </div>
+          <div id="chat-thread-list" class="flex-1 overflow-y-auto chat-scroll divide-y divide-borderLine/70 max-h-[480px] md:max-h-[600px]"></div>
+        </aside>
+
+        <!-- RIGHT PANE: ACTIVE CONVERSATION -->
+        <div id="chat-main-pane" class="hidden md:flex flex-1 flex-col min-w-0 bg-surface">
+          <div id="chat-no-selection" class="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-sage text-primary flex items-center justify-center">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <h3 class="font-editorial text-xl font-bold text-primary">Connected Pickup Conversations</h3>
+            <p class="text-xs sm:text-sm text-muted max-w-sm">When a neighbor requests pickup for any book, gadget, or useful item, both Sharer and Requester connect right here with direct Call, WhatsApp, and chat.</p>
+            <div class="flex flex-wrap justify-center gap-2 pt-1">
+              <button type="button" data-nav="explore" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold">Explore Available Items</button>
+              <button type="button" id="btn-empty-lookup" class="px-4 py-2 rounded-xl border border-borderLine text-ink text-xs font-semibold hover:bg-surfaceMuted">Find Chat by Phone / Code</button>
+            </div>
+          </div>
+
+          <div id="chat-active-view" class="hidden flex-1 flex flex-col min-h-[540px]">
+            <div class="p-3.5 border-b border-borderLine bg-surface space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <button type="button" id="btn-chat-back" class="md:hidden px-2.5 py-1.5 rounded-lg bg-surfaceMuted text-ink text-xs font-semibold shrink-0">← Chats</button>
+                  <img id="ch-cover" src="" alt="" class="w-11 h-11 object-cover rounded-lg border border-borderLine shrink-0" />
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span id="ch-code" class="px-1.5 py-0.5 rounded bg-surfaceMuted text-[10px] font-bold text-ink">GT-0000</span>
+                      <button type="button" id="btn-copy-code" class="text-[10px] font-semibold text-primary hover:underline">Copy Code</button>
+                      <span id="ch-status"></span>
+                    </div>
+                    <h3 id="ch-title" class="text-sm font-bold text-ink truncate mt-0.5"></h3>
+                  </div>
+                </div>
+                <button type="button" id="btn-role-toggle" class="hidden shrink-0 px-2.5 py-1.5 rounded-lg bg-sage/80 hover:bg-sage text-primary text-[11px] font-bold border border-primary/20">
+                  Viewing as: <span id="ch-role-label">Requester</span> ⇄
+                </button>
+              </div>
+
+              <!-- Connected Contact Strip (Visible ONLY inside Chat) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div id="ch-contact-requester" class="p-2.5 rounded-xl bg-bg border border-borderLine flex items-center justify-between gap-2 text-xs"></div>
+                <div id="ch-contact-sharer" class="p-2.5 rounded-xl bg-bg border border-borderLine flex items-center justify-between gap-2 text-xs"></div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <span id="ch-zone-hint" class="text-muted">Meet at a daytime public spot in your pickup zone &amp; check electronics/items together before handover.</span>
+                <div id="ch-action-btns" class="flex flex-wrap items-center gap-1.5"></div>
+              </div>
+            </div>
+
+            <div id="ch-messages" class="flex-1 overflow-y-auto chat-scroll p-4 space-y-3 bg-bg/60 max-h-[380px]"></div>
+
+            <div class="border-t border-borderLine bg-surface p-3 space-y-2">
+              <div id="ch-quick-replies" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+              <form id="ch-compose-form" class="flex items-center gap-2">
+                <input id="ch-msg-input" type="text" placeholder="Write a message to coordinate pickup…"
+                  class="flex-1 px-3.5 py-2.5 text-sm bg-bg border border-borderLine rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" />
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 shrink-0">
+                  <span>Send</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: GUIDELINES ==================== -->
+    <section id="tab-guidelines" class="tab-panel hidden">
+      <div class="max-w-5xl mx-auto space-y-5">
+        <!-- Manifesto -->
+        <div class="bg-surface border border-borderLine rounded-2xl p-6 sm:p-7 space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sage text-primary border border-primary/15">Philosophy &amp; Sharing Guide</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-primary leading-tight">Shared Growth, Not Charity</h2>
+          <p class="text-sm sm:text-[15px] text-ink/90 leading-relaxed max-w-3xl">
+            <strong>GROWING TOGETHER</strong> exists because every home across Kashmir eventually holds good things that are no longer used — finished exam sets, spare cables, calculators, study lamps, or extra household essentials. Passing them directly to a neighbor within your pickup zone builds mutual respect, saves household money, and keeps usable goods out of landfills and streams.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3">
+            <div class="p-4 rounded-xl bg-bg border border-borderLine">
+              <div class="text-xs font-bold text-primary mb-1">1. Share what's extra</div>
+              <p class="text-xs text-muted">Post clean, usable books, electronics, or essentials with a real photo and your pickup zone.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-bg border border-borderLine">
+              <div class="text-xs font-bold text-primary mb-1">2. Reviewed &amp; listed privately</div>
+              <p class="text-xs text-muted">Coordinator approval keeps listings genuine while keeping every sharer's name and phone number completely hidden from the public.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-bg border border-borderLine">
+              <div class="text-xs font-bold text-primary mb-1">3. Connect &amp; hand over locally</div>
+              <p class="text-xs text-muted">A neighbor requests pickup, gets connected in Chat, and both sides arrange a respectful daytime handover at a town hub.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kashmir Pickup Zones & Feasibility Guide -->
+        <div class="space-y-3">
+          <div>
+            <h3 class="font-editorial text-xl font-bold text-primary">Kashmir Pickup Zones &amp; Feasibility Guide</h3>
+            <p class="text-xs sm:text-sm text-muted mt-0.5">To keep free sharing practical, Kashmir's 10 districts are divided into 6 local pickup zones. Cross-zone pickups work best when someone is already travelling along NH-44 or NH-1; hilly or border areas (marked *) may need town-hub drops during winter.</p>
+          </div>
+          <div id="guidelines-zones-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Category Quality Checklist -->
+        <div>
+          <h3 class="font-editorial text-xl font-bold text-primary mb-3">Category-by-Category Quality Checklist</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-surface border border-borderLine rounded-2xl p-5 space-y-2 border-t-4 border-t-catBooks">
+              <div class="text-sm font-bold text-catBooks">Books</div>
+              <ul class="text-xs sm:text-sm text-ink/90 list-disc pl-4 space-y-1">
+                <li>Clean pages, intact bindings, and readable print.</li>
+                <li>Current or useful editions, dictionaries, and novels.</li>
+                <li>Recycle torn, water-damaged, or outdated single exam sheets.</li>
+              </ul>
+            </div>
+            <div class="bg-surface border border-borderLine rounded-2xl p-5 space-y-2 border-t-4 border-t-catElectronics">
+              <div class="text-sm font-bold text-catElectronics">Electronics</div>
+              <ul class="text-xs sm:text-sm text-ink/90 list-disc pl-4 space-y-1">
+                <li>State honestly if fully working, minor issue, or needs repair.</li>
+                <li>Include the matching charger or cable whenever available.</li>
+                <li><strong>Important:</strong> Factory-reset, wipe personal data, and remove SIM/SD cards before handover.</li>
+              </ul>
+            </div>
+            <div class="bg-surface border border-borderLine rounded-2xl p-5 space-y-2 border-t-4 border-t-catOther">
+              <div class="text-sm font-bold text-catOther">Other Useful Items</div>
+              <ul class="text-xs sm:text-sm text-ink/90 list-disc pl-4 space-y-1">
+                <li>Clean, functional school bags, stationery, kitchenware, baby gear, or tools.</li>
+                <li>Only share items a neighbor can safely put to use right away.</li>
+              </ul>
+            </div>
+            <div class="bg-sage/55 border border-primary/20 rounded-2xl p-5 space-y-2">
+              <div class="text-sm font-bold text-primary">Privacy &amp; Safe Local Handover</div>
+              <ul class="text-xs sm:text-sm text-ink/90 list-disc pl-4 space-y-1">
+                <li><strong>Sharer privacy:</strong> Your real name and phone number are never displayed on the public catalog, search, or exports.</li>
+                <li>Meet at daytime public spots, town chowks, or highway bus hubs in your zone.</li>
+                <li>Test electronics briefly together during handover.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: COORDINATOR CONSOLE ==================== -->
+    <section id="tab-coordinator" class="tab-panel hidden space-y-4">
+      <div class="bg-surface border border-borderLine rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-editorial text-xl font-bold text-primary">Coordinator Console</h2>
+          <p class="text-xs text-muted mt-0.5">Review pending submissions across all 3 categories and 6 Kashmir zones, manage chats, cover photos &amp; backups.</p>
+        </div>
+        <button type="button" id="btn-coord-lock-main" class="px-3.5 py-2 rounded-xl bg-surfaceMuted border border-borderLine text-ink text-xs font-semibold hover:bg-[#e4dccb]">Lock Console</button>
+      </div>
+
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" data-ctab="approvals" class="coord-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-primary text-white">Approval Queue (<span id="ct-app-n">0</span>)</button>
+        <button type="button" data-ctab="pickups" class="coord-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface border border-borderLine text-ink">Pickup Requests &amp; Chats (<span id="ct-pick-n">0</span>)</button>
+        <button type="button" data-ctab="catalog" class="coord-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface border border-borderLine text-ink">Catalog &amp; Photos</button>
+        <button type="button" data-ctab="settings" class="coord-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface border border-borderLine text-ink">Settings</button>
+      </div>
+
+      <!-- C-TAB 1: APPROVAL QUEUE -->
+      <div id="cpanel-approvals" class="coord-panel space-y-3"></div>
+
+      <!-- C-TAB 2: PICKUPS & CHATS -->
+      <div id="cpanel-pickups" class="coord-panel hidden">
+        <div class="bg-surface border border-borderLine rounded-2xl overflow-hidden">
+          <div id="coord-pickups-list" class="divide-y divide-borderLine"></div>
+        </div>
+      </div>
+
+      <!-- C-TAB 3: CATALOG & PHOTOS MANAGER -->
+      <div id="cpanel-catalog" class="coord-panel hidden space-y-3">
+        <div class="bg-surface border border-borderLine rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex-1 space-y-1.5">
+            <div class="flex justify-between text-xs">
+              <span class="font-bold text-primary">Real Photo Progress</span>
+              <span id="coord-photo-stats" class="font-semibold text-ink">0 / 0</span>
+            </div>
+            <div class="w-full h-2.5 bg-surfaceMuted rounded-full overflow-hidden">
+              <div id="coord-photo-bar" class="h-full bg-primary transition-all" style="width:0%"></div>
+            </div>
+          </div>
+          <select id="coord-cat-filter" class="px-3 py-2 text-xs bg-bg border border-borderLine rounded-xl">
+            <option value="All">All Categories</option>
+            <option value="Books">Books</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="bg-surface border border-borderLine rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-surfaceMuted/80 border-b border-borderLine text-[11px] uppercase text-muted">
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <select id="coord-zone-filter" class="px-3 py-2 text-xs bg-bg border border-borderLine rounded-xl">
+              <option value="All">All Zones</option>
+            </select>
+            <select id="coord-cat-filter" class="px-3 py-2 text-xs bg-bg border border-borderLine rounded-xl">
+              <option value="All">All Categories</option>
+              <option value="Books">Books</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- C-TAB 4: SETTINGS -->
+      <div id="cpanel-settings" class="coord-panel hidden space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <form id="coord-defaults-form" class="bg-surface border border-borderLine rounded-2xl p-5 space-y-3">
+            <h3 class="text-sm font-bold text-primary">Coordinator Contact Defaults (Starter Items)</h3>
+            <div>
+              <label for="cfg-coord-name" class="block text-xs font-semibold text-ink mb-1">Default Sharer Name</label>
+              <input id="cfg-coord-name" type="text" class="w-full px-3 py-2 text-xs bg-bg border border-borderLine rounded-xl" />
+            </div>
+            <div>
+              <label for="cfg-coord-phone" class="block text-xs font-semibold text-ink mb-1">Default Phone / WhatsApp</label>
+              <input id="cfg-coord-phone" type="tel" placeholder="10-digit number" class="w-full px-3 py-2 text-xs bg-bg border border-borderLine rounded-xl" />
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold">Save Contact Defaults</button>
+          </form>
+
+          <form id="coord-pin-change-form" class="bg-surface border border-borderLine rounded-2xl p-5 space-y-3">
+            <h3 class="text-sm font-bold text-primary">Change Coordinator PIN</h3>
+            <div>
+              <label for="cfg-new-pin" class="block text-xs font-semibold text-ink mb-1">New Numeric PIN (min 4 digits)</label>
+              <input id="cfg-new-pin" type="password" inputmode="numeric" minlength="4" required placeholder="Enter new PIN" class="w-full px-3 py-2 text-xs bg-bg border border-borderLine rounded-xl" />
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold">Update PIN</button>
+          </form>
+        </div>
+
+        <div class="bg-surface border border-borderLine rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-ink">Private Backup &amp; Demo Controls</h3>
+            <p class="text-xs text-muted mt-0.5">Download a coordinator-only JSON backup (includes private contact records) or reset local demo storage to the 38 starter books.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btn-export-json" class="px-3.5 py-2 rounded-xl bg-sage text-primary text-xs font-semibold border border-primary/20">Export Private JSON</button>
+            <button type="button" id="btn-open-reset-modal" class="px-3.5 py-2 rounded-xl bg-red-50 text-red-700 text-xs font-semibold border border-red-200">Reset Demo Data</button>
+          </div>
+        </div>
+
+        <div class="bg-amberBg/70 border border-amber-200 rounded-2xl p-4 text-xs text-amberText leading-relaxed">
+          <strong>Before Launching Publicly:</strong> Replace the client-side Coordinator PIN with <strong>Firebase Authentication (Email/Password)</strong> restricted to your coordinator account, and store private donor contact records in a locked Firestore subcollection protected by Security Rules so pending items and personal phone numbers cannot be read by unauthorized visitors.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <input id="coord-photo-input" type="file" accept="image/*" capture="environment" class="hidden" />
+
+  <footer class="border-t border-borderLine bg-surface mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
+      <div class="font-medium">GROWING TOGETHER · Kashmir · Saving Money &amp; Protecting Our Environment Through Reuse</div>
+      <div id="footer-sync-note" class="text-[11px]"></div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Share an Item Modal (Public Submission -> Pending Approval) -->
+  <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-3 sm:p-4" data-backdrop>
+    <div class="bg-surface border border-borderLine rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-xl">
+      <div id="share-form-wrap">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <h2 class="font-editorial text-2xl font-bold text-primary">Share an Item</h2>
+            <p class="text-xs sm:text-sm text-muted mt-0.5">Pass excess useful items to a neighbor anywhere in Kashmir — free, respectful, and waste-reducing.</p>
+          </div>
+          <button type="button" data-close="share-modal" class="p-1.5 text-muted hover:text-ink rounded-lg hover:bg-surfaceMuted">✕</button>
+        </div>
+
+        <div class="mb-4 p-3 rounded-xl bg-sage/60 border border-primary/15 text-xs text-primary">
+          Submissions wait for coordinator approval before going live. Your phone number stays <strong>private</strong> and is shared only inside your connected pickup chat.
+        </div>
+
+        <form id="share-form" class="space-y-4">
+          <!-- Category Selector Pills -->
+          <div>
+            <label class="block text-xs font-bold text-ink mb-1.5">Category <span class="text-red-600">*</span></label>
+            <div id="s-cat-pills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Photo Upload (Required for public submissions) -->
+          <div class="p-3.5 rounded-xl bg-surfaceMuted/70 border border-borderLine space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <label for="s-photo" class="text-xs font-bold text-ink">Item / Cover Photo <span id="s-photo-req-tag" class="text-red-600">* (Required)</span></label>
+              <span class="text-[11px] text-muted">Auto-compressed JPEG (max 480px)</span>
+            </div>
+            <input id="s-photo" type="file" accept="image/*" capture="environment"
+              class="block w-full text-xs text-muted file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-white hover:file:bg-primaryLight cursor-pointer" />
+            <div id="s-photo-err" class="hidden text-xs font-semibold text-red-700">Please upload a clear photo of the item before submitting.</div>
+            <div id="s-photo-preview-wrap" class="hidden items-center gap-3 pt-1">
+              <img id="s-photo-img" alt="Preview" class="h-20 w-20 object-cover rounded-lg border border-borderLine bg-white" />
+              <div class="space-y-1">
+                <div id="s-photo-kb" class="text-xs font-semibold text-primary"></div>
+                <button type="button" id="s-photo-clear" class="px-2.5 py-1 rounded text-xs font-semibold bg-red-50 text-red-700">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="s-zone" class="block text-xs font-semibold text-ink mb-1">Pickup Zone (Kashmir) <span class="text-red-600">*</span></label>
+              <select id="s-zone" required class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl"></select>
+            </div>
+            <div>
+              <label for="s-area" class="block text-xs font-semibold text-ink mb-1">Town / Pickup Hub <span class="text-red-600">*</span></label>
+              <select id="s-area" required class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl"></select>
+            </div>
+          </div>
+          <div id="s-zone-note" class="p-2.5 rounded-xl bg-surfaceMuted/80 border border-borderLine text-[11px] text-muted"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="s-count" class="block text-xs font-semibold text-ink mb-1">Quantity <span class="text-red-600">*</span></label>
+              <input id="s-count" type="number" min="1" max="100" value="1" required class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl" />
+            </div>
+            <div>
+              <label for="s-locality" class="block text-xs font-semibold text-ink mb-1">Locality / Landmark (Optional)</label>
+              <input id="s-locality" type="text" placeholder="e.g., Main Chowk, KP Road, Lal Chowk" class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl" />
+            </div>
+          </div>
+
+          <!-- Dynamic Category-Specific Optional Fields -->
+          <div id="s-dynamic-fields" class="p-3.5 rounded-xl bg-bg border border-borderLine space-y-3"></div>
+
+          <div>
+            <label for="s-note" class="block text-xs font-semibold text-ink mb-1">Description / Honest Notes</label>
+            <textarea id="s-note" rows="2" placeholder="Mention flaws, what's included, or preferred pickup timing." class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl"></textarea>
+          </div>
+
+          <div class="pt-2 border-t border-borderLine space-y-3">
+            <div class="p-3 rounded-xl bg-sage/60 border border-primary/15 text-xs text-primary">
+              <strong>Privacy Promise:</strong> Your name and phone number stay hidden from the public catalog. Only the Coordinator sees them for approval, and your contact details are never posted publicly.
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="s-sharer-name" class="block text-xs font-semibold text-ink mb-1">Your Name (Private) <span class="text-red-600">*</span></label>
+                <input id="s-sharer-name" type="text" required placeholder="Full name" class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl" />
+              </div>
+              <div>
+                <label for="s-sharer-phone" class="block text-xs font-semibold text-ink mb-1">Phone / WhatsApp Number (Private) <span class="text-red-600">*</span></label>
+                <input id="s-sharer-phone" type="tel" required placeholder="10-digit mobile number" class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl" />
+                <div id="s-phone-err" class="hidden text-[11px] font-semibold text-red-700 mt-1">Enter a valid 10-digit Indian mobile number.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" data-close="share-modal" class="px-4 py-2 rounded-xl border border-borderLine text-xs font-semibold text-muted hover:bg-surfaceMuted">Cancel</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs sm:text-sm font-semibold shadow-sm">Submit for Approval</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="share-done" class="hidden py-6 text-center space-y-3">
+        <div class="w-14 h-14 rounded-full bg-sage text-primary border border-primary/20 mx-auto flex items-center justify-center text-2xl font-bold">✓</div>
+        <h3 class="font-editorial text-2xl font-bold text-primary">Thank you for sharing!</h3>
+        <p class="text-sm text-muted max-w-md mx-auto">Your item is queued for coordinator approval and will appear in the Kashmir catalog shortly. Reference ID: <strong id="share-ref-id" class="text-ink"></strong></p>
+        <div class="flex justify-center gap-2 pt-2">
+          <button type="button" id="btn-share-another" class="px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold">Share Another Item</button>
+          <button type="button" data-close="share-modal" class="px-4 py-2 rounded-xl border border-borderLine text-ink text-xs font-semibold">Back to Explore</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Request Pickup & Connect Modal -->
+  <div id="pickup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" data-backdrop>
+    <div class="bg-surface border border-borderLine rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 shadow-xl space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <img id="pm-cover" src="" alt="" class="w-14 h-14 object-cover rounded-lg border border-borderLine shrink-0" />
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold text-primary uppercase tracking-wide">Request Pickup &amp; Connect</div>
+            <h3 id="pm-title" class="text-sm font-bold text-ink leading-snug line-clamp-2"></h3>
+            <div id="pm-meta" class="text-[11px] text-muted truncate"></div>
+          </div>
+        </div>
+        <button type="button" data-close="pickup-modal" class="p-1 text-muted hover:text-ink rounded-lg hover:bg-surfaceMuted">✕</button>
+      </div>
+
+      <form id="pickup-form" class="space-y-3">
+        <input type="hidden" id="pm-item-id" />
+        <div>
+          <label for="pm-area" class="block text-xs font-semibold text-ink mb-1">Your Zone / Town in Kashmir</label>
+          <select id="pm-area" class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl"></select>
+          <div id="pm-feasibility-note" class="hidden mt-1.5 p-2 rounded-lg text-[11px] font-medium border"></div>
+        </div>
+        <div>
+          <label for="pm-phone" class="block text-xs font-semibold text-ink mb-1">Phone / WhatsApp Number <span class="text-red-600">*</span></label>
+          <input id="pm-phone" type="tel" required placeholder="10-digit mobile number" class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl" />
+          <div id="pm-phone-err" class="hidden text-[11px] font-semibold text-red-700 mt-1">Please enter a valid 10-digit Indian mobile number.</div>
+        </div>
+        <div>
+          <label for="pm-area" class="block text-xs font-semibold text-ink mb-1">Your Town / Area in South Kashmir</label>
+          <select id="pm-area" class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl"></select>
+        </div>
+        <div>
+          <label for="pm-msg" class="block text-xs font-semibold text-ink mb-1">Initial Message to Sharer</label>
+          <textarea id="pm-msg" rows="2" class="w-full px-3 py-2 text-sm bg-bg border border-borderLine rounded-xl"></textarea>
+        </div>
+        <div class="p-2.5 rounded-xl bg-sage/60 border border-primary/15 text-[11px] text-primary">
+          Your name and phone number are shared only with the Sharer inside your connected pickup chat.
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close="pickup-modal" class="px-4 py-2 rounded-xl border border-borderLine text-xs font-semibold text-muted hover:bg-surfaceMuted">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs font-semibold shadow-sm">Confirm Pickup &amp; Open Chat</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Item Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" data-backdrop>
+    <div class="bg-surface border border-borderLine rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-xl">
+      <div class="flex justify-end mb-1">
+        <button type="button" data-close="detail-modal" class="p-1.5 text-muted hover:text-ink rounded-lg hover:bg-surfaceMuted">✕</button>
+      </div>
+      <div id="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Edit Item Modal (Coordinator) -->
+  <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" data-backdrop>
+    <div class="bg-surface border border-borderLine rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-editorial text-lg font-bold text-primary">Edit Listing Details</h3>
+        <button type="button" data-close="edit-modal" class="p-1 text-muted hover:text-ink rounded-lg">✕</button>
+      </div>
+      <form id="edit-form" class="space-y-3 text-xs">
+        <input type="hidden" id="ed-id" />
+        <div>
+          <label class="block font-semibold text-ink mb-1">Title</label>
+          <input id="ed-title" type="text" required class="w-full px-3 py-2 bg-bg border border-borderLine rounded-xl" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-semibold text-ink mb-1">Category</label>
+            <select id="ed-cat" class="w-full px-3 py-2 bg-bg border border-borderLine rounded-xl">
+              <option>Books</option><option>Electronics</option><option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-ink mb-1">Quantity</label>
+            <input id="ed-count" type="number" min="1" max="100" required class="w-full px-3 py-2 bg-bg border border-borderLine rounded-xl" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-semibold text-ink mb-1">Condition</label>
+            <select id="ed-cond" class="w-full px-3 py-2 bg-bg border border-borderLine rounded-xl">
+              <option>Like New</option><option>Good</option><option>Fair / Usable</option><option>Needs Minor Fix</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-ink mb-1">Zone &amp; Town</label>
+            <select id="ed-area" class="w-full px-3 py-2 bg-bg border border-borderLine rounded-xl"></select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-ink mb-1">Notes</label>
+          <textarea id="ed-note" rows="2" class="w-full px-3 py-2 bg-bg border border-borderLine rounded-xl"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close="edit-modal" class="px-4 py-2 rounded-xl border border-borderLine text-muted font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-primary text-white font-semibold">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Coordinator PIN Modal (Zero default PIN hint shown) -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" data-backdrop>
+    <div class="bg-surface border border-borderLine rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-3.5">
+      <div class="flex items-start justify-between">
+        <div>
+          <h3 class="font-editorial text-xl font-bold text-primary">Coordinator Login</h3>
+          <p class="text-xs text-muted mt-0.5">Enter your PIN to manage approvals, chats, photos &amp; settings.</p>
+        </div>
+        <button type="button" data-close="pin-modal" class="p-1 text-muted hover:text-ink rounded-lg">✕</button>
+      </div>
+      <form id="pin-form" class="space-y-3">
+        <input id="pin-input" type="password" inputmode="numeric" required placeholder="Enter PIN"
+          class="w-full px-3.5 py-2.5 text-sm bg-bg border border-borderLine rounded-xl" />
+        <div id="pin-err" class="hidden text-xs font-semibold text-red-700">Incorrect PIN.</div>
+        <div class="flex justify-end gap-2">
+          <button type="button" data-close="pin-modal" class="px-4 py-2 rounded-xl border border-borderLine text-xs font-semibold text-muted">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-primary text-white text-xs font-semibold">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reset Demo Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" data-backdrop>
+    <div class="bg-surface border border-borderLine rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-3.5">
+      <h3 class="font-editorial text-lg font-bold text-primary">Reset Local Demo Data?</h3>
+      <p class="text-xs text-muted">This will restore the 38 starter books (68 units) and clear any locally saved demo chats and pending items.</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" data-close="reset-modal" class="px-4 py-2 rounded-xl border border-borderLine text-xs font-semibold text-muted">Cancel</button>
+        <button type="button" id="btn-confirm-reset" class="px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-semibold">Yes, Reset Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Preview Modal -->
+  <div id="wa-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4" data-backdrop>
+    <div class="bg-surface border border-borderLine rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-editorial text-lg font-bold text-primary">WhatsApp List — Kashmir</h3>
+        <button type="button" data-close="wa-modal" class="p-1 text-muted hover:text-ink rounded-lg">✕</button>
+    // 6 feasible pickup zones covering all 10 districts of the Kashmir Valley
+    const ZONES = [
+      {
+        id: 'srinagar_hub',
+        name: 'Srinagar Hub',
+        short: 'Srinagar',
+        districts: 'Srinagar District',
+        feasibility: 'Same-day city pickup',
+        badgeCls: 'bg-sage text-primary border-primary/20',
+        hubNote: 'Fastest daily exchanges via Lal Chowk, Bemina, Hazratbal, Soura, or Nowgam hubs.',
+        towns: [
+          'Srinagar — Lal Chowk / Rajbagh',
+          'Srinagar — Bemina / Hyderpora / Parimpora',
+          'Srinagar — Hazratbal / Soura / Zakura',
+          'Srinagar — Downtown / Nowhatta',
+          'Srinagar — Nowgam / Pantha Chowk / Lasjan'
+        ]
+      },
+      {
+        id: 'budgam_ganderbal',
+        name: 'Budgam & Ganderbal',
+        short: 'Budgam / Ganderbal',
+        districts: 'Budgam & Ganderbal',
+        feasibility: 'Daily link to Srinagar',
+        badgeCls: 'bg-[#E1ECEF] text-[#284B54] border-[#335C67]/25',
+        hubNote: 'Easy pickup inside town centers or connected commuters travelling to Srinagar.',
+        towns: [
+          'Budgam Town', 'Chadoora', 'Beerwah', 'Magam',
+          'Charar-i-Sharief', 'Ganderbal Town', 'Kangan', 'Sonamarg (seasonal)*'
+        ]
+      },
+      {
+        id: 'anantnag_kulgam',
+        name: 'Anantnag & Kulgam',
+        short: 'Anantnag / Kulgam',
+        districts: 'Anantnag & Kulgam',
+        feasibility: 'NH-44 & town corridor',
+        badgeCls: 'bg-sage text-primary border-primary/20',
+        hubNote: 'Well-connected along KP Road, Khanabal, Bijbehara, Qazigund, and Kulgam main towns.',
+        towns: [
+          'South Kashmir', 'Anantnag Town', 'Arwani', 'Bijbehara', 'Qazigund',
+          'Dooru', 'Mattan', 'Shangus', 'Kokernag', 'Pahalgam*',
+          'Kulgam Town', 'Yaripora / Frisal', 'D.H. Pora'
+        ]
+      },
+      {
+        id: 'pulwama_shopian',
+        name: 'Pulwama & Shopian',
+        short: 'Pulwama / Shopian',
+        districts: 'Pulwama & Shopian',
+        feasibility: 'Easy South & Srinagar link',
+        badgeCls: 'bg-[#E8EFEA] text-primary border-primary/20',
+        hubNote: 'Smooth handovers along Pampore–Awantipora NH-44 and Pulwama–Shopian bus hubs.',
+        towns: [
+          'Pulwama Town', 'Pampore', 'Awantipora', 'Kakapora',
+          'Tral', 'Shopian Town', 'Zainapora'
+        ]
+      },
+      {
+        id: 'baramulla_pattan',
+        name: 'Baramulla & Sopore',
+        short: 'Baramulla / Sopore',
+        districts: 'Baramulla District',
+        feasibility: 'NH-1 highway belt',
+        badgeCls: 'bg-[#E1ECEF] text-[#284B54] border-[#335C67]/25',
+        hubNote: 'Feasible along Pattan, Sopore, and Baramulla town points; Uri works best via highway hub.',
+        towns: [
+          'Baramulla Town', 'Sopore', 'Pattan', 'Kunzer / Tangmarg',
+          'Rafiabad', 'Uri*'
+        ]
+      },
+      {
+        id: 'bandipora_kupwara',
+        name: 'Bandipora & Kupwara',
+        short: 'Bandipora / Kupwara',
+        districts: 'Bandipora & Kupwara',
+        feasibility: 'Best via local town hub',
+        badgeCls: 'bg-amberBg/75 text-amberText border-amber-300',
+        hubNote: 'Keep handovers inside Bandipora, Sumbal, Kupwara, or Handwara town hubs (Gurez/Tangdhar seasonal).',
+        towns: [
+          'Bandipora Town', 'Sumbal', 'Hajin', 'Kupwara Town',
+          'Handwara', 'Trehgam / Lolab', 'Gurez / Tangdhar (seasonal)*'
+        ]
+      }
+    ];
+
+    const QUICK_REPLIES = [
+      'Is it still available?',
+      'What time works for pickup?',
+      'Sharing landmark',
+      'On my way!',
+      'Thank you — received!'
+    ];
+
+    // Exact 38 real starter Books (5 Owner Hold = 13 units, 33 Available = 55 units; total 68 units)
+    const STARTER_RAW = [
+      // 5 Owner Hold entries (13 units)
+      ['#1', 'Usmania Coaching Centre — Botany Module 1', 'Coaching Notes', 'Class 11–12 / NEET', 'Biology', 1, 'owner_hold', 'Kaiser Sir (K.D Sir)', ''],
+      ['#28', 'Aakash Medical — Class XI Study Packages 5 & 6', 'NEET / JEE / Competitive', 'Partial NEET/XI set', 'PCB Set', 6, 'owner_hold', 'Aakash Educational Services', ''],
+      ['#29', 'Aakash — Capsule Course for NEET, Module-1', 'NEET / JEE / Competitive', 'NEET', 'PCB Set', 4, 'owner_hold', 'Aakash Educational Services', ''],
+      ['#30', 'Instant Notes — Physics Class 11th, Vol. 2', 'School / JKBOSE / NCERT', 'Class 11 · Revised 2025 Rationalised', 'Physics', 1, 'owner_hold', 'B.A. Pandow & S.A. Shah', '2025'],
+      ['#47', 'KIE — Class XII Targeted NEET Physics, Module 16: AC & EM Waves', 'NEET / JEE / Competitive', 'NEET / Class 12', 'Physics', 1, 'owner_hold', 'Kashmir Institute of Excellence', ''],
+      // 33 Available entries (55 units)
+      ['#2', 'GRB New Era Chemistry Class XII Part I & II', 'School / JKBOSE / NCERT', 'Class 12', 'Chemistry', 2, 'available', 'Tandon / Virmani / Singh', ''],
+      ['#3', 'Errorless Physics Vol. 1 & 2, 2019 ed.', 'NEET / JEE / Competitive', 'Objective MCQ practice', 'Physics', 2, 'available', 'UBD 1960', '2019'],
+      ['#4', "Pradeep's New Course Chemistry Class XII Vol. I & II", 'School / JKBOSE / NCERT', 'Class 12', 'Chemistry', 2, 'available', 'Kheterpal / Dhawan / Kapil', ''],
+      ['#5', "Pradeep's Fundamental Physics Class XII Vol. I & II", 'School / JKBOSE / NCERT', 'Class 12', 'Physics', 2, 'available', 'K.L. Gomber & K.L. Gogia', ''],
+      ['#6', "Trueman's Elementary Biology Class XII Vol. II, 2018", 'School / JKBOSE / NCERT', 'Class 12', 'Biology', 1, 'available', 'K.N. Bhatia & M.P. Tyagi', '2018'],
+      ['#7', 'MBD English Guide Class XII Kashmir Winter Zone', 'School / JKBOSE / NCERT', 'Class 12', 'English', 1, 'available', 'MBD', ''],
+      ['#8', "Trueman's Subjective Question Bank Biology Class XII", 'School / JKBOSE / NCERT', 'Class 12', 'Biology', 1, 'available', 'Dr. Arvind Goyal', ''],
+      ['#9', 'Chinar II: Anthology of Prose & Poems Class XII', 'School / JKBOSE / NCERT', 'Class 12', 'English', 1, 'available', 'Neena Kaul & Renu Anand', ''],
+      ['#10', 'AB Narendera Physical Education Class 12th', 'School / JKBOSE / NCERT', 'Class 12', 'Physical Ed', 1, 'available', 'AB Narendera', ''],
+      ['#11', 'MBD Physical Education Class XII J&K', 'School / JKBOSE / NCERT', 'Class 12', 'Physical Ed', 1, 'available', 'MBD', ''],
+      ['#12', "Eagle's Applied Physics-I", 'College / University', 'Polytechnic / Diploma', 'Physics', 1, 'available', 'R.A. Banwat', ''],
+      ['#13', 'Instant Notes Physical Education Class 11th, Revised 2025', 'School / JKBOSE / NCERT', 'Class 11', 'Physical Ed', 1, 'available', 'Sanguine Multimedia Studies', '2025'],
+      ['#14', 'Advanced Twentieth Century Dictionary — Eng–Eng & Urdu', 'Dictionary / Grammar', 'Reference', 'Reference', 1, 'available', 'Farid Book Depot, Qureshi / Haq', ''],
+      ['#15', 'Oxford English Language Reference 5-Book Box Set', 'Dictionary / Grammar', 'Reference (torn slipcase note)', 'Reference', 5, 'available', 'Oxford', ''],
+      ['#16', "Educational's 21st Century Advanced Practical Dictionary — Eng–Eng & Urdu", 'Dictionary / Grammar', 'Reference', 'Reference', 1, 'available', 'S.A. Bhatti et al.', ''],
+      ['#17', 'Jame Firoz-ul-Lughat Urdu–Urdu Dictionary, 2011 ed.', 'Dictionary / Grammar', 'Urdu Reference', 'Urdu', 1, 'available', 'Maulvi Firozuddin', '2011'],
+      ['#18', 'DK Illustrated Oxford Dictionary', 'Dictionary / Grammar', 'Reference (tape-reinforced spine)', 'Reference', 1, 'available', 'DK / Oxford', ''],
+      ['#19', 'Nigar-i-Urdu Grammar & Composition', 'Dictionary / Grammar', 'Grammar', 'Urdu', 1, 'available', 'Kapoor Brothers', ''],
+      ['#21', "BYJU'S Class 8 CBSE Math Set", 'School / JKBOSE / NCERT', 'Class 8 (Learn 1–3 + Practice 1–2, print use only)', 'Math', 5, 'available', "BYJU'S", ''],
+      ['#22', "BYJU'S Class 8 CBSE Science Set", 'School / JKBOSE / NCERT', 'Class 8 (Learn 1–3 + Practice 1–2, print use only)', 'Science', 5, 'available', "BYJU'S", ''],
+      ['#23', 'Physical Education Class XII — CBSE Syllabus', 'School / JKBOSE / NCERT', 'Class 12 CBSE', 'Physical Ed', 1, 'available', 'Sondhi & Saini', ''],
+      ['#24', 'Instant Notes Zoology Class 12th, Rationalised 2023–24', 'School / JKBOSE / NCERT', 'Class 12', 'Biology', 1, 'available', 'Sanguine Multimedia Studies', '2023–24'],
+      ['#25', 'Instant Notes Botany Class 12th, Rationalised 2023–24', 'School / JKBOSE / NCERT', 'Class 12', 'Biology', 1, 'available', 'Irfan Rashid', '2023–24'],
+      ['#26', 'Instant Notes Chemistry Class 12th Vol. 1 & 2, Rationalised 2023–24', 'School / JKBOSE / NCERT', 'Class 12', 'Chemistry', 2, 'available', 'Prof. Tanveer Ahmad Andrabi', '2023–24'],
+      ['#27', 'Instant Notes Physics Class 12th Vol. 1 & 2, Rationalised 2023–24', 'School / JKBOSE / NCERT', 'Class 12', 'Physics', 2, 'available', 'Sanguine Multimedia Studies', '2023–24'],
+      ['#33', 'University Botany Semester 1st — Kashmir/Cluster Univ.', 'College / University', 'UG Sem 1 (check NEP syllabus)', 'Biology', 1, 'available', 'Mohammad Yaqoob Baba et al.', ''],
+      ['#34', 'Mamta Series Chemistry (1) with MCQs — UG', 'College / University', 'UG Sem 1 (check NEP syllabus)', 'Chemistry', 1, 'available', 'Dr. M.L. Anand & Dr. B.K. Sharma', ''],
+      ['#35', 'Mamta Series Zoology (1): Animal Diversity — UG', 'College / University', 'UG Sem 1', 'Biology', 1, 'available', 'Dr. S.C. Gupta & Dr. R.D. Arora', ''],
+      ['#36', 'Cambridge AECC English — Univ. of Kashmir', 'College / University', 'UG (older 3-year degree note)', 'English', 1, 'available', 'Lily Want, Nusrat Jan, Iffat Maqbool', ''],
+      ['#41', 'Mamta Environmental Studies for U.G. Courses', 'College / University', 'UG', 'Science', 1, 'available', 'Zubair Ahmad Wani et al.', ''],
+      ['#42', 'Compact Oxford English Dictionary', 'Dictionary / Grammar', 'Reference', 'Reference', 1, 'available', 'Oxford', ''],
+      ['#43', "BYJU'S Class 9 CBSE Maths Set", 'School / JKBOSE / NCERT', 'Class 9 (Learn 1–2 + Practice, print use only)', 'Math', 3, 'available', "BYJU'S", ''],
+      ['#44', "BYJU'S Class 9 CBSE Science Set", 'School / JKBOSE / NCERT', 'Class 9 (Learn 1–2 + Practice, print use only)', 'Science', 3, 'available', "BYJU'S", '']
+    ];
+
+    const STARTER_ITEMS = STARTER_RAW.map(([code, title, subcategory, level, subject, count, status, author, edition], idx) => ({
+      id: 'gt-starter-' + code.replace('#', '').padStart(2, '0'),
+      code,
+      category: 'Books',
+      subcategory,
+      title,
+      count,
+      condition: 'Good',
+      zone: 'anantnag_kulgam',
+      area: 'South Kashmir',
+      locality: '',
+      status,
+      approvalStatus: 'approved',
+      note: author ? `Author / Publisher: ${author}` : '',
+      specifics: { level, subject, edition, author },
+      sharerName: 'Collection Owner',
+      sharerPhone: '',
+      photoDataUrl: '',
+      hasRealPhoto: false,
+      createdAt: Date.now() - (50 - idx) * 60000
+    }));
+
+    const state = {
+      live: false, db: null, auth: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'growing-together',
+      items: [],
+      chats: [],
+      messagesByThread: {},
+      settings: { coordinatorPin: '2026', coordinatorName: 'Growing Together Library', coordinatorPhone: '' },
+      user: null,
+      coordUnlocked: false,
+      tab: 'explore',
+      coordTab: 'approvals',
+      search: '',
+      catFilter: 'All',
+      zoneFilter: 'all',
+      statusFilter: 'all',
+      condFilter: 'all',
+      areaFilter: 'all',
+      sortBy: 'newest',
+      view: 'cards',
+      activeChatId: null,
+      chatRole: 'requester',
+      chatUnsub: null,
+      lookupQuery: '',
+      shareCategory: 'Books',
+      shareZone: 'srinagar_hub',
+      sharePhoto: '',
+      coordCatFilter: 'All',
+      coordZoneFilter: 'All',
+      quickPhotoItemId: null
+    };
+
+    const svgCache = new Map();
+
+    // ==================== HELPERS ====================
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+    function norm(s) { return String(s ?? '').toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim(); }
+    function cleanPhone(raw) {
+      let d = String(raw || '').replace(/\D/g, '');
+      if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+      if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+      return d;
+    }
+    function makeChatCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = 'GT-';
+      for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+    function isApproved(item) { return (item.approvalStatus || 'approved') === 'approved'; }
+    function formatTime(ts) {
+      if (!ts) return '';
+      const d = ts.toDate ? ts.toDate() : new Date(ts);
+      return isNaN(d.getTime()) ? '' : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    function toast(msg, tone = 'primary') {
+      const t = document.getElementById('toast');
+      const b = document.getElementById('toast-msg');
+      b.textContent = msg;
+      b.className = 'px-4 py-2.5 rounded-xl text-white text-xs sm:text-sm font-semibold shadow-lg ' +
+        (tone === 'error' ? 'bg-red-700' : tone === 'amber' ? 'bg-amberText' : 'bg-primary');
+      t.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => t.classList.add('opacity-0', 'translate-y-2'), 3000);
+    }
+    function openModal(id) { const m = document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeModal(id) { const m = document.getElementById(id); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+    // Zone lookup & backward-compatible inference for existing South Kashmir / town entries
+    function getZoneById(zoneId) {
+      return ZONES.find(z => z.id === zoneId) || ZONES[2];
+    }
+    function findZoneForTown(town) {
+      const target = String(town || '').trim().toLowerCase();
+      if (!target) return null;
+      for (const z of ZONES) {
+        if (z.towns.some(t => t.toLowerCase() === target)) return z;
+      }
+      if (/srinagar|lal chowk|bemina|hyderpora|parimpora|hazratbal|soura|zakura|nowhatta|downtown|nowgam|pantha|lasjan/.test(target)) return getZoneById('srinagar_hub');
+      if (/budgam|chadoora|beerwah|magam|charar|ganderbal|kangan|sonamarg/.test(target)) return getZoneById('budgam_ganderbal');
+      if (/pulwama|pampore|awantipora|kakapora|tral|shopian|zainapora/.test(target)) return getZoneById('pulwama_shopian');
+      if (/baramulla|sopore|pattan|tangmarg|gulmarg|kunzer|rafiabad|uri/.test(target)) return getZoneById('baramulla_pattan');
+      if (/bandipora|sumbal|hajin|kupwara|handwara|trehgam|lolab|gurez|tangdhar/.test(target)) return getZoneById('bandipora_kupwara');
+      if (/anantnag|arwani|bijbehara|qazigund|dooru|mattan|shangus|kokernag|pahalgam|kulgam|yaripora|frisal|south kashmir/.test(target)) return getZoneById('anantnag_kulgam');
+      return null;
+    }
+    function formatTownLabel(t) {
+      return t === 'South Kashmir' ? 'South Kashmir (Anantnag / Kulgam belt)' : t;
+    }
+    function buildOptGroupTownsHtml() {
+      return ZONES.map(z =>
+        `<optgroup label="${esc(z.name)} — ${esc(z.feasibility)}">` +
+        z.towns.map(t => `<option value="${esc(t)}">${esc(formatTownLabel(t))}</option>`).join('') +
+        `</optgroup>`
+      ).join('');
+    }
+    function isRemoteTown(t) {
+      return /\*|seasonal/i.test(String(t || ''));
+    }
+
+    function normalizeLegacyItem(raw) {
+      const inferredZone = ZONES.some(z => z.id === raw.zone)
+        ? raw.zone
+        : (findZoneForTown(raw.area)?.id || 'anantnag_kulgam');
+      return {
+        ...raw,
+        category: CATEGORIES.includes(raw.category) ? raw.category : 'Books',
+        subcategory: raw.subcategory || '',
+        zone: inferredZone,
+        sharerName: raw.sharerName || raw.donorName || 'Collection Owner',
+        sharerPhone: raw.sharerPhone || raw.donorPhone || '',
+        status: raw.status === 'donated' ? 'handed_over' : (raw.status || 'available'),
+        approvalStatus: raw.approvalStatus || 'approved',
+        specifics: raw.specifics || { level: raw.level || '', subject: raw.subject || '', edition: '', author: raw.author || '' },
+        count: Math.max(1, parseInt(raw.count, 10) || 1)
+      };
+    }
+
+    function catIconSvg(cat, cls = 'w-5 h-5') {
+      const icons = {
+        Books: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+        Electronics: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="12" rx="2"/><path d="M2 20h20"/><path d="M12 16v4"/></svg>`,
+        Other: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>`
+      };
+      return icons[cat] || icons.Other;
+    }
+
+    function getSpecificsChips(item) {
+      const sp = item.specifics || {};
+      const chips = [];
+      if (item.category === 'Books') {
+        if (sp.level) chips.push(sp.level);
+        if (sp.edition && !String(item.title || '').includes(sp.edition)) chips.push(sp.edition);
+      } else if (item.category === 'Electronics') {
+        if (sp.workingStatus) chips.push(sp.workingStatus);
+        if (sp.brand) chips.push(sp.brand);
+      } else {
+        if (sp.sizeNote) chips.push(sp.sizeNote);
+      }
+      return chips.filter(Boolean).slice(0, 3);
+    }
+
+    function wrapText(text, maxChars = 18, maxLines = 3) {
+      const words = String(text || 'Item').replace(/—/g, '-').split(/\s+/);
+      const lines = [];
+      let cur = '';
+      for (const w of words) {
+        if ((cur + ' ' + w).trim().length <= maxChars) cur = (cur + ' ' + w).trim();
+        else { lines.push(cur); cur = w; if (lines.length === maxLines - 1) break; }
+      }
+      if (cur && lines.length < maxLines) lines.push(cur.slice(0, maxChars + 2));
+      return lines;
+    }
+
+    // ==================== BESPOKE CATEGORY SVG COVERS ====================
+    function generateItemCoverSvg(item) {
+      const key = `${item.id}|${item.category}|${item.title}|${item.count}|${JSON.stringify(item.specifics || {})}`;
+      if (svgCache.has(key)) return svgCache.get(key);
+      const meta = CAT_META[item.category] || CAT_META.Other;
+      const sp = item.specifics || {};
+      const lines = wrapText(item.title, 17, 3);
+      const titleSvg = lines.map((l, i) => `<text x="200" y="${158 + i * 24}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="18" fill="#FFFFFF">${esc(l)}</text>`).join('');
+      let motif = '';
+      let badgeText = `${item.count || 1} unit${(item.count || 1) > 1 ? 's' : ''}`;
+
+      if (item.category === 'Books') {
+        motif = `<rect x="0" y="0" width="22" height="300" fill="#000000" opacity="0.18"/>
+                 <rect x="34" y="20" width="332" height="260" rx="8" fill="none" stroke="#DCE5DC" stroke-width="1.5" opacity="0.5"/>`;
+        badgeText = sp.edition || (item.count > 1 ? `${item.count}-book set` : '1 book');
+      } else if (item.category === 'Electronics') {
+        motif = `<rect x="148" y="48" width="104" height="58" rx="6" fill="none" stroke="#E1ECEF" stroke-width="2" opacity="0.55"/>
+                 <line x1="138" y1="114" x2="262" y2="114" stroke="#E1ECEF" stroke-width="2.5" opacity="0.55"/>`;
+        badgeText = sp.workingStatus || 'Electronics';
+      } else {
+        motif = `<rect x="165" y="52" width="70" height="54" rx="8" fill="none" stroke="#ECEEE8" stroke-width="2" opacity="0.5"/>
+                 <line x1="165" y1="70" x2="235" y2="70" stroke="#ECEEE8" stroke-width="2" opacity="0.5"/>`;
+        badgeText = sp.sizeNote || 'Useful Item';
+      }
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+        <rect width="400" height="300" fill="${meta.color}"/>
+        ${motif}
+        <text x="200" y="38" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="11" letter-spacing="1.6" fill="#FFFFFF" opacity="0.82">${esc((item.category || 'ITEM').toUpperCase())}</text>
+        ${titleSvg}
+        <rect x="112" y="236" width="176" height="30" rx="15" fill="#FFFFFF" opacity="0.18"/>
+        <text x="200" y="256" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="11" fill="#FFFFFF">${esc(String(badgeText).slice(0, 24))}</text>
+      </svg>`;
+      const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      svgCache.set(key, url);
+      return url;
+    }
+
+    function getCover(item) { return item.photoDataUrl ? item.photoDataUrl : generateItemCoverSvg(item); }
+
+    // ==================== IMAGE COMPRESSION ====================
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('File read error'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image file'));
+          img.onload = () => {
+            const maxW = 480;
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+            resolve({ dataUrl, kb: Math.round((dataUrl.length * 0.75) / 1024) });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ==================== PERSISTENCE ====================
+    function setSyncBadge(isLive) {
+      state.live = isLive;
+      const b = document.getElementById('sync-badge');
+      const d = document.getElementById('sync-dot');
+      const l = document.getElementById('sync-label');
+      const bm = document.getElementById('sync-badge-mobile');
+      const dm = document.getElementById('sync-dot-m');
+      const lm = document.getElementById('sync-label-m');
+      const cls = isLive ? 'bg-sage text-primary border border-primary/15' : 'bg-amberBg text-amberText border border-amber-200/80';
+      b.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ' + cls;
+      d.className = 'w-1.5 h-1.5 rounded-full ' + (isLive ? 'bg-primary' : 'bg-amberText');
+      l.textContent = isLive ? 'Live Sync' : 'Local Demo';
+      bm.className = 'sm:hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0 ' + cls;
+      dm.className = 'w-1.5 h-1.5 rounded-full ' + (isLive ? 'bg-primary' : 'bg-amberText');
+      lm.textContent = isLive ? 'Live' : 'Demo';
+      document.getElementById('footer-sync-note').textContent = isLive ? 'Connected: Live Sync' : 'Running in Local Demo Mode (saved in browser)';
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(LS.items, JSON.stringify(state.items));
+        localStorage.setItem(LS.chats, JSON.stringify(state.chats));
+        localStorage.setItem(LS.messages, JSON.stringify(state.messagesByThread));
+        localStorage.setItem(LS.settings, JSON.stringify(state.settings));
+        if (state.user) localStorage.setItem(LS.user, JSON.stringify(state.user));
+        else localStorage.removeItem(LS.user);
+      } catch (e) { toast('Storage full — try a smaller photo', 'error'); }
+    }
+
+    function loadLocal() {
+      try {
+        let itemsRaw = JSON.parse(localStorage.getItem(LS.items) || 'null');
+        if (!Array.isArray(itemsRaw) || !itemsRaw.length) {
+          const legacy = JSON.parse(localStorage.getItem(LS.legacyBooks) || 'null');
+          if (Array.isArray(legacy) && legacy.length) itemsRaw = legacy.map(normalizeLegacyItem);
+          else itemsRaw = STARTER_ITEMS.map(x => ({ ...x }));
+        } else {
+          // Silently strip any legacy removed-category items cached in browser storage
+          itemsRaw = itemsRaw
+            .filter(x => x && CATEGORIES.includes(x.category))
+            .map(normalizeLegacyItem);
+          if (!itemsRaw.length) itemsRaw = STARTER_ITEMS.map(x => ({ ...x }));
+        }
+        state.items = itemsRaw;
+        state.chats = JSON.parse(localStorage.getItem(LS.chats) || '[]') || [];
+        state.messagesByThread = JSON.parse(localStorage.getItem(LS.messages) || '{}') || {};
+        state.user = JSON.parse(localStorage.getItem(LS.user) || 'null');
+        const s = JSON.parse(localStorage.getItem(LS.settings) || 'null');
+        if (s && typeof s === 'object') state.settings = { ...state.settings, ...s };
+        saveLocal();
+      } catch (e) {
+        state.items = STARTER_ITEMS.map(x => ({ ...x }));
+      }
+    }
+
+    window.addEventListener('storage', e => {
+      if (!state.live && [LS.items, LS.chats, LS.messages, LS.settings].includes(e.key)) {
+        loadLocal();
+        renderAll();
+      }
+    });
+
+    function itemsCol() { return collection(state.db, 'artifacts', state.appId, 'public', 'data', 'items'); }
+    function chatsCol() { return collection(state.db, 'artifacts', state.appId, 'public', 'data', 'chat_threads'); }
+    function msgsCol(tid) { return collection(state.db, 'artifacts', state.appId, 'public', 'data', 'chat_threads', tid, 'messages'); }
+    function setsDoc() { return doc(state.db, 'artifacts', state.appId, 'public', 'data', 'settings', 'main'); }
+
+    async function boot() {
+      populateTownSelects();
+      try { state.user = JSON.parse(localStorage.getItem(LS.user) || 'null'); } catch (e) {}
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) throw new Error('offline');
+        const app = initializeApp(JSON.parse(__firebase_config));
+        state.auth = getAuth(app);
+        state.db = getFirestore(app);
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(state.auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(state.auth);
+        }
+        const snap = await getDocs(itemsCol());
+        if (snap.empty) {
+          for (const item of STARTER_ITEMS) await setDoc(doc(itemsCol(), item.id), item);
+        }
+        setSyncBadge(true);
+        onSnapshot(itemsCol(), s => { state.items = s.docs.map(d => normalizeLegacyItem({ ...d.data(), id: d.id })); renderAll(); });
+        onSnapshot(chatsCol(), s => { state.chats = s.docs.map(d => ({ ...d.data(), id: d.id })); renderAll(); });
+        onSnapshot(setsDoc(), s => { if (s.exists()) state.settings = { ...state.settings, ...s.data() }; });
+      } catch (e) {
+        setSyncBadge(false);
+        loadLocal();
+        renderAll();
+      }
+    }
+
+    function populateTownSelects() {
+      const zoneOpts = ZONES.map(z => `<option value="${esc(z.id)}">${esc(z.name)} (${esc(z.feasibility)})</option>`).join('');
+      const groupedTowns = buildOptGroupTownsHtml();
+
+      document.getElementById('cat-zone').innerHTML = `<option value="all">All Kashmir Zones</option>` + ZONES.map(z => `<option value="${esc(z.id)}">${esc(z.name)}</option>`).join('');
+      document.getElementById('coord-zone-filter').innerHTML = `<option value="All">All Zones</option>` + ZONES.map(z => `<option value="${esc(z.id)}">${esc(z.name)}</option>`).join('');
+      document.getElementById('s-zone').innerHTML = zoneOpts;
+      document.getElementById('pm-area').innerHTML = groupedTowns;
+      document.getElementById('ed-area').innerHTML = groupedTowns;
+
+      populateExploreTownFilter();
+      populateShareTowns(state.shareZone);
+    }
+
+    function populateExploreTownFilter() {
+      const sel = document.getElementById('cat-area');
+      const prev = state.areaFilter;
+      if (state.zoneFilter === 'all') {
+        sel.innerHTML = `<option value="all">All Towns</option>` + buildOptGroupTownsHtml();
+      } else {
+        const z = getZoneById(state.zoneFilter);
+        sel.innerHTML = `<option value="all">All in ${esc(z.short)}</option>` +
+          z.towns.map(t => `<option value="${esc(t)}">${esc(formatTownLabel(t))}</option>`).join('');
+      }
+      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+      else { sel.value = 'all'; state.areaFilter = 'all'; }
+    }
+
+    function populateShareTowns(zoneId) {
+      const z = getZoneById(zoneId);
+      state.shareZone = z.id;
+      document.getElementById('s-zone').value = z.id;
+      document.getElementById('s-area').innerHTML = z.towns
+        .map(t => `<option value="${esc(t)}">${esc(formatTownLabel(t))}</option>`).join('');
+      updateShareZoneNote();
+    }
+
+    function updateShareZoneNote() {
+      const z = getZoneById(document.getElementById('s-zone').value);
+      const town = document.getElementById('s-area').value;
+      const remoteWarn = isRemoteTown(town)
+        ? ` <strong class="text-amberText">Remote/seasonal area:</strong> Consider meeting at the nearest main town hub or highway point (especially in winter).`
+        : '';
+      document.getElementById('s-zone-note').innerHTML =
+        `<strong class="text-primary">${esc(z.name)}</strong> · ${esc(z.feasibility)} — ${esc(z.hubNote)}${remoteWarn}`;
+    }
+
+    function updatePickupFeasibilityNotice() {
+      const noteEl = document.getElementById('pm-feasibility-note');
+      const item = state.items.find(x => x.id === document.getElementById('pm-item-id').value);
+      if (!item) { noteEl.classList.add('hidden'); return; }
+      const reqTown = document.getElementById('pm-area').value;
+      const reqZone = findZoneForTown(reqTown);
+      const itemZone = getZoneById(item.zone);
+      noteEl.classList.remove('hidden');
+
+      if (reqZone && reqZone.id === itemZone.id) {
+        const remote = isRemoteTown(reqTown) || isRemoteTown(item.area);
+        noteEl.className = 'mt-1.5 p-2 rounded-lg text-[11px] font-medium border ' +
+          (remote ? 'bg-amberBg/70 text-amberText border-amber-200' : 'bg-sage/60 text-primary border-primary/20');
+        noteEl.textContent = remote
+          ? `Same zone (${itemZone.name}). Remote/seasonal town selected — confirm a main town-hub spot in chat.`
+          : `Same pickup zone (${itemZone.name}) — feasible local handover.`;
+      } else {
+        noteEl.className = 'mt-1.5 p-2 rounded-lg text-[11px] font-medium border bg-amberBg text-amberText border-amber-300';
+        noteEl.textContent = `Cross-zone request: Item is in ${itemZone.name}, you selected ${reqZone ? reqZone.name : reqTown}. Only request if you can travel, meet at a highway hub, or have a local contact.`;
+      }
+    }
+    function subscribeThreadMessages(tid) {
+      if (state.chatUnsub) { state.chatUnsub(); state.chatUnsub = null; }
+      if (!state.live || !tid) return;
+      state.chatUnsub = onSnapshot(query(msgsCol(tid), orderBy('createdAt', 'asc')), s => {
+        state.messagesByThread[tid] = s.docs.map(d => ({ ...d.data(), id: d.id }));
+        renderActiveChat();
+      });
+    }
+
+    // ==================== STATUS & CHATS HELPERS ====================
+    function statusPill(status) {
+      const map = {
+        available: ['bg-sage text-primary border-primary/20', 'Available'],
+        reserved: ['bg-amberBg text-amberText border-amber-300', 'Reserved'],
+        owner_hold: ['bg-amberBg/70 text-amberText border-amber-200', 'Owner Hold'],
+        handed_over: ['bg-[#ECEEE8] text-muted border-borderLine', 'Handed Over'],
+        open: ['bg-amberBg text-amberText border-amber-300', 'Pickup Requested'],
+        confirmed: ['bg-sage text-primary border-primary/20', 'Confirmed'],
+        cancelled: ['bg-red-50 text-red-700 border-red-200', 'Cancelled']
+      };
+      const [cls, lbl] = map[status] || ['bg-surfaceMuted text-muted border-borderLine', status];
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${cls}">${esc(lbl)}</span>`;
+    }
+
+    function getAccessibleChats() {
+      if (state.coordUnlocked) return [...state.chats].sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+      const phone = cleanPhone(state.user?.phone || '');
+      const lq = String(state.lookupQuery || '').trim().toUpperCase();
+      return state.chats.filter(c => {
+        if (phone && (cleanPhone(c.requesterPhone) === phone || cleanPhone(c.sharerPhone) === phone)) return true;
+        if (lq && (String(c.chatCode || '').toUpperCase() === lq || cleanPhone(c.requesterPhone) === cleanPhone(lq) || cleanPhone(c.sharerPhone) === cleanPhone(lq))) return true;
+        return false;
+      }).sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+    }
+
+    // ==================== RENDERING ====================
+    function renderAll() {
+      renderStatsAndTiles();
+      renderZonesPanel();
+      renderExplore();
+      renderChats();
+      renderCoordinator();
+      document.getElementById('coord-bar').classList.toggle('hidden', !state.coordUnlocked);
+      document.getElementById('chat-coord-pill').classList.toggle('hidden', !state.coordUnlocked);
+    }
+
+    function renderZonesPanel() {
+      const pub = state.items.filter(isApproved);
+      const zoneGrid = document.getElementById('zone-grid');
+      const guideGrid = document.getElementById('guidelines-zones-grid');
+      const btnAll = document.getElementById('btn-zone-all');
+      btnAll.classList.toggle('hidden', state.zoneFilter === 'all');
+
+      zoneGrid.innerHTML = ZONES.map(z => {
+        const itemsInZone = pub.filter(i => i.zone === z.id);
+        const availCount = itemsInZone.filter(i => i.status === 'available').length;
+        const active = state.zoneFilter === z.id;
+        return `
+          <div class="p-3 rounded-xl border transition-all flex flex-col gap-2 ${active ? 'bg-surface border-primary ring-2 ring-primary/15' : 'bg-bg border-borderLine hover:border-primary/40'}">
+            <button type="button" data-zone-pick="${esc(z.id)}" class="text-left space-y-1 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-ink truncate">${esc(z.name)}</div>
+                  <div class="text-[11px] text-muted truncate">${esc(z.districts)}</div>
+                </div>
+                <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold border ${z.badgeCls}">${esc(availCount)} ready</span>
+              </div>
+              <div class="text-[10px] font-semibold text-primary/90">${esc(z.feasibility)}</div>
+            </button>
+            <div class="flex items-center justify-between gap-2 pt-1 border-t border-borderLine/70 text-[10px]">
+              <span class="text-muted truncate">${itemsInZone.length} total listing${itemsInZone.length === 1 ? '' : 's'}</span>
+              <button type="button" data-open-share-zone="${esc(z.id)}" class="font-bold text-primary hover:underline shrink-0">+ Share here</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      guideGrid.innerHTML = ZONES.map(z => `
+        <div class="bg-surface border border-borderLine rounded-2xl p-4 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold text-primary">${esc(z.name)}</div>
+              <div class="text-[11px] text-muted">${esc(z.districts)}</div>
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold border ${z.badgeCls}">${esc(z.feasibility)}</span>
+          </div>
+          <p class="text-xs text-ink/85 leading-relaxed">${esc(z.hubNote)}</p>
+          <div class="flex flex-wrap gap-1 pt-1">
+            ${z.towns.map(t => `<span class="px-1.5 py-0.5 rounded bg-bg border border-borderLine text-[10px] text-muted">${esc(t === 'South Kashmir' ? 'Anantnag / Kulgam belt' : t)}</span>`).join('')}
+          </div>
+        </div>`).join('');
+    }
+
+    function renderStatsAndTiles() {
+      const pub = state.items.filter(isApproved);
+      const availItems = pub.filter(i => i.status === 'available');
+      const availUnits = availItems.reduce((s, i) => s + (parseInt(i.count, 10) || 1), 0);
+      const totalUnits = pub.reduce((s, i) => s + (parseInt(i.count, 10) || 1), 0);
+      const reusedUnits = pub.filter(i => i.status === 'handed_over').reduce((s, i) => s + (parseInt(i.count, 10) || 1), 0);
+      const reservedCount = pub.filter(i => i.status === 'reserved').length;
+      const activeCats = new Set(pub.map(i => i.category)).size;
+
+      document.getElementById('stat-avail-units').textContent = availUnits;
+      document.getElementById('stat-avail-sets').textContent = `${availItems.length} listings ready`;
+      document.getElementById('stat-reused').textContent = reusedUnits;
+      document.getElementById('stat-reserved').textContent = reservedCount;
+      document.getElementById('stat-active-cats').textContent = `${activeCats} / 3`;
+      document.getElementById('stat-total-units').textContent = `${totalUnits} total units cataloged`;
+
+      const activeChats = getAccessibleChats().filter(c => ['open', 'confirmed'].includes(c.status)).length;
+      const cb = document.getElementById('chats-nav-badge');
+      cb.textContent = activeChats;
+      cb.classList.toggle('hidden', activeChats === 0);
+
+      const pend = state.items.filter(i => i.approvalStatus === 'pending').length;
+      const cnb = document.getElementById('coord-nav-badge');
+      cnb.textContent = pend;
+      cnb.classList.toggle('hidden', pend === 0);
+      document.getElementById('ct-app-n').textContent = pend;
+      document.getElementById('ct-pick-n').textContent = state.chats.length;
+
+      // Category launch tiles
+      document.getElementById('category-tiles').innerHTML = CATEGORIES.map(cat => {
+        const meta = CAT_META[cat];
+        const count = pub.filter(i => i.category === cat).length;
+        const active = state.catFilter === cat;
+        return `
+          <div class="p-3 rounded-xl border transition-all flex items-center justify-between gap-2 ${active ? 'bg-surface border-primary ring-2 ring-primary/15' : 'bg-bg border-borderLine hover:border-primary/40'}">
+            <button type="button" data-chip="${esc(cat)}" class="flex items-center gap-2.5 text-left min-w-0 flex-1">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style="background:${meta.bg};color:${meta.color}">${catIconSvg(cat, 'w-5 h-5')}</div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-ink truncate">${esc(cat)}</div>
+                <div class="text-[11px] text-muted">${count} listing${count === 1 ? '' : 's'}</div>
+              </div>
+            </button>
+            ${count === 0 ? `<button type="button" data-open-share="${esc(cat)}" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-surface border border-borderLine text-primary hover:bg-sage shrink-0">+ Share</button>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    function renderExplore() {
+      const pub = state.items.filter(isApproved);
+      const chips = ['All', ...CATEGORIES];
+      document.getElementById('cat-chips').innerHTML = chips.map(c => {
+        const n = c === 'All' ? pub.length : pub.filter(i => i.category === c).length;
+        const active = state.catFilter === c;
+        return `<button type="button" data-chip="${esc(c)}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${active ? 'bg-primary text-white border-primary' : 'bg-bg text-ink border-borderLine hover:bg-surfaceMuted'}">${esc(c)} <span class="opacity-75">(${n})</span></button>`;
+      }).join('');
+
+      const q = norm(state.search);
+      let list = pub.filter(i => {
+        if (state.catFilter !== 'All' && i.category !== state.catFilter) return false;
+        if (state.zoneFilter !== 'all' && i.zone !== state.zoneFilter) return false;
+        if (state.statusFilter !== 'all' && i.status !== state.statusFilter) return false;
+        if (state.condFilter !== 'all' && i.condition !== state.condFilter) return false;
+        if (state.areaFilter !== 'all' && String(i.area || '') !== state.areaFilter) return false;
+        if (q) {
+          const z = getZoneById(i.zone);
+          const hay = norm([i.code, i.title, i.category, i.subcategory, z.name, z.districts, i.area, i.locality, i.note, i.condition, ...Object.values(i.specifics || {})].join(' '));
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sortBy === 'title') list.sort((a, b) => a.title.localeCompare(b.title));
+      else if (state.sortBy === 'category') list.sort((a, b) => a.category.localeCompare(b.category) || a.title.localeCompare(b.title));
+      else if (state.sortBy === 'count') list.sort((a, b) => (b.count || 1) - (a.count || 1));
+      else list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      document.getElementById('cat-count').textContent = `${list.length} item${list.length === 1 ? '' : 's'} shown`;
+      const grid = document.getElementById('items-grid');
+      const wrap = document.getElementById('items-table-wrap');
+      const empty = document.getElementById('items-empty');
+
+      if (!list.length) {
+        grid.classList.add('hidden'); wrap.classList.add('hidden'); empty.classList.remove('hidden');
+        const isZoneEmpty = state.zoneFilter !== 'all' && !q && state.catFilter === 'All' && state.statusFilter === 'all' && state.condFilter === 'all' && state.areaFilter === 'all';
+        const isCatEmpty = state.catFilter !== 'All' && !q && state.zoneFilter === 'all' && state.statusFilter === 'all' && state.condFilter === 'all' && state.areaFilter === 'all';
+        if (isZoneEmpty) {
+          const z = getZoneById(state.zoneFilter);
+          empty.innerHTML = `
+            <div class="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center bg-sage text-primary font-bold text-lg">📍</div>
+            <h3 class="font-editorial text-xl font-bold text-primary">No items shared in ${esc(z.name)} yet</h3>
+            <p class="text-sm text-muted max-w-md mx-auto">${esc(z.hubNote)} Be the first neighbor to kick off sharing in this zone!</p>
+            <div class="flex flex-wrap justify-center gap-2 pt-1">
+              <button type="button" data-open-share-zone="${esc(z.id)}" class="px-5 py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs sm:text-sm font-semibold shadow-sm">+ Share First Item in ${esc(z.short)}</button>
+              <button type="button" id="btn-reset-filters" class="px-4 py-2.5 rounded-xl border border-borderLine text-ink text-xs sm:text-sm font-semibold hover:bg-surfaceMuted">Show All Kashmir</button>
+            </div>`;
+        } else if (isCatEmpty) {
+          const meta = CAT_META[state.catFilter] || CAT_META.Other;
+          const emptyHint = state.catFilter === 'Electronics'
+            ? 'Share spare calculators, study lamps, chargers, cables, tablets, or working small gadgets across Kashmir.'
+            : state.catFilter === 'Other'
+              ? 'Share backpacks, stationery, kitchenware, baby gear, tools, or other useful household items across Kashmir.'
+              : `Be the first neighbor in Kashmir to share clean, usable ${state.catFilter.toLowerCase()} — saving money and keeping useful items in circulation.`;
+          empty.innerHTML = `
+            <div class="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center" style="background:${meta.bg};color:${meta.color}">${catIconSvg(state.catFilter, 'w-7 h-7')}</div>
+            <h3 class="font-editorial text-xl font-bold text-primary">No ${esc(state.catFilter)} shared yet</h3>
+            <p class="text-sm text-muted max-w-md mx-auto">${esc(emptyHint)}</p>
+            <button type="button" data-open-share="${esc(state.catFilter)}" class="mt-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs sm:text-sm font-semibold shadow-sm">+ Share the First Item in ${esc(state.catFilter)}</button>`;
+        } else {
+          empty.innerHTML = `
+            <div class="text-base font-bold text-ink">No matching items found</div>
+            <p class="text-xs text-muted">Try adjusting your zone, town, or search filters.</p>
+            <button type="button" id="btn-reset-filters" class="mt-2 px-4 py-2 rounded-xl bg-primary text-white text-xs font-semibold">Reset Filters</button>`;
+        }
+        return;
+      }
+
+      empty.classList.add('hidden');
+      const canOpenChat = item => item.status === 'reserved' && (state.coordUnlocked || getAccessibleChats().some(c => c.id === item.activeChatId));
+
+      if (state.view === 'cards') {
+        grid.classList.remove('hidden'); wrap.classList.add('hidden');
+        grid.innerHTML = list.map(i => {
+          const meta = CAT_META[i.category] || CAT_META.Other;
+          const spChips = getSpecificsChips(i);
+          return `
+            <article class="bg-surface border border-borderLine rounded-2xl overflow-hidden flex flex-col hover:border-primary/40 transition-colors">
+              <button type="button" data-detail="${esc(i.id)}" class="relative aspect-[4/3] w-full bg-surfaceMuted p-2.5 flex items-center justify-center overflow-hidden group">
+                <img src="${esc(getCover(i))}" alt="${esc(i.title)}" class="w-full h-full object-cover rounded-lg item-cover-frame group-hover:scale-[1.02] transition-transform" />
+                <div class="absolute top-2.5 left-2.5">${statusPill(i.status)}</div>
+                <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/70 text-white">${i.count > 1 ? `${i.count} units` : '1 unit'}</span>
+              </button>
+              <div class="p-3.5 flex flex-col flex-1 gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${meta.pill}">${esc(i.category)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-bg border border-borderLine text-muted">${esc(i.condition)}</span>
+                </div>
+                <button type="button" data-detail="${esc(i.id)}" class="text-left">
+                  <h3 class="text-sm font-bold text-ink leading-snug line-clamp-2 hover:text-primary">${esc(i.title)}</h3>
+                </button>
+                ${spChips.length ? `<div class="flex flex-wrap gap-1">${spChips.map(c => `<span class="px-1.5 py-0.5 rounded bg-surfaceMuted text-[10px] font-medium text-ink/85">${esc(c)}</span>`).join('')}</div>` : ''}
+                <div class="text-[11px] text-muted truncate">${esc(getZoneById(i.zone).short)} · ${esc(i.area || 'Kashmir')}</div>
+                <div class="mt-auto pt-2.5 border-t border-borderLine/70 flex items-center gap-2">
+                  ${i.status === 'available'
+                    ? `<button type="button" data-req="${esc(i.id)}" class="flex-1 py-2 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs font-semibold transition-colors">Request Pickup</button>`
+                    : canOpenChat(i)
+                      ? `<button type="button" data-open-chat="${esc(i.activeChatId)}" class="flex-1 py-2 rounded-xl bg-sage hover:bg-[#cddbcc] text-primary text-xs font-bold border border-primary/20">Open Chat</button>`
+                      : `<button type="button" data-detail="${esc(i.id)}" class="flex-1 py-2 rounded-xl bg-surfaceMuted text-muted text-xs font-semibold">View Details</button>`}
+                </div>
+              </div>
+            </article>`;
+        }).join('');
+      } else {
+        grid.classList.add('hidden'); wrap.classList.remove('hidden');
+        document.getElementById('items-table-body').innerHTML = list.map(i => {
+          const meta = CAT_META[i.category] || CAT_META.Other;
+          return `
+            <tr class="hover:bg-bg/60">
+              <td class="px-3 py-2"><img src="${esc(getCover(i))}" class="w-12 h-9 object-cover rounded border border-borderLine" alt="" /></td>
+              <td class="px-3 py-2 min-w-[200px]">
+                <button type="button" data-detail="${esc(i.id)}" class="text-left font-semibold text-ink hover:text-primary">${esc(i.title)}</button>
+                <div class="text-[11px] text-muted">${esc(getSpecificsChips(i).join(' · ') || i.subcategory || '')}</div>
+              </td>
+              <td class="px-3 py-2 hidden md:table-cell"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${meta.pill}">${esc(i.category)}</span></td>
+              <td class="px-3 py-2 text-xs hidden sm:table-cell">${esc(i.count || 1)}</td>
+              <td class="px-3 py-2 text-xs text-muted hidden lg:table-cell">${esc(i.condition)}</td>
+              <td class="px-3 py-2 text-xs text-muted hidden lg:table-cell"><div>${esc(getZoneById(i.zone).short)}</div><div class="text-[10px] opacity-80">${esc(i.area)}</div></td>
+              <td class="px-3 py-2 whitespace-nowrap">${statusPill(i.status)}</td>
+              <td class="px-3 py-2 text-right whitespace-nowrap">
+                ${i.status === 'available'
+                  ? `<button type="button" data-req="${esc(i.id)}" class="px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold">Request</button>`
+                  : canOpenChat(i)
+                    ? `<button type="button" data-open-chat="${esc(i.activeChatId)}" class="px-3 py-1.5 rounded-lg bg-sage text-primary text-xs font-bold">Chat</button>`
+                    : `<button type="button" data-detail="${esc(i.id)}" class="px-3 py-1.5 rounded-lg bg-surfaceMuted text-muted text-xs font-semibold">Details</button>`}
+              </td>
+            </tr>`;
+        }).join('');
+      }
+    }
+
+    // ==================== CHATS ====================
+    function renderChats() {
+      const threads = getAccessibleChats();
+      const userBar = document.getElementById('chat-user-bar');
+      if (state.user?.phone) {
+        userBar.classList.remove('hidden'); userBar.classList.add('flex');
+        document.getElementById('chat-user-label').textContent = `${state.user.name || 'User'} · ${state.user.phone}`;
+      } else userBar.classList.add('hidden');
+
+      const listEl = document.getElementById('chat-thread-list');
+      if (!threads.length) {
+        listEl.innerHTML = `<div class="p-6 text-center text-xs text-muted space-y-2">
+          <div>No connected pickup chats yet.</div>
+          <div class="text-[11px]">Request pickup on any available item or click <strong>Find Chat</strong> with your phone or GT-XXXX code.</div>
+        </div>`;
+      } else {
+        listEl.innerHTML = threads.map(t => {
+          const active = t.id === state.activeChatId;
+          return `
+            <button type="button" data-select-chat="${esc(t.id)}" class="w-full text-left p-3.5 flex items-start gap-2.5 transition-colors ${active ? 'bg-sage/70' : 'hover:bg-surfaceMuted/60'}">
+              <img src="${esc(t.itemCover || generateItemCoverSvg({ id: t.itemId, title: t.itemTitle, category: t.itemCategory }))}" alt="" class="w-11 h-11 object-cover rounded-lg border border-borderLine shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] font-bold text-primary">${esc(t.chatCode)} · ${esc(t.itemCategory || 'Item')}</span>
+                  <span class="text-[10px] text-muted">${formatTime(t.updatedAt || t.createdAt)}</span>
+                </div>
+                <div class="text-xs font-bold text-ink truncate mt-0.5">${esc(t.itemTitle)}</div>
+                <div class="text-[11px] text-muted truncate">${esc(t.requesterName)} ↔ ${state.coordUnlocked ? esc(t.sharerName) : 'Community Sharer'}</div>
+                <div class="mt-1 flex items-center justify-between gap-1">
+                  <span class="text-[11px] text-ink/80 truncate">${esc(t.lastMessage || 'Pickup requested')}</span>
+                  ${statusPill(t.status)}
+                </div>
+              </div>
+            </button>`;
+        }).join('');
+      }
+      renderActiveChat();
+    }
+
+    function renderActiveChat() {
+      const thread = state.chats.find(t => t.id === state.activeChatId);
+      const noSel = document.getElementById('chat-no-selection');
+      const view = document.getElementById('chat-active-view');
+      const inbox = document.getElementById('chat-inbox-pane');
+      const mainPane = document.getElementById('chat-main-pane');
+
+      if (!thread) {
+        noSel.classList.remove('hidden'); view.classList.add('hidden');
+        if (window.innerWidth < 768) { inbox.classList.remove('hidden'); mainPane.classList.add('hidden'); }
+        return;
+      }
+
+      noSel.classList.add('hidden'); view.classList.remove('hidden');
+      if (window.innerWidth < 768) { inbox.classList.add('hidden'); mainPane.classList.remove('hidden'); mainPane.classList.add('flex'); }
+
+      document.getElementById('ch-cover').src = thread.itemCover || generateItemCoverSvg({ id: thread.itemId, title: thread.itemTitle, category: thread.itemCategory });
+      document.getElementById('ch-code').textContent = thread.chatCode;
+      document.getElementById('ch-title').textContent = thread.itemTitle;
+      document.getElementById('ch-status').innerHTML = statusPill(thread.status);
+
+      const rt = document.getElementById('btn-role-toggle');
+      rt.classList.toggle('hidden', state.live);
+      document.getElementById('ch-role-label').textContent = state.chatRole === 'sharer' ? 'Sharer' : 'Requester';
+
+      const contactLinks = (phone) => {
+        const clean = cleanPhone(phone);
+        if (!clean) return `<span class="text-[10px] text-muted italic">Chat here</span>`;
+        return `<div class="flex items-center gap-1 shrink-0">
+          <a href="tel:+91${esc(clean)}" class="px-2 py-1 rounded-lg bg-sage text-primary text-[10px] font-bold hover:bg-[#cddbcc]">Call</a>
+          <a href="https://wa.me/91${esc(clean)}?text=${encodeURIComponent(`Assalam-u-Alaikum! About "${thread.itemTitle}" (${thread.chatCode}) on GROWING TOGETHER Kashmir.`)}" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg bg-primary text-white text-[10px] font-bold hover:bg-primaryLight">WhatsApp</a>
+        </div>`;
+      };
+
+      const itemZone = getZoneById(thread.itemZone || findZoneForTown(thread.itemArea)?.id || 'anantnag_kulgam');
+      const reqZone = thread.requesterZone ? getZoneById(thread.requesterZone) : findZoneForTown(thread.requesterArea);
+      const isCrossZone = reqZone && reqZone.id !== itemZone.id;
+      document.getElementById('ch-zone-hint').innerHTML = isCrossZone
+        ? `<strong class="text-amberText">Cross-zone (${esc(reqZone.short)} ↔ ${esc(itemZone.short)}):</strong> Confirm a highway/town hub handover before travelling.`
+        : `Same zone (${esc(itemZone.name)}) — meet at a daytime public spot &amp; check items together.`;
+
+      document.getElementById('ch-contact-requester').innerHTML = `
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold text-primary uppercase">Requester</div>
+          <div class="font-bold text-ink truncate">${esc(thread.requesterName)}</div>
+          <div class="text-[11px] text-muted">${esc(thread.requesterPhone)} · ${esc(thread.requesterArea || 'Kashmir')}</div>
+        </div>${contactLinks(thread.requesterPhone)}`;
+
+      const sharerPh = thread.sharerPhone || state.settings.coordinatorPhone || '';
+      const canSeeSharerPhone = state.coordUnlocked || state.chatRole === 'sharer' || !!thread.sharerPhoneShared;
+      document.getElementById('ch-contact-sharer').innerHTML = `
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold text-primary uppercase">Sharer</div>
+          <div class="font-bold text-ink truncate">${state.coordUnlocked ? esc(thread.sharerName) : 'Community Sharer'}</div>
+          <div class="text-[11px] text-muted">${canSeeSharerPhone && sharerPh ? esc(sharerPh) : 'Name &amp; phone kept private — chat right here!'}</div>
+          ${state.chatRole === 'sharer' && sharerPh ? `
+            <label class="mt-1 inline-flex items-center gap-1.5 text-[10px] font-semibold text-primary cursor-pointer">
+              <input id="ch-share-phone-toggle" type="checkbox" ${thread.sharerPhoneShared ? 'checked' : ''} class="rounded border-borderLine" />
+              <span>Share my phone number for this pickup (name stays hidden)</span>
+            </label>` : ''}
+        </div>${canSeeSharerPhone && sharerPh ? contactLinks(sharerPh) : (state.settings.coordinatorPhone ? contactLinks(state.settings.coordinatorPhone) : `<span class="text-[10px] text-muted italic">Private</span>`)}`;
+
+      const actionsEl = document.getElementById('ch-action-btns');
+      if (thread.status === 'open') {
+        actionsEl.innerHTML = `
+          <button type="button" data-ch-act="confirm" class="px-2.5 py-1 rounded-lg bg-sage text-primary font-bold border border-primary/20">Confirm Pickup</button>
+          <button type="button" data-ch-act="handover" class="px-2.5 py-1 rounded-lg bg-primary text-white font-bold">Mark Handed Over</button>
+          <button type="button" data-ch-act="cancel" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 font-bold">Cancel &amp; Re-list</button>`;
+      } else if (thread.status === 'confirmed') {
+        actionsEl.innerHTML = `
+          <button type="button" data-ch-act="handover" class="px-2.5 py-1 rounded-lg bg-primary text-white font-bold">Mark Handed Over</button>
+          <button type="button" data-ch-act="cancel" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 font-bold">Cancel &amp; Re-list</button>`;
+      } else actionsEl.innerHTML = '';
+
+      const msgs = state.messagesByThread[thread.id] || [];
+      const feed = document.getElementById('ch-messages');
+      feed.innerHTML = msgs.map(m => {
+        if (m.senderRole === 'system') {
+          return `<div class="flex justify-center"><span class="px-3 py-1 rounded-full bg-surfaceMuted text-muted text-[11px] text-center max-w-[90%]">${esc(m.text)}</span></div>`;
+        }
+        const mine = m.senderRole === state.chatRole;
+        const displayName = (m.senderRole === 'sharer' && !state.coordUnlocked) ? 'Community Sharer' : m.senderName;
+        return `<div class="flex ${mine ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[82%] rounded-2xl px-3.5 py-2.5 text-sm shadow-sm ${mine ? 'bg-primary text-white rounded-br-sm' : 'bg-surface border border-borderLine text-ink rounded-bl-sm'}">
+            <div class="flex items-center gap-2 text-[10px] mb-0.5 ${mine ? 'text-emerald-200' : 'text-muted'}">
+              <span class="font-bold">${esc(displayName)}</span>
+              <span class="uppercase">${esc(m.senderRole)}</span>
+              <span>${formatTime(m.createdAt)}</span>
+            </div>
+            <div class="leading-snug">${esc(m.text)}</div>
+          </div>
+        </div>`;
+      }).join('');
+      feed.scrollTop = feed.scrollHeight;
+
+      document.getElementById('ch-quick-replies').innerHTML = QUICK_REPLIES.map(q =>
+        `<button type="button" data-quick="${esc(q)}" class="shrink-0 px-2.5 py-1 rounded-full bg-bg border border-borderLine text-[11px] font-medium text-ink hover:bg-surfaceMuted">${esc(q)}</button>`
+      ).join('');
+    }
+
+    // ==================== COORDINATOR ====================
+    function renderCoordinator() {
+      if (!state.coordUnlocked) return;
+      document.getElementById('cfg-coord-name').value = state.settings.coordinatorName || '';
+      document.getElementById('cfg-coord-phone').value = state.settings.coordinatorPhone || '';
+
+      // Approvals
+      const pending = state.items.filter(i => i.approvalStatus === 'pending');
+      document.getElementById('cpanel-approvals').innerHTML = pending.length ? pending.map(i => `
+        <div class="bg-surface border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row gap-4">
+          <img src="${esc(getCover(i))}" class="w-28 h-24 object-cover rounded-lg border border-borderLine shrink-0" alt="" />
+          <div class="flex-1 space-y-1.5 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${(CAT_META[i.category]||CAT_META.Other).pill}">${esc(i.category)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${getZoneById(i.zone).badgeCls}">${esc(getZoneById(i.zone).name)}</span>
+              <strong class="text-base text-ink">${esc(i.title)}</strong>
+            </div>
+            <div class="text-muted">${esc(i.subcategory || '')} · ${esc(i.count || 1)} unit(s) · ${esc(i.condition)} · ${esc(i.area)} ${i.locality ? `(${esc(i.locality)})` : ''}</div>
+            ${getSpecificsChips(i).length ? `<div class="text-ink">${esc(getSpecificsChips(i).join(' · '))}</div>` : ''}
+            ${i.note ? `<div class="text-muted italic">"${esc(i.note)}"</div>` : ''}
+            <div class="bg-surfaceMuted rounded-lg px-3 py-1.5"><strong>Sharer:</strong> ${esc(i.sharerName)} · <strong>Phone:</strong> ${esc(i.sharerPhone)}</div>
+            <div class="flex flex-wrap gap-2 pt-1.5">
+              <button type="button" data-approve="${esc(i.id)}" class="px-3.5 py-1.5 rounded-lg bg-primary text-white font-semibold">Approve &amp; Publish</button>
+              <button type="button" data-edit-item="${esc(i.id)}" class="px-3.5 py-1.5 rounded-lg bg-surfaceMuted text-ink font-semibold">Edit Details</button>
+              <button type="button" data-reject="${esc(i.id)}" class="px-3.5 py-1.5 rounded-lg bg-red-50 text-red-700 font-semibold">Decline / Delete</button>
+            </div>
+          </div>
+        </div>`).join('') : `<div class="bg-surface border border-borderLine rounded-2xl p-8 text-center text-xs text-muted">No pending submissions waiting for approval.</div>`;
+
+      // Pickups & Chats
+      document.getElementById('coord-pickups-list').innerHTML = state.chats.length ? state.chats.map(t => `
+        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div class="space-y-0.5">
+            <div class="flex flex-wrap items-center gap-2"><span class="font-bold text-primary">${esc(t.chatCode)}</span> ${statusPill(t.status)} <strong class="text-ink">${esc(t.itemTitle)}</strong></div>
+            <div class="text-muted"><strong>Requester:</strong> ${esc(t.requesterName)} (${esc(t.requesterPhone)}) · ${esc(t.requesterArea)}</div>
+            <div class="text-muted"><strong>Sharer:</strong> ${esc(t.sharerName)} ${t.sharerPhone ? `(${esc(t.sharerPhone)})` : ''}</div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 shrink-0">
+            <button type="button" data-open-chat="${esc(t.id)}" class="px-3 py-1.5 rounded-lg bg-sage text-primary font-bold">Open Chat</button>
+            ${['open', 'confirmed'].includes(t.status) ? `
+              <button type="button" data-coord-handover="${esc(t.id)}" class="px-3 py-1.5 rounded-lg bg-primary text-white font-bold">Mark Handed Over</button>
+              <button type="button" data-coord-release="${esc(t.id)}" class="px-3 py-1.5 rounded-lg border border-borderLine text-ink font-semibold">Re-list</button>` : ''}
+          </div>
+        </div>`).join('') : `<div class="p-8 text-center text-xs text-muted">No pickup requests or active chats yet.</div>`;
+
+      // Catalog & Photos
+      const pub = state.items.filter(isApproved);
+      const real = pub.filter(i => i.hasRealPhoto && i.photoDataUrl).length;
+      const pct = pub.length ? Math.round((real / pub.length) * 100) : 0;
+      const filtered = pub.filter(i =>
+        (state.coordCatFilter === 'All' || i.category === state.coordCatFilter) &&
+        (state.coordZoneFilter === 'All' || i.zone === state.coordZoneFilter)
+      );
+      document.getElementById('coord-items-tbody').innerHTML = filtered.map(i => `
+        <tr>
+          <td class="px-3 py-2"><img src="${esc(getCover(i))}" class="w-12 h-9 object-cover rounded border border-borderLine" alt="" /></td>
+          <td class="px-3 py-2"><div class="font-semibold text-ink">${esc(i.title)}</div><div class="text-[11px] text-muted">${esc(getZoneById(i.zone).short)} · ${i.hasRealPhoto ? 'Real photo uploaded' : 'Illustrated SVG cover'}</div></td>
+          <td class="px-3 py-2 hidden sm:table-cell">${esc(i.category)}</td>
+          <td class="px-3 py-2">
+            <select data-cstatus="${esc(i.id)}" class="px-2 py-1 rounded border border-borderLine bg-white text-xs">
+              ${[['available','Available'],['owner_hold','Owner Hold'],['reserved','Reserved'],['handed_over','Handed Over']].map(([k,l]) => `<option value="${k}" ${i.status===k?'selected':''}>${l}</option>`).join('')}
+            </select>
+          </td>
+          <td class="px-3 py-2 text-right whitespace-nowrap space-x-1">
+            <button type="button" data-upload-cover="${esc(i.id)}" class="px-2.5 py-1 rounded-lg bg-sage text-primary font-semibold">Photo</button>
+            <button type="button" data-edit-item="${esc(i.id)}" class="px-2.5 py-1 rounded-lg bg-surfaceMuted text-ink font-semibold">Edit</button>
+            <button type="button" data-del-item="${esc(i.id)}" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 font-semibold">Delete</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    // ==================== SHARE MODAL DYNAMIC FIELDS ====================
+    function openShareModal(preCat = 'Books', preZone = null) {
+      state.shareCategory = CATEGORIES.includes(preCat) ? preCat : 'Books';
+      state.shareZone = ZONES.some(z => z.id === preZone)
+        ? preZone
+        : (state.zoneFilter !== 'all' ? state.zoneFilter : 'srinagar_hub');
+      document.getElementById('share-form-wrap').classList.remove('hidden');
+      document.getElementById('share-done').classList.add('hidden');
+      document.getElementById('s-photo-err').classList.add('hidden');
+      document.getElementById('s-phone-err').classList.add('hidden');
+      populateShareTowns(state.shareZone);
+      renderShareCategoryControls();
+      openModal('share-modal');
+    }
+
+    function renderShareCategoryControls() {
+      const cat = state.shareCategory;
+      document.getElementById('s-cat-pills').innerHTML = CATEGORIES.map(c => {
+        const active = c === cat;
+        return `<button type="button" data-scat="${esc(c)}" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${active ? 'bg-primary text-white border-primary' : 'bg-bg text-ink border-borderLine hover:bg-surfaceMuted'}">${esc(c)}</button>`;
+      }).join('');
+
+      document.getElementById('s-subcat').innerHTML = (SUBCATEGORIES[cat] || []).map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+
+      const dyn = document.getElementById('s-dynamic-fields');
+      if (cat === 'Books') {
+        dyn.innerHTML = `<div class="text-[11px] font-bold text-primary uppercase">Book Details (optional)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="sp-level" type="text" placeholder="Class / Stream / Exam (e.g., Class 12 / NEET)" class="px-3 py-2 text-xs bg-surface border border-borderLine rounded-lg" />
+            <input id="sp-edition" type="text" placeholder="Edition Year / Author" class="px-3 py-2 text-xs bg-surface border border-borderLine rounded-lg" />
+          </div>`;
+      } else if (cat === 'Electronics') {
+        dyn.innerHTML = `<div class="text-[11px] font-bold text-catElectronics uppercase">Electronics Details (optional)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <select id="sp-work" class="px-3 py-2 text-xs bg-surface border border-borderLine rounded-lg"><option>Fully Working</option><option>Minor Issue</option><option>For Parts / Easy Repair</option></select>
+            <input id="sp-brand" type="text" placeholder="Brand / Model" class="px-3 py-2 text-xs bg-surface border border-borderLine rounded-lg" />
+            <input id="sp-acc" type="text" placeholder="Included (e.g., charger)" class="px-3 py-2 text-xs bg-surface border border-borderLine rounded-lg" />
+          </div>`;
+      } else {
+        dyn.innerHTML = `<div class="text-[11px] font-bold text-catOther uppercase">Additional Details (optional)</div>
+          <input id="sp-sizenote" type="text" placeholder="Approx size / use note (e.g., Medium backpack, fits laptop)" class="w-full px-3 py-2 text-xs bg-surface border border-borderLine rounded-lg" />`;
+      }
+      checkShareDuplicate();
+    }
+
+    function checkShareDuplicate() {
+      const q = norm(document.getElementById('s-title').value);
+      const banner = document.getElementById('s-dup-banner');
+      if (q.length < 4) { banner.classList.add('hidden'); return; }
+      const hits = state.items.filter(i => isApproved(i) && i.category === state.shareCategory)
+        .filter(i => norm(i.title).includes(q) || q.includes(norm(i.title).slice(0, 12))).slice(0, 2);
+      if (hits.length) {
+        document.getElementById('s-dup-list').textContent = hits.map(h => h.title).join(' · ');
+        banner.classList.remove('hidden');
+      } else banner.classList.add('hidden');
+    }
+
+    // ==================== NAVIGATION & EXPORTS ====================
+    function switchTab(tab) {
+      if (tab === 'coordinator' && !state.coordUnlocked) { openModal('pin-modal'); return; }
+      state.tab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        const active = b.dataset.tab === tab || (tab === 'coordinator' && b.id === 'btn-coord-nav');
+        b.classList.toggle('border-primary', active);
+        b.classList.toggle('text-primary', active);
+        b.classList.toggle('font-semibold', active);
+        b.classList.toggle('border-transparent', !active);
+        b.classList.toggle('text-muted', !active);
+      });
+      if (tab === 'chats') renderChats();
+      if (tab === 'coordinator') renderCoordinator();
+    }
+
+    function openChatById(tid) {
+      state.activeChatId = tid;
+      state.chatRole = state.coordUnlocked ? 'sharer' : 'requester';
+      subscribeThreadMessages(tid);
+      switchTab('chats');
+      renderActiveChat();
+    }
+
+    function buildWhatsAppList() {
+      const avail = state.items.filter(i => isApproved(i) && i.status === 'available');
+      const lines = ['Free Community Sharing — Kashmir | Growing Together', 'Saving money & reducing waste through local zone handovers.', ''];
+      ZONES.forEach(z => {
+        const grp = avail.filter(i => i.zone === z.id);
+        if (!grp.length) return;
+        lines.push(`*${z.name.toUpperCase()} (${grp.length}) — ${z.feasibility}*`);
+        grp.forEach((i, idx) => lines.push(`${idx + 1}. [${i.category}] ${i.title} (${i.count > 1 ? i.count + ' units' : '1 unit'}) — ${i.area}`));
+        lines.push('');
+      });
+      lines.push('Open GROWING TOGETHER to request pickup & connect directly in chat.');
+      return lines.join('\n');
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    document.addEventListener('click', async e => {
+      if (e.target.hasAttribute('data-backdrop')) { e.target.classList.add('hidden'); e.target.classList.remove('flex'); return; }
+      const cls = e.target.closest('[data-close]'); if (cls) { closeModal(cls.dataset.close); return; }
+      const nav = e.target.closest('[data-nav]'); if (nav) { switchTab(nav.dataset.nav); return; }
+      const tab = e.target.closest('.nav-tab[data-tab]'); if (tab) { switchTab(tab.dataset.tab); return; }
+      const openShZ = e.target.closest('[data-open-share-zone]'); if (openShZ) { openShareModal(state.catFilter !== 'All' ? state.catFilter : 'Books', openShZ.dataset.openShareZone); return; }
+      const openSh = e.target.closest('[data-open-share]'); if (openSh) { openShareModal(openSh.dataset.openShare || (state.catFilter !== 'All' ? state.catFilter : 'Books')); return; }
+      const zp = e.target.closest('[data-zone-pick]');
+      if (zp) {
+        state.zoneFilter = state.zoneFilter === zp.dataset.zonePick ? 'all' : zp.dataset.zonePick;
+        document.getElementById('cat-zone').value = state.zoneFilter;
+        populateExploreTownFilter();
+        renderZonesPanel(); renderExplore();
+        return;
+      }
+      const scat = e.target.closest('[data-scat]'); if (scat) { state.shareCategory = scat.dataset.scat; renderShareCategoryControls(); return; }
+      const chip = e.target.closest('[data-chip]'); if (chip) { state.catFilter = chip.dataset.chip; renderStatsAndTiles(); renderExplore(); return; }
+      if (e.target.id === 'btn-reset-filters' || e.target.id === 'btn-zone-all') {
+        state.search = ''; state.catFilter = 'All'; state.zoneFilter = 'all'; state.statusFilter = 'all'; state.condFilter = 'all'; state.areaFilter = 'all'; state.sortBy = 'newest';
+        document.getElementById('cat-search').value = ''; document.getElementById('cat-zone').value = 'all'; document.getElementById('cat-status').value = 'all';
+        document.getElementById('cat-condition').value = 'all'; document.getElementById('cat-sort').value = 'newest';
+        populateExploreTownFilter();
+        renderStatsAndTiles(); renderZonesPanel(); renderExplore(); return;
+      }
+
+      const ctab = e.target.closest('.coord-tab');
+      if (ctab) {
+        state.coordTab = ctab.dataset.ctab;
+        document.querySelectorAll('.coord-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('cpanel-' + ctab.dataset.ctab).classList.remove('hidden');
+        document.querySelectorAll('.coord-tab').forEach(b => {
+          b.className = b.dataset.ctab === ctab.dataset.ctab ? 'coord-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-primary text-white' : 'coord-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface border border-borderLine text-ink';
+        });
+        return;
+      }
+
+      const det = e.target.closest('[data-detail]');
+      if (det) {
+        const i = state.items.find(x => x.id === det.dataset.detail); if (!i) return;
+        const meta = CAT_META[i.category] || CAT_META.Other;
+        const sp = getSpecificsChips(i);
+        document.getElementById('detail-body').innerHTML = `
+          <div class="flex flex-col sm:flex-row gap-5">
+            <img src="${esc(getCover(i))}" class="w-full sm:w-52 aspect-[4/3] object-cover rounded-xl item-cover-frame" alt="${esc(i.title)}" />
+            <div class="flex-1 space-y-2.5">
+              <div class="flex flex-wrap gap-2 items-center">
+                ${statusPill(i.status)}
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${meta.pill}">${esc(i.category)}</span>
+                <span class="text-xs font-medium text-muted">${esc(i.condition)}</span>
+              </div>
+              <h3 class="font-editorial text-xl font-bold text-primary leading-snug">${esc(i.title)}</h3>
+              ${sp.length ? `<div class="flex flex-wrap gap-1.5">${sp.map(c => `<span class="px-2 py-0.5 rounded bg-surfaceMuted text-xs font-medium text-ink">${esc(c)}</span>`).join('')}</div>` : ''}
+              <div class="text-xs text-ink space-y-1 pt-2 border-t border-borderLine">
+                <div><strong>Subcategory:</strong> ${esc(i.subcategory || '—')} · <strong>Quantity:</strong> ${esc(i.count || 1)} unit(s)</div>
+                <div><strong>Pickup Zone:</strong> ${esc(getZoneById(i.zone).name)} (${esc(getZoneById(i.zone).feasibility)})</div>
+                <div><strong>Town / Hub:</strong> ${esc(i.area || 'Kashmir')} ${i.locality ? `· ${esc(i.locality)}` : ''}</div>
+                <div><strong>Shared by:</strong> Community Member <span class="text-muted">(name &amp; phone kept private)</span></div>
+              </div>
+              ${i.note ? `<p class="text-xs text-muted bg-bg p-2.5 rounded-xl border border-borderLine">${esc(i.note)}</p>` : ''}
+              <div class="pt-1">
+                ${i.status === 'available' ? `<button type="button" data-req="${esc(i.id)}" data-close-first="detail-modal" class="px-5 py-2.5 rounded-xl bg-primary hover:bg-primaryLight text-white text-xs font-semibold">Request Pickup &amp; Connect</button>` : ''}
+              </div>
+            </div>
+          </div>`;
+        openModal('detail-modal');
+        return;
+      }
+
+      const req = e.target.closest('[data-req]');
+      if (req) {
+        if (req.dataset.closeFirst) closeModal(req.dataset.closeFirst);
+        const i = state.items.find(x => x.id === req.dataset.req); if (!i) return;
+        document.getElementById('pm-item-id').value = i.id;
+        document.getElementById('pm-cover').src = getCover(i);
+        document.getElementById('pm-title').textContent = i.title;
+        document.getElementById('pm-meta').textContent = `${i.category} · ${getZoneById(i.zone).name} · ${i.area || 'Kashmir'}`;
+        document.getElementById('pm-name').value = state.user?.name || '';
+        document.getElementById('pm-phone').value = state.user?.phone || '';
+        if (state.user?.area && [...document.getElementById('pm-area').options].some(o => o.value === state.user.area)) {
+          document.getElementById('pm-area').value = state.user.area;
+        } else {
+          document.getElementById('pm-area').value = i.area;
+        }
+        updatePickupFeasibilityNotice();
+        document.getElementById('pm-msg').value = `Assalam-u-Alaikum! I'd love to request "${i.title}". When is a good time for pickup?`;
+        document.getElementById('pm-phone-err').classList.add('hidden');
+        openModal('pickup-modal');
+        return;
+      }
+
+      const oc = e.target.closest('[data-open-chat]'); if (oc) { openChatById(oc.dataset.openChat); return; }
+      const sc = e.target.closest('[data-select-chat]'); if (sc) { openChatById(sc.dataset.selectChat); return; }
+      const qr = e.target.closest('[data-quick]'); if (qr) { document.getElementById('ch-msg-input').value = qr.dataset.quick; document.getElementById('ch-msg-input').focus(); return; }
+
+      const chAct = e.target.closest('[data-ch-act]');
+      if (chAct && state.activeChatId) {
+        const t = state.chats.find(x => x.id === state.activeChatId); if (!t) return;
+        if (chAct.dataset.chAct === 'confirm') {
+          await updateThread(t.id, { status: 'confirmed' });
+          await sendChatMessage(t.id, { senderRole: 'system', senderName: 'System', text: 'Pickup confirmed! Meet in a safe public spot in your pickup zone.' });
+          toast('Pickup confirmed');
+        } else if (chAct.dataset.chAct === 'handover') {
+          await updateThread(t.id, { status: 'handed_over' });
+          await updateItem(t.itemId, { status: 'handed_over' });
+          await sendChatMessage(t.id, { senderRole: 'system', senderName: 'System', text: 'Marked as Handed Over / Reused! Thank you for growing together.' });
+          toast('Marked as Handed Over!');
+        } else if (chAct.dataset.chAct === 'cancel') {
+          await updateThread(t.id, { status: 'cancelled' });
+          await updateItem(t.itemId, { status: 'available', activeChatId: '', chatCode: '' });
+          await sendChatMessage(t.id, { senderRole: 'system', senderName: 'System', text: 'Pickup cancelled. Item has been re-listed as Available.' });
+          toast('Item re-listed as Available');
+        }
+        return;
+      }
+
+      // Coordinator Actions
+      const app = e.target.closest('[data-approve]');
+      if (app && state.coordUnlocked) { await updateItem(app.dataset.approve, { approvalStatus: 'approved', status: 'available' }); toast('Approved & published!'); return; }
+      const rej = e.target.closest('[data-reject]');
+      if (rej && state.coordUnlocked) { await removeItem(rej.dataset.reject); toast('Declined & removed'); return; }
+      const edi = e.target.closest('[data-edit-item]');
+      if (edi && state.coordUnlocked) {
+        const i = state.items.find(x => x.id === edi.dataset.editItem); if (!i) return;
+        document.getElementById('ed-id').value = i.id;
+        document.getElementById('ed-title').value = i.title;
+        document.getElementById('ed-cat').value = i.category;
+        document.getElementById('ed-count').value = i.count || 1;
+        document.getElementById('ed-cond').value = i.condition || 'Good';
+        const edArea = document.getElementById('ed-area');
+        edArea.value = [...edArea.options].some(o => o.value === i.area) ? i.area : getZoneById(i.zone).towns[0];
+        document.getElementById('ed-note').value = i.note || '';
+        openModal('edit-modal'); return;
+      }
+      const uc = e.target.closest('[data-upload-cover]');
+      if (uc && state.coordUnlocked) { state.quickPhotoItemId = uc.dataset.uploadCover; document.getElementById('coord-photo-input').click(); return; }
+      const di = e.target.closest('[data-del-item]');
+      if (di && state.coordUnlocked) { await removeItem(di.dataset.delItem); toast('Item deleted'); return; }
+      const ch = e.target.closest('[data-coord-handover]');
+      if (ch && state.coordUnlocked) {
+        const t = state.chats.find(x => x.id === ch.dataset.coordHandover);
+        if (t) { await updateThread(t.id, { status: 'handed_over' }); await updateItem(t.itemId, { status: 'handed_over' }); toast('Marked Handed Over'); }
+        return;
+      }
+      const cr = e.target.closest('[data-coord-release]');
+      if (cr && state.coordUnlocked) {
+        const t = state.chats.find(x => x.id === cr.dataset.coordRelease);
+        if (t) { await updateThread(t.id, { status: 'cancelled' }); await updateItem(t.itemId, { status: 'available', activeChatId: '' }); toast('Item re-listed'); }
+        return;
+      }
+    });
+
+    // Share Form
+    document.getElementById('s-photo').addEventListener('change', async e => {
+      const f = e.target.files[0]; if (!f) return;
+      const res = await compressImage(f);
+      state.sharePhoto = res.dataUrl;
+      document.getElementById('s-photo-img').src = res.dataUrl;
+      document.getElementById('s-photo-kb').textContent = `Compressed (${res.kb} KB JPEG)`;
+      document.getElementById('s-photo-err').classList.add('hidden');
+      document.getElementById('s-photo-preview-wrap').classList.remove('hidden');
+      document.getElementById('s-photo-preview-wrap').classList.add('flex');
+    });
+    document.getElementById('s-photo-clear').addEventListener('click', () => {
+      state.sharePhoto = ''; document.getElementById('s-photo').value = '';
+      document.getElementById('s-photo-preview-wrap').classList.add('hidden');
+    });
+    document.getElementById('s-title').addEventListener('input', checkShareDuplicate);
+    document.getElementById('s-zone').addEventListener('change', e => populateShareTowns(e.target.value));
+    document.getElementById('s-area').addEventListener('change', updateShareZoneNote);
+    document.getElementById('pm-area').addEventListener('change', updatePickupFeasibilityNotice);
+
+    document.getElementById('share-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!state.sharePhoto) { document.getElementById('s-photo-err').classList.remove('hidden'); toast('Item photo is required', 'error'); return; }
+      const phone = cleanPhone(document.getElementById('s-sharer-phone').value);
+      if (phone.length !== 10) { document.getElementById('s-phone-err').classList.remove('hidden'); return; }
+      document.getElementById('s-phone-err').classList.add('hidden');
+
+      const cat = state.shareCategory;
+      const specifics = {};
+      if (cat === 'Books') {
+        specifics.level = document.getElementById('sp-level')?.value.trim() || '';
+        specifics.edition = document.getElementById('sp-edition')?.value.trim() || '';
+      } else if (cat === 'Electronics') {
+        specifics.workingStatus = document.getElementById('sp-work')?.value || '';
+        specifics.brand = document.getElementById('sp-brand')?.value.trim() || '';
+        specifics.accessories = document.getElementById('sp-acc')?.value.trim() || '';
+      } else {
+        specifics.sizeNote = document.getElementById('sp-sizenote')?.value.trim() || '';
+      }
+
+      const code = makeChatCode();
+      await addItem({
+        code,
+        category: cat,
+        subcategory: document.getElementById('s-subcat').value,
+        title: document.getElementById('s-title').value.trim(),
+        count: Math.max(1, parseInt(document.getElementById('s-count').value, 10) || 1),
+        condition: document.getElementById('s-condition').value,
+        zone: document.getElementById('s-zone').value,
+        area: document.getElementById('s-area').value,
+        locality: document.getElementById('s-locality').value.trim(),
+        note: document.getElementById('s-note').value.trim(),
+        specifics,
+        sharerName: document.getElementById('s-sharer-name').value.trim(),
+        sharerPhone: phone,
+        photoDataUrl: state.sharePhoto,
+        hasRealPhoto: true,
+        status: 'available',
+        approvalStatus: 'pending',
+        createdAt: Date.now()
+      });
+      e.target.reset(); state.sharePhoto = '';
+      document.getElementById('s-photo-preview-wrap').classList.add('hidden');
+      document.getElementById('share-ref-id').textContent = code;
+      document.getElementById('share-form-wrap').classList.add('hidden');
+      document.getElementById('share-done').classList.remove('hidden');
+      toast('Submitted for coordinator approval!');
+    });
+    document.getElementById('btn-share-another').addEventListener('click', () => openShareModal(state.shareCategory));
+
+    // Pickup Request -> Chat Connection
+    document.getElementById('pickup-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const item = state.items.find(x => x.id === document.getElementById('pm-item-id').value); if (!item) return;
+      const name = document.getElementById('pm-name').value.trim();
+      const phone = cleanPhone(document.getElementById('pm-phone').value);
+      const area = document.getElementById('pm-area').value;
+      const msg = document.getElementById('pm-msg').value.trim();
+      if (phone.length !== 10) { document.getElementById('pm-phone-err').classList.remove('hidden'); return; }
+      document.getElementById('pm-phone-err').classList.add('hidden');
+
+      state.user = { name, phone, area };
+      saveLocal();
+
+      const chatCode = makeChatCode();
+      const itemZone = getZoneById(item.zone);
+      const reqZone = findZoneForTown(area) || itemZone;
+      const crossNote = reqZone.id !== itemZone.id ? ` (Cross-zone: ${reqZone.short} ↔ ${itemZone.short} — coordinate a hub handover.)` : '';
+      const firstMsgs = [{ senderRole: 'system', senderName: 'System', text: `Pickup requested by ${name} (${reqZone.short} · ${area}) for "${item.title}".${crossNote} Save chat code ${chatCode} to return anytime.` }];
+      if (msg) firstMsgs.push({ senderRole: 'requester', senderName: name, text: msg });
+
+      const tid = await createChatThread({
+        chatCode,
+        itemId: item.id,
+        itemTitle: item.title,
+        itemCategory: item.category,
+        itemZone: itemZone.id,
+        itemArea: item.area,
+        itemCover: item.photoDataUrl || '',
+        sharerName: item.sharerName || state.settings.coordinatorName || 'Growing Together Library',
+        sharerPhone: item.sharerPhone || state.settings.coordinatorPhone || '',
+        requesterName: name,
+        requesterPhone: phone,
+        requesterZone: reqZone.id,
+        requesterArea: area,
+        status: 'open',
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        lastMessage: msg || `Pickup requested by ${name}`,
+        lastSenderRole: msg ? 'requester' : 'system'
+      }, firstMsgs);
+
+      await updateItem(item.id, { status: 'reserved', activeChatId: tid, chatCode });
+      closeModal('pickup-modal');
+      toast(`Connected! Chat Code: ${chatCode}`);
+      openChatById(tid);
+    });
+
+    // Chat Composer & Controls
+    document.getElementById('ch-contact-sharer').addEventListener('change', async e => {
+      if (e.target && e.target.id === 'ch-share-phone-toggle' && state.activeChatId) {
+        const shared = !!e.target.checked;
+        await updateThread(state.activeChatId, { sharerPhoneShared: shared });
+        await sendChatMessage(state.activeChatId, {
+          senderRole: 'system',
+          senderName: 'System',
+          text: shared ? 'Community Sharer opted to share their phone number for this pickup (name stays hidden).' : 'Community Sharer hid their phone number.'
+        });
+        toast(shared ? 'Phone number shared in this chat' : 'Phone number hidden');
+      }
+    });
+    document.getElementById('ch-compose-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const inp = document.getElementById('ch-msg-input');
+      const text = inp.value.trim();
+      const t = state.chats.find(x => x.id === state.activeChatId);
+      if (!text || !t) return;
+      const senderName = state.chatRole === 'sharer' ? 'Community Sharer' : t.requesterName;
+      await sendChatMessage(t.id, { senderRole: state.chatRole, senderName, text });
+      inp.value = '';
+    });
+    document.getElementById('btn-role-toggle').addEventListener('click', () => {
+      state.chatRole = state.chatRole === 'requester' ? 'sharer' : 'requester';
+      renderActiveChat();
+      toast(`Viewing as ${state.chatRole === 'sharer' ? 'Sharer' : 'Requester'}`);
+    });
+    document.getElementById('btn-copy-code').addEventListener('click', () => {
+      const code = document.getElementById('ch-code').textContent;
+      try { navigator.clipboard.writeText(code); toast(`Copied ${code}`); } catch (e) { toast(code); }
+    });
+    document.getElementById('btn-chat-back').addEventListener('click', () => {
+      state.activeChatId = null;
+      document.getElementById('chat-inbox-pane').classList.remove('hidden');
+      document.getElementById('chat-main-pane').classList.add('hidden');
+    });
+    document.getElementById('btn-toggle-lookup').addEventListener('click', () => document.getElementById('chat-lookup-form').classList.toggle('hidden'));
+    document.getElementById('btn-empty-lookup').addEventListener('click', () => document.getElementById('chat-lookup-form').classList.remove('hidden'));
+    document.getElementById('chat-lookup-form').addEventListener('submit', e => {
+      e.preventDefault();
+      state.lookupQuery = document.getElementById('chat-lookup-input').value.trim();
+      const found = getAccessibleChats();
+      if (found.length) { openChatById(found[0].id); toast(`Opened ${found[0].chatCode}`); }
+      else toast('No matching chat found', 'amber');
+    });
+    document.getElementById('btn-clear-session').addEventListener('click', () => {
+      state.user = null; state.lookupQuery = ''; state.activeChatId = null; saveLocal(); renderChats();
+    });
+
+    // Filters & Exports
+    document.getElementById('cat-search').addEventListener('input', e => { state.search = e.target.value; renderExplore(); });
+    document.getElementById('cat-zone').addEventListener('change', e => {
+      state.zoneFilter = e.target.value;
+      populateExploreTownFilter();
+      renderZonesPanel(); renderExplore();
+    });
+    document.getElementById('cat-status').addEventListener('change', e => { state.statusFilter = e.target.value; renderExplore(); });
+    document.getElementById('cat-condition').addEventListener('change', e => { state.condFilter = e.target.value; renderExplore(); });
+    document.getElementById('cat-area').addEventListener('change', e => { state.areaFilter = e.target.value; renderExplore(); });
+    document.getElementById('cat-sort').addEventListener('change', e => { state.sortBy = e.target.value; renderExplore(); });
+    document.getElementById('btn-view-cards').addEventListener('click', () => {
+      state.view = 'cards';
+      document.getElementById('btn-view-cards').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface text-primary border border-borderLine/70 shadow-sm';
+      document.getElementById('btn-view-table').className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink';
+      renderExplore();
+    });
+    document.getElementById('btn-view-table').addEventListener('click', () => {
+      state.view = 'table';
+      document.getElementById('btn-view-table').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface text-primary border border-borderLine/70 shadow-sm';
+      document.getElementById('btn-view-cards').className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink';
+      renderExplore();
+    });
+    document.getElementById('btn-wa-export').addEventListener('click', () => {
+      const txt = buildWhatsAppList();
+      document.getElementById('wa-text').value = txt;
+      try { navigator.clipboard.writeText(txt); toast('WhatsApp list copied!'); } catch (e) {}
+      openModal('wa-modal');
+    });
+    document.getElementById('btn-wa-copy-again').addEventListener('click', () => {
+      const ta = document.getElementById('wa-text'); ta.select();
+      try { document.execCommand('copy'); toast('Copied!'); } catch (e) {}
+    });
+    document.getElementById('btn-csv-export').addEventListener('click', () => {
+      const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const rows = ['Code,Category,Subcategory,Title,Quantity,Condition,Zone,Area,Status'];
+      state.items.filter(isApproved).forEach(i => rows.push([i.code, i.category, i.subcategory, i.title, i.count, i.condition, getZoneById(i.zone).name, i.area, i.status].map(q).join(',')));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv' }));
+      a.download = 'growing-together-kashmir.csv'; a.click();
+      toast('CSV exported!');
+    });
+
+    // Coordinator Auth & Settings
+    document.getElementById('btn-coord-nav').addEventListener('click', () => {
+      if (state.coordUnlocked) switchTab('coordinator');
+      else { document.getElementById('pin-err').classList.add('hidden'); document.getElementById('pin-input').value = ''; openModal('pin-modal'); }
+    });
+    document.getElementById('pin-form').addEventListener('submit', e => {
+      e.preventDefault();
+      if (document.getElementById('pin-input').value.trim() === String(state.settings.coordinatorPin)) {
+        state.coordUnlocked = true; closeModal('pin-modal'); renderAll(); switchTab('coordinator'); toast('Coordinator Console unlocked');
+      } else document.getElementById('pin-err').classList.remove('hidden');
+    });
+    const lockCoord = () => { state.coordUnlocked = false; switchTab('explore'); renderAll(); toast('Console locked'); };
+    document.getElementById('btn-coord-lock-top').addEventListener('click', lockCoord);
+    document.getElementById('btn-coord-lock-main').addEventListener('click', lockCoord);
+    document.getElementById('coord-cat-filter').addEventListener('change', e => { state.coordCatFilter = e.target.value; renderCoordinator(); });
+    document.getElementById('coord-zone-filter').addEventListener('change', e => { state.coordZoneFilter = e.target.value; renderCoordinator(); });
+    document.getElementById('coord-items-tbody').addEventListener('change', async e => {
+      const sel = e.target.closest('[data-cstatus]'); if (!sel) return;
+      await updateItem(sel.dataset.cstatus, { status: sel.value });
+      toast('Status updated');
+    });
+    document.getElementById('coord-photo-input').addEventListener('change', async e => {
+      const f = e.target.files[0]; if (!f || !state.quickPhotoItemId) return;
+      const res = await compressImage(f);
+      await updateItem(state.quickPhotoItemId, { photoDataUrl: res.dataUrl, hasRealPhoto: true });
+      toast(`Cover updated (${res.kb} KB)`);
+    });
+    document.getElementById('edit-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const chosenArea = document.getElementById('ed-area').value;
+      await updateItem(document.getElementById('ed-id').value, {
+        title: document.getElementById('ed-title').value.trim(),
+        category: document.getElementById('ed-cat').value,
+        count: Math.max(1, parseInt(document.getElementById('ed-count').value, 10) || 1),
+        condition: document.getElementById('ed-cond').value,
+        zone: findZoneForTown(chosenArea)?.id || 'anantnag_kulgam',
+        area: chosenArea,
+        note: document.getElementById('ed-note').value.trim()
+      });
+      closeModal('edit-modal'); toast('Listing updated');
+    });
+    document.getElementById('coord-defaults-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      state.settings.coordinatorName = document.getElementById('cfg-coord-name').value.trim() || 'Growing Together Library';
+      state.settings.coordinatorPhone = cleanPhone(document.getElementById('cfg-coord-phone').value);
+      if (state.live) await setDoc(setsDoc(), state.settings, { merge: true }); else saveLocal();
+      toast('Contact defaults saved');
+    });
+    document.getElementById('coord-pin-change-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const np = document.getElementById('cfg-new-pin').value.trim();
+      if (np.length < 4) return;
+      state.settings.coordinatorPin = np;
+      if (state.live) await setDoc(setsDoc(), state.settings, { merge: true }); else saveLocal();
+      document.getElementById('cfg-new-pin').value = '';
+      toast('Coordinator PIN updated');
+    });
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      const data = { exportedAt: new Date().toISOString(), items: state.items, chats: state.chats, messagesByThread: state.messagesByThread };
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+      a.download = 'growing-together-backup.json'; a.click();
+      toast('JSON backup exported');
+    });
+    document.getElementById('btn-open-reset-modal').addEventListener('click', () => openModal('reset-modal'));
+    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      state.items = STARTER_ITEMS.map(x => ({ ...x }));
+      state.chats = []; state.messagesByThread = {}; state.activeChatId = null;
+      saveLocal(); closeModal('reset-modal'); renderAll(); toast('Demo data reset to 38 starter books');
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') ['share-modal','pickup-modal','detail-modal','edit-modal','pin-modal','reset-modal','wa-modal'].forEach(closeModal);
+    });
+
+    boot();
+  </script>
+</body>
+</html>
