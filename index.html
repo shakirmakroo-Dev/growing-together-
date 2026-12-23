@@ -141,7 +141,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
       <div class="flex items-center gap-2 font-medium">
         <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
-        <span>Coordinator Mode Active (makrooshakir@gmail.com) — Managing approvals, private contacts, chats &amp; quotas.</span>
+        <span>Coordinator Mode Active — Managing approvals, private contacts, chats &amp; quotas.</span>
       </div>
       <div class="flex items-center gap-2">
         <button type="button" data-nav="coordinator" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-semibold">Open Console</button>
@@ -603,7 +603,7 @@
             <div class="space-y-1.5">
               <h3 class="text-sm font-bold text-primary">Coordinator Account</h3>
               <p class="text-xs text-muted">Secured by Firebase Auth (Email/Password).</p>
-              <div id="cfg-coord-email" class="text-xs font-semibold text-ink break-all">makrooshakir@gmail.com</div>
+              <div id="cfg-coord-email" class="text-xs font-semibold text-ink break-all"></div>
             </div>
             <div class="flex flex-wrap gap-2">
               <button type="button" id="btn-coord-reset-pw" class="px-3 py-2 rounded-xl bg-surfaceMuted hover:bg-[#e4dccb] border border-borderLine text-ink text-xs font-semibold">Email Password Reset</button>
@@ -661,7 +661,7 @@
 
   </main>
 
-  <input id="coord-photo-input" type="file" accept="image/*" capture="environment" class="hidden" />
+  <input id="coord-photo-input" type="file" accept="image/*" class="hidden" />
 
   <!-- ==================== FOOTER WITH MaC DEVELOPERS CREST ==================== -->
   <footer class="border-t border-borderLine bg-surface mt-8">
@@ -844,8 +844,10 @@
               <label for="s-photo" class="text-xs font-bold text-ink">Item / Cover Photo <span id="s-photo-req-tag" class="text-red-600">* (Required)</span></label>
               <span class="text-[11px] text-muted">Auto-compressed JPEG (max 480px)</span>
             </div>
-            <input id="s-photo" type="file" accept="image/*" capture="environment"
+            <span class="block text-[11px] font-semibold text-ink">Upload from gallery</span>
+            <input id="s-photo" type="file" accept="image/*"
               class="block w-full text-xs text-muted file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-white hover:file:bg-primaryLight cursor-pointer" />
+            <label class="inline-block px-3.5 py-2 rounded-lg border border-primary text-primary text-xs font-semibold cursor-pointer">Take a photo<input id="s-camera" type="file" accept="image/*" capture="environment" class="hidden" /></label>
             <div id="s-photo-err" class="hidden text-xs font-semibold text-red-700">Please upload a clear photo of the item before submitting.</div>
             <div id="s-photo-preview-wrap" class="hidden items-center gap-3 pt-1">
               <img id="s-photo-img" alt="Preview" class="h-20 w-20 object-cover rounded-lg border border-borderLine bg-white" />
@@ -1080,7 +1082,7 @@
       <form id="pin-form" class="space-y-3">
         <div>
           <label for="coord-email-input" class="block text-xs font-semibold text-ink mb-1">Coordinator Email</label>
-          <input id="coord-email-input" type="email" required value="makrooshakir@gmail.com" autocomplete="username"
+          <input id="coord-email-input" type="email" required placeholder="Enter your email" autocomplete="username"
             class="w-full px-3.5 py-2.5 text-sm bg-bg border border-borderLine rounded-xl" />
         </div>
         <div>
@@ -1326,7 +1328,6 @@
     };
     const FIREBASE_APP_ID = 'growing-together';
     const COORDINATOR_UID = 'HwSeo8DDhvduAcATpW73fcokHHv1';
-    const COORDINATOR_EMAIL = 'makrooshakir@gmail.com';
     const FIREBASE_SDK_VERSION = '13.5.1';
 
     let fb = null;
@@ -1702,7 +1703,8 @@
     });
 
     function isCoordUser(u) {
-      return !!u && u.uid === COORDINATOR_UID && String(u.email || '').toLowerCase() === COORDINATOR_EMAIL.toLowerCase();
+      if (u && u.uid === COORDINATOR_UID) document.getElementById('cfg-coord-email').textContent = u.email || '';
+      return !!u && u.uid === COORDINATOR_UID;
     }
 
     function itemsCol() { return fb.collection(state.db, 'artifacts', state.appId, 'public', 'data', 'items'); }
@@ -3219,7 +3221,7 @@
     });
 
     // Share Form
-    document.getElementById('s-photo').addEventListener('change', async e => {
+    ['s-photo', 's-camera'].forEach(id => document.getElementById(id).addEventListener('change', async e => {
       const f = e.target.files[0]; if (!f) return;
       const res = await compressImage(f);
       state.sharePhoto = res.dataUrl;
@@ -3228,7 +3230,8 @@
       document.getElementById('s-photo-err').classList.add('hidden');
       const pw = document.getElementById('s-photo-preview-wrap');
       pw.classList.remove('hidden'); pw.classList.add('flex');
-    });
+      e.target.value = '';
+    }));
     document.getElementById('s-photo-clear').addEventListener('click', () => {
       state.sharePhoto = ''; document.getElementById('s-photo').value = '';
       const pw = document.getElementById('s-photo-preview-wrap');
@@ -3533,7 +3536,7 @@
       if (state.coordUnlocked) switchTab('coordinator');
       else {
         document.getElementById('pin-err').classList.add('hidden');
-        document.getElementById('coord-email-input').value = COORDINATOR_EMAIL;
+        document.getElementById('coord-email-input').value = '';
         document.getElementById('pin-input').value = '';
         openModal('pin-modal');
       }
@@ -3582,11 +3585,13 @@
     });
     async function sendCoordPasswordReset() {
       if (!state.live || !fb) { toast('Connect to internet first', 'amber'); return; }
+      const email = state.coordUnlocked ? state.authUser?.email : document.getElementById('coord-email-input').value.trim();
+      if (!email) { toast('Type your email first', 'amber'); return; }
       try {
-        await fb.sendPasswordResetEmail(state.auth, COORDINATOR_EMAIL);
-        toast(`Password reset link sent to ${COORDINATOR_EMAIL}`);
+        await fb.sendPasswordResetEmail(state.auth, email);
+        toast('If an account exists for that email, a reset link has been sent.');
       } catch (err) {
-        toast(err?.message || 'Could not send reset email', 'error');
+        toast('Could not send the reset email. Check the address and try again.', 'error');
       }
     }
     document.getElementById('btn-forgot-coord-pw').addEventListener('click', sendCoordPasswordReset);
